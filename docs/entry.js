@@ -41,7 +41,20 @@ const routes = {
   "services/kms": "views/services-kms.html",
   "network/routes": "views/network-routes.html",
   "network/dns": "views/network-dns.html",
-  "network/sqm": "views/network-sqm.html"
+  "network/sqm": "views/network-sqm.html",
+  "mobile/uplinks": "views/mobile-uplinks.html",
+  "mobile/leases": "views/mobile-leases.html",
+  "mobile/logs": "views/mobile-logs.html",
+  "mobile/interfaces": "views/mobile-interfaces.html",
+  "mobile/devices": "views/mobile-devices.html",
+  "mobile/interface-edit": "views/mobile-interface-edit.html",
+  "mobile/packages": "views/mobile-packages.html",
+  "mobile/theme": "views/mobile-theme.html",
+  "mobile/ddns": "views/mobile-ddns.html",
+  "mobile/wol": "views/mobile-wol.html",
+  "packages/installed": "views/packages-installed.html",
+  "mobile/uplink-stats": "views/mobile-uplink-stats.html",
+  "mobile/wol-target": "views/mobile-wol-target.html"
 };
 const route = location.hash.slice(1);
 location.replace(Object.hasOwn(routes, route) ? routes[route] : routes.login);

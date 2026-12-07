@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>网络接口 · Orion</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../orion.css"><link rel="stylesheet" href="../preview.css"><script defer="" src="../version.js"></script><script defer="" src="../preview.js"></script></head><body data-preview-state="devices" class="min-h-screen bg-dark font-inter antialiased overflow-x-hidden lang_zh-cn logged-in node-admin-network-network" data-page="admin-network-network">
+
+
+<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b animate-fade-in">
+	<div class="max-w-full h-16">
+		<div class="flex items-center justify-between h-full px-6 lg:px-8">
+
+			<div class="flex items-center space-x-4">
+				<a id="logo" href="status-overview.html" class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
+					<div class="relative">
+						<img src="../assets/images/brand.png" class="h-7 w-auto">
+					</div>
+					<div class="hidden sm:block">
+						<p class="text-xs text-neutral-400">OpenWrt Management</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="hidden lg:flex items-center space-x-3">
+				<div id="monitor" class="flex items-center space-x-2">
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">CPU: 4%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">RAM: 22%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">Online</span>
+            </div>
+        </div>
+        </div>
+			</div>
+
+			<div class="flex items-center space-x-3">
+				<div class="status" id="indicators"><span data-indicator="poll-status" data-style="active">刷新</span></div>
+			</div>
+		</div>
+	</div>
+</header>
+
+
+<div class="flex min-h-screen pt-16">
+
+	<aside class="sidebar-orion -translate-x-full lg:translate-x-0 custom-scrollbar" id="sidebar">
+		<nav class="p-4 space-y-2" id="mainmenu">
+
+		<ul class="nav active"><li class="slide"><a href="#" class="menu" data-title="Status"><span>状态</span></a><ul class="slide-menu"><li class=""><a href="status-overview.html" class="food" data-title="Overview"><span>概览</span></a></li><li class=""><a href="status-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="status-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li><li class=""><a href="status-logs.html" class="food" data-title="System_Log"><span>系统日志</span></a></li><li class=""><a href="status-processes.html" class="food" data-title="Processes"><span>进程</span></a></li><li class=""><a href="status-realtime.html" class="food" data-title="Realtime_Graphs"><span>实时信息</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="System"><span>系统</span></a><ul class="slide-menu"><li class=""><a href="system-settings.html" class="food" data-title="System"><span>系统</span></a></li><li class=""><a href="system-admin.html" class="food" data-title="Administration"><span>管理权</span></a></li><li class=""><a href="system-packages.html" class="food" data-title="Software"><span>软件包</span></a></li><li class=""><a href="system-startup.html" class="food" data-title="Startup"><span>启动项</span></a></li><li class=""><a href="system-crontab.html" class="food" data-title="Scheduled_Tasks"><span>计划任务</span></a></li><li class=""><a href="system-mounts.html" class="food" data-title="Mount_Points"><span>挂载点</span></a></li><li class=""><a href="system-orion.html" class="food" data-title="Orion_Theme"><span>Orion Theme</span></a></li><li class=""><a href="system-flash.html" class="food" data-title="Backup_/_Flash_Firmware"><span>备份与更新</span></a></li><li class=""><a href="system-reboot.html" class="food" data-title="Reboot"><span>重启</span></a></li><li class=""><a href="system-terminal.html" class="food" data-title="Terminal"><span>终端</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Services"><span>服务</span></a><ul class="slide-menu"><li class=""><a href="services-oaf.html" class="food" data-title="Parental_Control"><span>OAF行为管理</span></a></li><li class=""><a href="services-openclash.html" class="food" data-title="OpenClash"><span>OpenClash</span></a></li><li class=""><a href="services-ddns.html" class="food" data-title="Dynamic_DNS"><span>动态 DNS</span></a></li><li class=""><a href="services-bandwidth.html" class="food" data-title="Bandwidth_Monitor"><span>带宽监控</span></a></li><li class=""><a href="services-wol.html" class="food" data-title="Wake_on_LAN"><span>网络唤醒</span></a></li><li class=""><a href="services-ddns-go.html" class="food" data-title="DDNS-Go"><span>DDNS-Go</span></a></li><li class=""><a href="services-frp.html" class="food" data-title="frp_Client"><span>frp 客户端</span></a></li><li class=""><a href="services-upnp.html" class="food" data-title="UPnP_IGD_&amp;_PCP"><span>UPnP IGD 和 PCP</span></a></li><li class=""><a href="services-kms.html" class="food" data-title="Vlmcsd_KMS_Server"><span>Vlmcsd KMS 服务器</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="VPN"><span>VPN</span></a><ul class="slide-menu"><li class=""><a href="vpn-openvpn.html" class="food" data-title="OpenVPN"><span>OpenVPN</span></a></li></ul></li><li class="slide active"><a href="#" class="menu active" data-title="Network"><span>网络</span></a><ul class="slide-menu active"><li class=" active"><a href="network-interfaces.html" class="food active" data-title="Interfaces"><span>接口</span></a></li><li class=""><a href="network-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="network-dhcp.html" class="food" data-title="DHCP"><span>DHCP</span></a></li><li class=""><a href="network-dns.html" class="food" data-title="DNS"><span>DNS</span></a></li><li class=""><a href="network-diagnostics.html" class="food" data-title="Diagnostics"><span>网络诊断</span></a></li><li class=""><a href="network-sqm.html" class="food" data-title="SQM_QoS"><span>SQM 队列管理</span></a></li><li class=""><a href="network-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li></ul></li><li class=""><a href="login.html" class="food" data-title="Log_out"><span>退出</span></a></li></ul></nav>
+	</aside>
+
+
+	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300"></div>
+
+
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
+
+		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
+			<div class="px-6 py-3">
+				<nav class="flex space-x-1" id="tabmenu">
+
+				</nav>
+			</div>
+		</div>
+
+
+		<div class="lg:hidden bg-dark-light/30 border-b border-white/10" id="modemenu-container" style="display:none">
+			<div class="p-4">
+				<div class="flex flex-wrap gap-2" id="modemenu">
+
+				</div>
+			</div>
+		</div>
+
+
+		<div class="flex-1" id="maincontent">
+
+
+
+
+
+
+
+<div id="view"><div id="cbi-network" class="cbi-map"><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="interface"><a href="#">接口</a></li><li class="cbi-tab-disabled" data-tab="device"><a href="#">设备</a></li><li class="cbi-tab-disabled" data-tab="globals"><a href="#">全局网络选项</a></li></ul><div class="cbi-map-tabbed"><div id="cbi-network-interface" class="cbi-section cbi-tblsection" data-tab="interface" data-tab-active="true"><h3>接口</h3><table class="table cbi-section-table"><tbody class="tbody cbi-section-tbody"><tr id="cbi-network-lan" class="tr cbi-section-table-row"><td class="td cbi-value-field"><div class="ifacebox"><div class="ifacebox-head" style="--zone-color-rgb: 144, 240, 144; background-color: rgb(144, 240, 144);"><strong>lan</strong></div><div class="ifacebox-body" id="lan-ifc-devices"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/ethernet.svg"></span><br><small>eth1</small></div></div></td><td class="td cbi-value-field"><div id="lan-ifc-description"><span class="nowrap"><strong>协议: </strong> 静态地址</span><br><span class="nowrap"><strong>链路状态: </strong> 已连接</span><br><span class="nowrap"><strong>运行时间: </strong> 2h 18m 36s</span><br><span class="nowrap"><strong>MAC地址: </strong> 02:00:00:00:00:01</span><br><span class="nowrap"><strong>接收: </strong> 12.5 MB (1024 个数据包)</span><br><span class="nowrap"><strong>发送: </strong> 2.5 MB (512 个数据包)</span><br><span class="nowrap"><strong>IPv4: </strong> 192.0.2.1/24</span><br></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 362px; width: 362px;"><div><button class="cbi-button cbi-button-neutral reconnect">重启</button><button class="cbi-button cbi-button-neutral down">停止</button><button class="btn cbi-button cbi-button-edit">编辑</button><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr><tr id="cbi-network-wan" class="tr cbi-section-table-row"><td class="td cbi-value-field"><div class="ifacebox"><div class="ifacebox-head" style="--zone-color-rgb: 240, 144, 144; background-color: rgb(240, 144, 144);"><strong>wan</strong></div><div class="ifacebox-body" id="wan-ifc-devices"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/tunnel.svg"></span><br><small>pppoe-wan</small></div></div></td><td class="td cbi-value-field"><div id="wan-ifc-description"><span class="nowrap"><strong>协议: </strong> PPPoE</span><br><span class="nowrap"><strong>链路状态: </strong> 已连接</span><br><span class="nowrap"><strong>运行时间: </strong> 2h 18m 36s</span><br><span class="nowrap"><strong>接收: </strong> 12.5 MB (1024 个数据包)</span><br><span class="nowrap"><strong>发送: </strong> 2.5 MB (512 个数据包)</span><br><span class="nowrap"><strong>IPv4: </strong> 192.0.2.1/24</span><br><span class="nowrap"><strong>IPv6: </strong> 2001:db8::1/64</span><br></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 362px; width: 362px;"><div><button class="cbi-button cbi-button-neutral reconnect">重启</button><button class="cbi-button cbi-button-neutral down">停止</button><button class="btn cbi-button cbi-button-edit">编辑</button><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr><tr id="cbi-network-wan_6" class="tr cbi-section-table-row"><td class="td cbi-value-field"><div class="ifacebox"><div class="ifacebox-head" style="--zone-color-rgb: 238, 238, 238; background-color: rgb(238, 238, 238);"><strong>wan_6</strong></div><div class="ifacebox-body" id="wan_6-ifc-devices"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/tunnel.svg"></span><br><small>pppoe-wan</small></div></div></td><td class="td cbi-value-field"><div id="wan_6-ifc-description"><span class="nowrap"><strong>协议: </strong> 虚拟动态接口 (DHCPv6 客户端)</span><br><span class="nowrap"><strong>运行时间: </strong> 2h 18m 36s</span><br><span class="nowrap"><strong>IPv6: </strong> 2001:db8::1/64</span><br><span class="nowrap"><strong>IPv6-PD: </strong> 2001:db8:1::/56</span><br></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 362px; width: 362px;"><div><button class="cbi-button cbi-button-neutral reconnect" disabled="">重启</button><button class="cbi-button cbi-button-neutral down" disabled="">停止</button><button class="btn cbi-button cbi-button-edit" disabled="">编辑</button><button class="btn cbi-button cbi-button-remove" disabled="">删除</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add">添加新接口…</button></div></div><div id="cbi-network-device" class="cbi-section cbi-tblsection" data-tab="device"><h3>设备</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell">设备</th><th class="th cbi-section-table-cell">类型</th><th class="th cbi-section-table-cell">MAC 地址</th><th class="th cbi-section-table-cell">MTU</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-network-cfg030f15" class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="设备" data-name="name"><span class="ifacebadge"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/bridge_disabled.svg"></span><span>br-lan</span></span></td><td class="td cbi-value-field" data-title="类型" data-name="type">网桥设备</td><td class="td cbi-value-field" data-title="MAC 地址" data-name="macaddr">—</td><td class="td cbi-value-field" data-title="MTU" data-name="mtu">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions"><div><button class="btn cbi-button cbi-button-edit">配置…</button><button class="btn cbi-button cbi-button-remove">取消配置</button></div></td></tr><tr class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="设备" data-name="name"><span class="ifacebadge"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/ethernet.svg" style="opacity: 0.5;"></span><span style="opacity:.5">eth0</span></span></td><td class="td cbi-value-field" data-title="类型" data-name="type">网络设备</td><td class="td cbi-value-field" data-title="MAC 地址" data-name="macaddr">—</td><td class="td cbi-value-field" data-title="MTU" data-name="mtu">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions"><div><button class="btn cbi-button cbi-button-edit">配置…</button><button class="btn cbi-button cbi-button-remove" disabled="">取消配置</button></div></td></tr><tr class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="设备" data-name="name"><span class="ifacebadge"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/ethernet.svg" style="opacity: 0.5;"></span><span style="opacity:.5">eth1</span></span></td><td class="td cbi-value-field" data-title="类型" data-name="type">网络设备</td><td class="td cbi-value-field" data-title="MAC 地址" data-name="macaddr">—</td><td class="td cbi-value-field" data-title="MTU" data-name="mtu">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions"><div><button class="btn cbi-button cbi-button-edit">配置…</button><button class="btn cbi-button cbi-button-remove" disabled="">取消配置</button></div></td></tr><tr class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="设备" data-name="name"><span class="ifacebadge"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/tunnel.svg" style="opacity: 0.5;"></span><span style="opacity:.5">pppoe-wan</span></span></td><td class="td cbi-value-field" data-title="类型" data-name="type">隧道设备</td><td class="td cbi-value-field" data-title="MAC 地址" data-name="macaddr">—</td><td class="td cbi-value-field" data-title="MTU" data-name="mtu">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions"><div><button class="btn cbi-button cbi-button-edit">配置…</button><button class="btn cbi-button cbi-button-remove" disabled="">取消配置</button></div></td></tr><tr class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="设备" data-name="name"><span class="ifacebadge"><span class="cbi-tooltip-container"><img class="middle" src="../assets/luci/ethernet.svg" style="opacity: 0.5;"></span><span style="opacity:.5">—</span></span></td><td class="td cbi-value-field" data-title="类型" data-name="type">网络设备</td><td class="td cbi-value-field" data-title="MAC 地址" data-name="macaddr">—</td><td class="td cbi-value-field" data-title="MTU" data-name="mtu">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions"><div><button class="btn cbi-button cbi-button-edit">配置…</button><button class="btn cbi-button cbi-button-remove" disabled="">取消配置</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add">添加设备配置…</button></div></div><div id="cbi-network-globals" class="cbi-section" data-tab="globals"><h3>全局网络选项</h3><div id="cbi-network-globals" class="cbi-section-node"><div class="cbi-value" id="cbi-network-globals-ula_prefix"><label class="cbi-value-title" for="widget.cbid.network.globals.ula_prefix">IPv6 ULA 前缀</label><div class="cbi-value-field"><div id="cbid.network.globals.ula_prefix"><input id="widget.cbid.network.globals.ula_prefix" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<a href="#">—</a>—<code>—</code>—</div></div></div><div class="cbi-value" id="cbi-network-globals-dhcp_default_duid"><label class="cbi-value-title" for="widget.cbid.network.globals.dhcp_default_duid">默认 DUID</label><div class="cbi-value-field"><div id="cbid.network.globals.dhcp_default_duid"><input id="widget.cbid.network.globals.dhcp_default_duid" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<abbr>—</abbr>—<br>标识符在设备首次启动时随机生成。</div></div></div><div class="cbi-value" id="cbi-network-globals-multipath"><label class="cbi-value-title" for="widget.cbid.network.globals.multipath">多路 TCP（MPTCP）</label><div class="cbi-value-field"><div id="cbid.network.globals.multipath" class="cbi-checkbox"><input id="cbb00e6650" type="checkbox" value="1"><label for="cbb00e6650"></label></div><div class="cbi-value-description">针对源自此设备的数据包，如 VPN。</div></div></div><div class="cbi-value" id="cbi-network-globals-tcp_l3mdev"><label class="cbi-value-title" for="widget.cbid.network.globals.tcp_l3mdev">TCP 第三层主设备（tcp_l3mdev_accept）</label><div class="cbi-value-field"><div id="cbid.network.globals.tcp_l3mdev" class="cbi-checkbox"><input id="cbabb5c21b" type="checkbox" value="1"><label for="cbabb5c21b"></label></div><div class="cbi-value-description">—<br>未开启时， VRF 内的流量只能由绑定到该 VRF 的套接字处理。</div></div></div><div class="cbi-value" id="cbi-network-globals-udp_l3mdev"><label class="cbi-value-title" for="widget.cbid.network.globals.udp_l3mdev">UDP 第三层主设备（udp_l3mdev_accept）</label><div class="cbi-value-field"><div id="cbid.network.globals.udp_l3mdev" class="cbi-checkbox"><input id="cbbd3a50c8" type="checkbox" value="1"><label for="cbbd3a50c8"></label></div><div class="cbi-value-description">—<br>未开启时， VRF 内的流量只能由绑定到该 VRF 的套接字处理。</div></div></div><div class="cbi-value" id="cbi-network-globals-packet_steering"><label class="cbi-value-title" for="widget.cbid.network.globals.packet_steering">数据包引导</label><div class="cbi-value-field"><div id="cbid.network.globals.packet_steering"><select id="widget.cbid.network.globals.packet_steering" class="cbi-input-select"><option>已启用</option></select></div><div class="cbi-value-description">启用跨 CPU 的数据包分流处理。可能会提升网速，也可能降低网速。</div></div></div><div class="cbi-value" id="cbi-network-globals-steering_flows"><label class="cbi-value-title" for="widget.cbid.network.globals.steering_flows">—<abbr>—</abbr>—</label><div class="cbi-value-field"><div id="cbid.network.globals.steering_flows" class="cbi-dropdown" tabindex="0"><ul tabindex="-1"><li selected="">标准：无</li><li>建议：128</li><li>—</li><li><input type="text" class="create-item-input" placeholder="-- 自定义 --" value=""></li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div></div></div><div class="cbi-value-description">将数据包流定向到本地套接字所有者（即本地服务）所监听的特定 CPU 。 注意：此设置仅适用于设备上的本地服务（不适用于转发）。</div></div></div></div></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0"><ul tabindex="-1"><li selected="">保存并应用</li><li>强制应用</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div></div></div> <button class="cbi-button cbi-button-save">保存</button> <button class="cbi-button cbi-button-reset">复位</button></div></div>
+
+
+
+
+</div>
+
+
+<footer class="mt-auto mb-4 max-w-full mx-6">
+	<div class="glass-panel rounded-lg text-center px-5 py-4">
+		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
+			<div class="flex items-center space-x-3">
+				<img src="../assets/images/brand.png" class="h-6 w-auto">
+				<div class="text-left">
+					<p class="text-neutral-400 text-xs"><span data-theme-version=""></span></p>
+				</div>
+			</div>
+			<div class="flex items-center space-x-3 text-xs text-neutral-400">
+				<span>LuCI d6167ea</span>
+				<span>·</span>
+				<a href="#" class="hover:text-primary-300 transition-colors">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+</main>
+</div>
+
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden" id="mobileNavbar">
+	<div class="glass-heavy border-t border-white/10">
+		<div class="flex items-center justify-around py-2">
+			<a href="status-overview.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/overview.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="system-terminal.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/terminal.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="services-openclash.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/openclash.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+
+
+			<button class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<svg class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">菜单</span>
+			</button>
+		</div>
+	</div>
+</nav>
+
+
+
+
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog"></div></div></body></html>

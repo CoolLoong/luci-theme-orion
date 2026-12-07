@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>Orion 主题设置 · Orion</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../orion.css"><link rel="stylesheet" href="../preview.css"><script defer="" src="../version.js"></script><script defer="" src="../preview.js"></script></head><body data-preview-state="" class="min-h-screen bg-dark font-inter antialiased overflow-x-hidden lang_zh-cn logged-in node-admin-system-orion" data-page="admin-system-orion">
+
+
+<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b animate-fade-in">
+	<div class="max-w-full h-16">
+		<div class="flex items-center justify-between h-full px-6 lg:px-8">
+
+			<div class="flex items-center space-x-4">
+				<a id="logo" href="status-overview.html" class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
+					<div class="relative">
+						<img src="../assets/images/brand.png" class="h-7 w-auto">
+					</div>
+					<div class="hidden sm:block">
+						<p class="text-xs text-neutral-400">OpenWrt Management</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="hidden lg:flex items-center space-x-3">
+				<div id="monitor" class="flex items-center space-x-2">
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">CPU: 4%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">RAM: 22%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">Online</span>
+            </div>
+        </div>
+        </div>
+			</div>
+
+			<div class="flex items-center space-x-3">
+				<div class="status" id="indicators"><span data-indicator="poll-status" data-style="active">刷新</span></div>
+			</div>
+		</div>
+	</div>
+</header>
+
+
+<div class="flex min-h-screen pt-16">
+
+	<aside class="sidebar-orion -translate-x-full lg:translate-x-0 custom-scrollbar" id="sidebar">
+		<nav class="p-4 space-y-2" id="mainmenu">
+
+		<ul class="nav active"><li class="slide"><a href="#" class="menu" data-title="Status"><span>状态</span></a><ul class="slide-menu"><li class=""><a href="status-overview.html" class="food" data-title="Overview"><span>概览</span></a></li><li class=""><a href="status-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="status-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li><li class=""><a href="status-logs.html" class="food" data-title="System_Log"><span>系统日志</span></a></li><li class=""><a href="status-processes.html" class="food" data-title="Processes"><span>进程</span></a></li><li class=""><a href="status-realtime.html" class="food" data-title="Realtime_Graphs"><span>实时信息</span></a></li></ul></li><li class="slide active"><a href="#" class="menu active" data-title="System"><span>系统</span></a><ul class="slide-menu active"><li class=""><a href="system-settings.html" class="food" data-title="System"><span>系统</span></a></li><li class=""><a href="system-admin.html" class="food" data-title="Administration"><span>管理权</span></a></li><li class=""><a href="system-packages.html" class="food" data-title="Software"><span>软件包</span></a></li><li class=""><a href="system-startup.html" class="food" data-title="Startup"><span>启动项</span></a></li><li class=""><a href="system-crontab.html" class="food" data-title="Scheduled_Tasks"><span>计划任务</span></a></li><li class=""><a href="system-mounts.html" class="food" data-title="Mount_Points"><span>挂载点</span></a></li><li class=" active"><a href="system-orion.html" class="food active" data-title="Orion_Theme"><span>Orion Theme</span></a></li><li class=""><a href="system-flash.html" class="food" data-title="Backup_/_Flash_Firmware"><span>备份与更新</span></a></li><li class=""><a href="system-reboot.html" class="food" data-title="Reboot"><span>重启</span></a></li><li class=""><a href="system-terminal.html" class="food" data-title="Terminal"><span>终端</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Services"><span>服务</span></a><ul class="slide-menu"><li class=""><a href="services-oaf.html" class="food" data-title="Parental_Control"><span>OAF行为管理</span></a></li><li class=""><a href="services-openclash.html" class="food" data-title="OpenClash"><span>OpenClash</span></a></li><li class=""><a href="services-ddns.html" class="food" data-title="Dynamic_DNS"><span>动态 DNS</span></a></li><li class=""><a href="services-bandwidth.html" class="food" data-title="Bandwidth_Monitor"><span>带宽监控</span></a></li><li class=""><a href="services-wol.html" class="food" data-title="Wake_on_LAN"><span>网络唤醒</span></a></li><li class=""><a href="services-ddns-go.html" class="food" data-title="DDNS-Go"><span>DDNS-Go</span></a></li><li class=""><a href="services-frp.html" class="food" data-title="frp_Client"><span>frp 客户端</span></a></li><li class=""><a href="services-upnp.html" class="food" data-title="UPnP_IGD_&amp;_PCP"><span>UPnP IGD 和 PCP</span></a></li><li class=""><a href="services-kms.html" class="food" data-title="Vlmcsd_KMS_Server"><span>Vlmcsd KMS 服务器</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="VPN"><span>VPN</span></a><ul class="slide-menu"><li class=""><a href="vpn-openvpn.html" class="food" data-title="OpenVPN"><span>OpenVPN</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Network"><span>网络</span></a><ul class="slide-menu"><li class=""><a href="network-interfaces.html" class="food" data-title="Interfaces"><span>接口</span></a></li><li class=""><a href="network-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="network-dhcp.html" class="food" data-title="DHCP"><span>DHCP</span></a></li><li class=""><a href="network-dns.html" class="food" data-title="DNS"><span>DNS</span></a></li><li class=""><a href="network-diagnostics.html" class="food" data-title="Diagnostics"><span>网络诊断</span></a></li><li class=""><a href="network-sqm.html" class="food" data-title="SQM_QoS"><span>SQM 队列管理</span></a></li><li class=""><a href="network-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li></ul></li><li class=""><a href="login.html" class="food" data-title="Log_out"><span>退出</span></a></li></ul></nav>
+	</aside>
+
+
+	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300"></div>
+
+
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
+
+		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
+			<div class="px-6 py-3">
+				<nav class="flex space-x-1" id="tabmenu">
+
+				</nav>
+			</div>
+		</div>
+
+
+		<div class="lg:hidden bg-dark-light/30 border-b border-white/10" id="modemenu-container" style="display:none">
+			<div class="p-4">
+				<div class="flex flex-wrap gap-2" id="modemenu">
+
+				</div>
+			</div>
+		</div>
+
+
+		<div class="flex-1" id="maincontent">
+
+
+
+
+
+
+
+<div id="view"><div id="cbi-orion" class="cbi-map"><h2>Orion Theme Configuration</h2><div id="cbi-orion-theme" class="cbi-section"><h3>Theme Settings</h3><div id="cbi-orion-theme" class="cbi-section-node"><div class="cbi-value" id="cbi-orion-theme-navbar"><label class="cbi-value-title" for="widget.cbid.orion.theme.navbar">Enable Navbar</label><div class="cbi-value-field"><div id="cbid.orion.theme.navbar" class="cbi-checkbox"><input id="cb4991fe48" type="checkbox" value="1" checked><label for="cb4991fe48"></label></div></div></div></div></div><div id="cbi-orion-navbar" class="cbi-section cbi-tblsection"><h3>Navbar Items</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell">名称</th><th class="th cbi-section-table-cell">启用</th><th class="th cbi-section-table-cell">Order</th><th class="th cbi-section-table-cell">Open in New Tab</th><th class="th cbi-section-table-cell">Icon</th><th class="th cbi-section-table-cell">URL</th><th class="th cbi-section-table-cell cbi-section-actions" style="min-width: 38px; width: 38px;"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-orion-cfg02255f" class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="名称"><div id="cbi-orion-cfg02255f-name" data-field="orion.name"><div id="cbid.orion.cfg02255f.name"><input id="widget.cbid.orion.cfg02255f.name" type="text" class="cbi-input-text" value="Overview"></div></div></td><td class="td cbi-value-field" data-title="启用"><div id="cbi-orion-cfg02255f-enable" data-field="orion.enable"><div id="cbid.orion.cfg02255f.enable" class="cbi-checkbox"><input id="cba9a86276" type="checkbox" value="1" checked><label for="cba9a86276"></label></div></div></td><td class="td cbi-value-field" data-title="Order"><div id="cbi-orion-cfg02255f-line" data-field="orion.line"><div id="cbid.orion.cfg02255f.line"><input id="widget.cbid.orion.cfg02255f.line" type="text" class="cbi-input-text" value="1"></div></div></td><td class="td cbi-value-field" data-title="Open in New Tab"><div id="cbi-orion-cfg02255f-newtab" data-field="orion.newtab"><div id="cbid.orion.cfg02255f.newtab" class="cbi-checkbox"><input id="cbec787022" type="checkbox" value="1"><label for="cbec787022"></label></div></div></td><td class="td cbi-value-field" data-title="Icon"><div id="cbi-orion-cfg02255f-icon" data-field="orion.icon"><div id="cbid.orion.cfg02255f.icon"><select id="widget.cbid.orion.cfg02255f.icon" class="cbi-input-select"><option>概览</option></select></div></div></td><td class="td cbi-value-field" data-title="URL"><div id="cbi-orion-cfg02255f-address" data-field="orion.address"><div id="cbid.orion.cfg02255f.address"><input id="widget.cbid.orion.cfg02255f.address" type="text" class="cbi-input-text" value="/cgi-bin/luci/admin/status/overview"></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 38px; width: 38px;"><div><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr><tr id="cbi-orion-cfg03255f" class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="名称"><div id="cbi-orion-cfg03255f-name" data-field="orion.name"><div id="cbid.orion.cfg03255f.name"><input id="widget.cbid.orion.cfg03255f.name" type="text" class="cbi-input-text" value="Terminal"></div></div></td><td class="td cbi-value-field" data-title="启用"><div id="cbi-orion-cfg03255f-enable" data-field="orion.enable"><div id="cbid.orion.cfg03255f.enable" class="cbi-checkbox"><input id="cbd2e06f9e" type="checkbox" value="1" checked><label for="cbd2e06f9e"></label></div></div></td><td class="td cbi-value-field" data-title="Order"><div id="cbi-orion-cfg03255f-line" data-field="orion.line"><div id="cbid.orion.cfg03255f.line"><input id="widget.cbid.orion.cfg03255f.line" type="text" class="cbi-input-text" value="2"></div></div></td><td class="td cbi-value-field" data-title="Open in New Tab"><div id="cbi-orion-cfg03255f-newtab" data-field="orion.newtab"><div id="cbid.orion.cfg03255f.newtab" class="cbi-checkbox"><input id="cbcc8dc62b" type="checkbox" value="1"><label for="cbcc8dc62b"></label></div></div></td><td class="td cbi-value-field" data-title="Icon"><div id="cbi-orion-cfg03255f-icon" data-field="orion.icon"><div id="cbid.orion.cfg03255f.icon"><select id="widget.cbid.orion.cfg03255f.icon" class="cbi-input-select"><option>终端</option></select></div></div></td><td class="td cbi-value-field" data-title="URL"><div id="cbi-orion-cfg03255f-address" data-field="orion.address"><div id="cbid.orion.cfg03255f.address"><input id="widget.cbid.orion.cfg03255f.address" type="text" class="cbi-input-text" value="/cgi-bin/luci/admin/system/ttyd"></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 38px; width: 38px;"><div><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr><tr id="cbi-orion-cfg04255f" class="tr cbi-section-table-row"><td class="td cbi-value-field" data-title="名称"><div id="cbi-orion-cfg04255f-name" data-field="orion.name"><div id="cbid.orion.cfg04255f.name"><input id="widget.cbid.orion.cfg04255f.name" type="text" class="cbi-input-text" value="Clash"></div></div></td><td class="td cbi-value-field" data-title="启用"><div id="cbi-orion-cfg04255f-enable" data-field="orion.enable"><div id="cbid.orion.cfg04255f.enable" class="cbi-checkbox"><input id="cb7e9c2e18" type="checkbox" value="1" checked><label for="cb7e9c2e18"></label></div></div></td><td class="td cbi-value-field" data-title="Order"><div id="cbi-orion-cfg04255f-line" data-field="orion.line"><div id="cbid.orion.cfg04255f.line"><input id="widget.cbid.orion.cfg04255f.line" type="text" class="cbi-input-text" value="3"></div></div></td><td class="td cbi-value-field" data-title="Open in New Tab"><div id="cbi-orion-cfg04255f-newtab" data-field="orion.newtab"><div id="cbid.orion.cfg04255f.newtab" class="cbi-checkbox"><input id="cb0d883984" type="checkbox" value="1"><label for="cb0d883984"></label></div></div></td><td class="td cbi-value-field" data-title="Icon"><div id="cbi-orion-cfg04255f-icon" data-field="orion.icon"><div id="cbid.orion.cfg04255f.icon"><select id="widget.cbid.orion.cfg04255f.icon" class="cbi-input-select"><option>Clash</option></select></div></div></td><td class="td cbi-value-field" data-title="URL"><div id="cbi-orion-cfg04255f-address" data-field="orion.address"><div id="cbid.orion.cfg04255f.address"><input id="widget.cbid.orion.cfg04255f.address" type="text" class="cbi-input-text" value="/cgi-bin/luci/admin/services/openclash"></div></div></td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 38px; width: 38px;"><div><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add">添加</button></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0"><ul tabindex="-1"><li selected="">保存并应用</li><li>强制应用</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div></div></div> <button class="cbi-button cbi-button-save">保存</button> <button class="cbi-button cbi-button-reset">复位</button></div></div>
+
+
+
+
+</div>
+
+
+<footer class="mt-auto mb-4 max-w-full mx-6">
+	<div class="glass-panel rounded-lg text-center px-5 py-4">
+		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
+			<div class="flex items-center space-x-3">
+				<img src="../assets/images/brand.png" class="h-6 w-auto">
+				<div class="text-left">
+					<p class="text-neutral-400 text-xs"><span data-theme-version=""></span></p>
+				</div>
+			</div>
+			<div class="flex items-center space-x-3 text-xs text-neutral-400">
+				<span>LuCI d6167ea</span>
+				<span>·</span>
+				<a href="#" class="hover:text-primary-300 transition-colors">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+</main>
+</div>
+
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden" id="mobileNavbar">
+	<div class="glass-heavy border-t border-white/10">
+		<div class="flex items-center justify-around py-2">
+			<a href="status-overview.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/overview.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">Overview</span>
+			</a>
+			<a href="system-terminal.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/terminal.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">Terminal</span>
+			</a>
+			<a href="services-openclash.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/openclash.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">Clash</span>
+			</a>
+
+
+			<button class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<svg class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">菜单</span>
+			</button>
+		</div>
+	</div>
+</nav>
+
+
+
+
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog"></div></div></body></html>
