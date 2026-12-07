@@ -108,8 +108,9 @@
 
 			// Render navbar items
 			for (let item in navbar_items):
-				const address = trim(item.address ?? '');
-				const href = match(address, /^[a-z][a-z0-9+.-]*:/i) && !match(address, /^https?:/i) ? '#' : address;
+				const address = replace(trim(item.address ?? ''), /[\t\r\n]/g, '');
+				const href = match(address, /[\x00-\x1f\x7f]/) ||
+					(match(address, /^[a-z][a-z0-9+.-]*:/i) && !match(address, /^https?:/i)) ? '#' : address;
 				const icon_url = icons[address] ?? 'resources/icons/navbar/overview.png';
 				const target_blank = (item.newtab == '1' || item.newtab == 'Yes') ? 'target="_blank" rel="noopener"' : '';
 				const title = item.name ?? 'Menu';
