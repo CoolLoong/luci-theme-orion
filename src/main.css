@@ -785,7 +785,7 @@ body > .flex.min-h-screen > main > footer {
     flex-shrink: 0;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
     body > .flex.min-h-screen > main {
         margin-left: 13.75rem !important;
     }
@@ -2544,8 +2544,9 @@ div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
     line-height: 1.65;
     resize: none;
     white-space: pre;
-    overflow-x: auto;
-    min-height: 360px;
+    overflow: auto;
+    height: clamp(12rem, 50dvh, 36rem);
+    overscroll-behavior: contain;
 }
 
 #syslog.orion-syslog-textarea.is-wrapped {
@@ -3096,34 +3097,432 @@ body[class*="admin-status-routes"] #view ul {
 
 
 /* Package Manager (/cgi-bin/luci/admin/system/package-manager) */
-[data-page="admin-system-package-manager"] .controls {
-    @apply gap-5;
+[data-page="admin-system-package-manager"] {
+    #view {
+        container: orion-packages / inline-size;
+    }
+
+    .cbi-map-descr > span:last-child strong {
+        color: var(--orion-status-warning);
+    }
+
+    .controls:has(#disk-space-label) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem 1.25rem;
+        margin: 0.875rem 0;
+        padding: 1rem;
+        background: var(--orion-bg-surface);
+        border: 1px solid var(--orion-border-default);
+        border-radius: var(--orion-radius-md);
+    }
+
+    .controls:has(#disk-space-label) > div {
+        display: grid;
+        align-content: start;
+        gap: 0.375rem;
+        min-width: 0;
+        padding: 0;
+        white-space: normal;
+    }
+
+    .controls > div > label {
+        min-width: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--orion-text-secondary);
+    }
+
+    .controls > div:has(> #disk-space-label) {
+        grid-column: 1 / -1;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--orion-border-subtle);
+    }
+
+    .controls .cbi-progressbar {
+        display: block;
+        min-width: 0;
+        height: auto;
+        padding-bottom: 0.5rem;
+        margin: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        text-align: end;
+    }
+
+    .controls .cbi-progressbar::before,
+    .controls .cbi-progressbar > div {
+        position: absolute;
+        inset: auto 0 0;
+        height: 0.25rem;
+        border-radius: var(--orion-radius-full);
+    }
+
+    .controls .cbi-progressbar::before {
+        content: '';
+        background: var(--orion-bg-control-hover);
+    }
+
+    .controls .cbi-progressbar::after {
+        position: static;
+        display: block;
+        transform: none;
+        translate: none;
+        font-size: 0.6875rem;
+        line-height: 1.4;
+        white-space: normal;
+        text-shadow: none;
+        color: var(--orion-text-muted);
+    }
+
+    .controls .control-group {
+        min-width: 0;
+        gap: 0.375rem;
+    }
+
+    .control-group input[type="text"] {
+        min-width: 0;
+    }
+
+    .controls .btn {
+        min-height: 2.125rem;
+        margin: 0;
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+        white-space: normal;
+    }
+
+    .controls .control-group:has([data-command]),
+    .controls div:has(> label > input[type="radio"]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .controls label:has(> input[type="radio"]) {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-height: 2.125rem;
+        padding-inline: 0.375rem;
+        font-size: 0.75rem;
+        cursor: pointer;
+    }
+
+    .controls input[type="radio"] {
+        accent-color: var(--orion-accent-primary);
+    }
+
+    .controls :is(input[type="radio"], button):focus-visible,
+    .mode a:focus-visible {
+        outline: 2px solid var(--orion-accent-star);
+        outline-offset: 1px;
+    }
+
+    .mode.cbi-tabmenu {
+        display: inline-flex;
+        flex-flow: row nowrap;
+        gap: 0.125rem;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .mode.cbi-tabmenu li {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .mode a {
+        padding: 0.375rem 0.875rem;
+    }
+
+    .controls:has(> .pager) {
+        margin: 0.375rem 0;
+        justify-content: flex-end;
+    }
+
+    .controls > .pager {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding: 0;
+        gap: 0.375rem;
+        align-items: center;
+    }
+
+    .controls > .pager > * {
+        flex: 0 0 auto;
+    }
+
+    .controls .pager .text {
+        color: var(--orion-text-muted);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .controls .pager button {
+        min-width: 2rem;
+        min-height: 2rem;
+    }
+
+    .controls .pager .orion-list-jump {
+        color: var(--orion-accent-text);
+        scroll-margin-block: 3.75rem 1rem;
+    }
+
+    @media (width < 64rem) {
+        .controls .pager .orion-list-jump {
+            scroll-margin-bottom: 5.5rem;
+        }
+    }
+
+    .controls .pager .orion-list-jump[hidden],
+    .pager:has(.prev:disabled):has(.next:disabled) :is(.prev, .next),
+    .controls:has(+ #packages .placeholder),
+    #packages + .controls:has(.prev:disabled):has(.next:disabled):not(:has(.orion-list-jump:not([hidden]))) {
+        display: none;
+    }
+
+    #packages {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    #packages :is(th, td) {
+        min-width: 0;
+        max-width: none;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #packages th:first-child { width: 23%; }
+    #packages th.version { width: 16%; }
+    #packages th.size { width: 10%; }
+    #packages th.cbi-section-actions { width: 5.75rem; }
+    #packages td:first-child { font-weight: 500; }
+    #packages :is(.version, .size) { font-variant-numeric: tabular-nums; }
+
+    #packages:has(.placeholder) {
+        table-layout: auto;
+    }
+
+    #packages:has(.placeholder) .cbi-section-table-titles {
+        display: none;
+    }
+
+    #packages .placeholder td {
+        padding: 1.25rem;
+        text-align: center;
+        color: var(--orion-text-muted);
+    }
+
+    @container orion-packages (max-width: 42rem) {
+        .controls:has(#disk-space-label) {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 0.75rem;
+            gap: 0.625rem;
+        }
+
+        .mode.cbi-tabmenu {
+            display: flex;
+        }
+
+        #packages, #packages tbody {
+            display: block;
+        }
+
+        #packages .cbi-section-table-titles {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.25rem 0.75rem;
+            min-height: 0;
+            padding: 0.5rem 0.75rem;
+        }
+
+        #packages .cbi-section-table-titles th {
+            display: block;
+            width: auto;
+            padding: 0;
+            border: 0;
+        }
+
+        #packages .cbi-section-table-titles th.cbi-section-actions {
+            display: none;
+        }
+
+        #packages tr:not(.placeholder, .cbi-section-table-titles) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.25rem 0.75rem;
+            align-items: center;
+            padding: 0.625rem 0.75rem;
+            border-top: 1px solid var(--orion-border-subtle);
+        }
+
+        #packages td {
+            display: block;
+            padding: 0;
+            border: 0;
+            text-align: start;
+        }
+
+        #packages td:first-child { grid-area: 1 / 1; }
+        #packages td.version { grid-area: 2 / 1; }
+        #packages td.size { grid-area: 2 / 2; text-align: end; }
+        #packages td:nth-child(4) { grid-area: 3 / 1 / 4 / -1; }
+        #packages td.cbi-section-actions { grid-area: 1 / 2; }
+        #packages .cbi-section-actions .btn { min-height: 2.25rem; }
+        #packages td:is(.version, .size, :nth-child(4)) {
+            color: var(--orion-text-muted);
+            font-size: 0.75rem;
+        }
+
+        #packages tr.placeholder {
+            display: block;
+        }
+    }
 }
 
-[data-page="admin-system-package-manager"] .controls:nth-child(4) .control-group {
-    align-content: flex-start
-}
 
-[data-page="admin-system-package-manager"] .controls .pager>*:nth-child(1) {
-    flex: 1;
-}
+[data-page="admin-system-orion"] {
+    #view {
+        container: orion-settings / inline-size;
+    }
 
-[data-page="admin-system-package-manager"] .controls .pager>*:nth-child(2) {
-    flex: 4;
-}
+    #cbi-orion-theme-navbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 0.25rem 0;
+    }
 
-[data-page="admin-system-package-manager"] .controls .pager>*:nth-child(3) {
-    flex: 1;
-}
+    #cbi-orion-theme-navbar .cbi-value-title {
+        margin: 0;
+        font-size: 0.8125rem;
+    }
 
-[data-page="admin-system-package-manager"] #view>div:nth-child(4)>div:nth-child(2)>span>button {
-    color: var(--orion-text-primary);
-    background: var(--orion-bg-control);
-    border: 1px solid var(--orion-border-strong);
-}
+    #cbi-orion-navbar table {
+        width: 100%;
+        table-layout: fixed;
+    }
 
-[data-page="admin-system-package-manager"] .controls label {
-    @apply mb-2;
+    #cbi-orion-navbar :is(th, td) {
+        min-width: 0;
+        max-width: none;
+        padding: 0.5rem;
+        vertical-align: middle;
+    }
+
+    #cbi-orion-navbar th {
+        white-space: normal;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+
+    #cbi-orion-navbar th:nth-child(1) { width: 18%; }
+    #cbi-orion-navbar th:nth-child(2) { width: 4.25rem; }
+    #cbi-orion-navbar th:nth-child(3) { width: 4.75rem; }
+    #cbi-orion-navbar th:nth-child(4) { width: 7.5rem; }
+    #cbi-orion-navbar th:nth-child(5) { width: 16%; }
+    #cbi-orion-navbar th.cbi-section-actions { width: 4.5rem !important; }
+
+    #cbi-orion-navbar :is(input[type="text"], select) {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #cbi-orion-navbar .cbi-section-actions .btn {
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    @container orion-settings (max-width: 52rem) {
+        #cbi-orion-navbar table,
+        #cbi-orion-navbar tbody {
+            display: block;
+            background: transparent;
+            border: 0;
+        }
+
+        #cbi-orion-navbar tr.cbi-section-table-titles {
+            display: none;
+        }
+
+        #cbi-orion-navbar tr.cbi-section-table-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 4.5rem;
+            grid-template-areas:
+                "name  icon  order"
+                "url   url   url"
+                "flag  tab   remove";
+            align-items: end;
+            gap: 0.625rem 0.75rem;
+            margin-bottom: 0.5rem;
+            padding: 0.75rem;
+            background: var(--orion-bg-subtle);
+            border: 1px solid var(--orion-border-subtle);
+            border-radius: var(--orion-radius-md);
+        }
+
+        #cbi-orion-navbar tr.cbi-section-table-row > td {
+            display: block;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0;
+            border: 0;
+            text-align: start;
+            white-space: normal;
+            word-break: normal;
+        }
+
+        #cbi-orion-navbar td[data-title]::before {
+            content: attr(data-title);
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.6875rem;
+            line-height: 1rem;
+            color: var(--orion-text-muted);
+        }
+
+        #cbi-orion-navbar td:has([data-field$=".name"]) { grid-area: name; }
+        #cbi-orion-navbar td:has([data-field$=".line"]) { grid-area: order; }
+        #cbi-orion-navbar td:has([data-field$=".icon"]) { grid-area: icon; }
+        #cbi-orion-navbar td:has([data-field$=".address"]) { grid-area: url; }
+        #cbi-orion-navbar td:has([data-field$=".enable"]) { grid-area: flag; }
+        #cbi-orion-navbar td:has([data-field$=".newtab"]) { grid-area: tab; }
+        #cbi-orion-navbar td.cbi-section-actions { grid-area: remove; justify-self: end; }
+
+        #cbi-orion-navbar tr.cbi-section-table-row > td:has(.cbi-checkbox) {
+            display: flex;
+            align-items: center;
+            align-self: center;
+            gap: 0.375rem;
+        }
+
+        #cbi-orion-navbar td:has(.cbi-checkbox)::before {
+            margin: 0;
+            order: 1;
+        }
+    }
+
+    @container orion-settings (max-width: 30rem) {
+        #cbi-orion-navbar tr.cbi-section-table-row {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 4rem;
+            grid-template-areas:
+                "name name order"
+                "icon icon icon"
+                "url  url  url"
+                "flag tab  remove";
+        }
+    }
 }
 
 
@@ -3157,89 +3556,245 @@ body[class*="admin-status-routes"] #view ul {
 /* --- Network Pages --- */
 
 /* Network (/cgi-bin/luci/admin/network/network) */
-[data-page="admin-network-network"] .cbi-section-table {
-    @apply w-full;
-}
+[data-page="admin-network-network"] {
+    #view { container: orion-interfaces / inline-size; }
 
-[data-page="admin-network-network"] .ifacebox {
-    @apply mb-0;
-    margin: 0 !important;
-}
+    .cbi-tabmenu {
+        flex-flow: row wrap;
+        gap: 0.125rem;
+    }
 
-[data-page="admin-network-network"] .ifacebox-head {
-    @apply px-3 py-1.5 text-center text-xs font-semibold uppercase;
-    border-radius: var(--orion-radius-sm) var(--orion-radius-sm) 0 0;
-}
+    .cbi-tabmenu > li {
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
 
-[data-page="admin-network-network"] .ifacebox-body {
-    @apply p-2.5;
-    border-radius: 0 0 var(--orion-radius-sm) var(--orion-radius-sm);
-    background: var(--orion-bg-subtle);
-}
+    .cbi-tabmenu a { padding: 0.375rem 0.75rem; }
 
-[data-page="admin-network-network"] .ifacebox-body img.middle {
-    @apply inline-block h-5 w-5 align-middle;
-}
+    #cbi-network-interface > table,
+    #cbi-network-interface > table > tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        white-space: normal;
+    }
 
-[data-page="admin-network-network"] .ifacebox-body small {
-    @apply text-xs;
-    color: var(--orion-text-muted);
-}
+    #cbi-network-interface tr.cbi-section-table-row {
+        display: grid;
+        grid-template-columns: minmax(7rem, 15%) minmax(0, 1fr) 13rem;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem;
+    }
 
-[data-page="admin-network-network"] .cbi-tooltip-container {
-    @apply relative inline-block;
-}
+    #cbi-network-interface tr + tr { border-top: 1px solid var(--orion-border-subtle); }
 
-[data-page="admin-network-network"] .cbi-tooltip {
-    @apply hidden;
-}
+    #cbi-network-interface .cbi-section-table-row > td {
+        display: block;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
 
-[data-page="admin-network-network"] [id$="-ifc-description"] {
-    @apply text-xs;
-}
+    #cbi-network-interface .ifacebox {
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
 
-[data-page="admin-network-network"] [id$="-ifc-description"] br {
-    @apply hidden;
-}
+    #cbi-network-interface .ifacebox-head {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent !important;
+        color: var(--orion-text-strong);
+        font-size: 0.875rem;
+        text-align: start;
+    }
 
-[data-page="admin-network-network"] [id$="-ifc-description"] .nowrap {
-    @apply mb-1 block;
-}
+    #cbi-network-interface .ifacebox-head::before {
+        content: '';
+        width: 0.5rem;
+        height: 0.5rem;
+        flex: none;
+        border-radius: 50%;
+        background: rgb(var(--zone-color-rgb, 140, 147, 168));
+    }
 
-[data-page="admin-network-network"] [id$="-ifc-description"] strong {
-    color: var(--orion-text-muted);
-}
+    #cbi-network-interface .ifacebox-body {
+        display: flex;
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        margin-top: 0.25rem;
+        color: var(--orion-text-muted);
+        font-size: 0.75rem;
+    }
 
-[data-page="admin-network-network"] .cbi-section-actions div {
-    @apply flex justify-center gap-1;
-}
+    #cbi-network-interface .ifacebox-body img.middle { width: 1rem; height: 1rem; }
+    .cbi-tooltip-container { position: relative; }
+    :is(#cbi-network-interface, #cbi-network-device) .cbi-tooltip-container > .cbi-tooltip,
+    #cbi-network-interface .ifacebox-body > br,
+    #cbi-network-interface [id$="-ifc-description"] > br { display: none; }
 
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.reconnect,
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.down,
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-edit {
-    background: var(--orion-bg-control);
-    border: 1px solid var(--orion-border-strong);
-    color: var(--orion-text-primary);
-    box-shadow: var(--orion-shadow-control-secondary);
-}
+    #cbi-network-interface [id$="-ifc-description"] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem 1rem;
+        color: var(--orion-text-primary);
+        font-size: 0.75rem;
+        line-height: 1.125rem;
+        font-variant-numeric: tabular-nums;
+    }
 
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.reconnect:hover,
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.down:hover,
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-edit:hover {
-    background: var(--orion-bg-control-hover);
-    border-color: var(--orion-border-hover);
-}
+    #cbi-network-interface [id$="-ifc-description"] .nowrap {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-remove {
-    background: var(--orion-status-danger-bg);
-    border: 1px solid var(--orion-border-danger);
-    color: var(--orion-status-danger-text);
-    box-shadow: none;
-}
+    #cbi-network-interface [id$="-ifc-description"] strong {
+        color: var(--orion-text-muted);
+        font-weight: 500;
+    }
 
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-remove:hover {
-    background: rgba(220, 90, 90, 0.16);
-    border-color: rgba(220, 90, 90, 0.38);
+    #cbi-network-interface .cbi-section-actions > div {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.375rem;
+    }
+
+    :is(#cbi-network-interface, #cbi-network-device) .cbi-section-actions button {
+        min-width: 0;
+        margin: 0;
+        padding-inline: 0.5rem;
+        white-space: nowrap;
+    }
+
+    #cbi-network-interface .cbi-section-actions :is(.reconnect, .down, .cbi-button-edit) {
+        background: var(--orion-bg-control);
+        color: var(--orion-text-primary);
+        border: 1px solid var(--orion-border-strong);
+        box-shadow: var(--orion-shadow-control-secondary);
+    }
+
+    #cbi-network-interface .cbi-section-actions :is(.reconnect, .down, .cbi-button-edit):hover:enabled {
+        background: var(--orion-bg-control-hover);
+        border-color: var(--orion-border-hover);
+    }
+
+    #cbi-network-device td[data-name="name"] > .ifacebadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        max-width: 100%;
+        padding: 0.25rem 0.375rem;
+    }
+
+    #cbi-network-device .ifacebadge img.middle { width: 1rem; height: 1rem; }
+    #cbi-network-device table { width: 100%; table-layout: fixed; }
+    #cbi-network-device th.cbi-section-actions { width: 12rem !important; }
+    #cbi-network-device :is(td, th) { white-space: normal; overflow-wrap: anywhere; }
+    #cbi-network-device .cbi-section-actions > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.375rem;
+    }
+
+    :is(#cbi-network-globals, .modal.cbi-modal) .cbi-value-field {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .modal.cbi-modal .cbi-value.hidden { display: none; }
+    .modal.cbi-modal :is(input, select, textarea, .cbi-dropdown) { max-width: 100%; }
+
+    @container orion-interfaces (max-width: 50rem) {
+        #cbi-network-interface tr.cbi-section-table-row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.625rem;
+        }
+
+        #cbi-network-interface .ifacebox {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        #cbi-network-interface .ifacebox-body { margin: 0; }
+        #cbi-network-interface .cbi-section-actions > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        :is(#cbi-network-interface, #cbi-network-device) .cbi-section-actions button { min-height: 2.25rem; }
+    }
+
+    @container orion-interfaces (max-width: 38rem) {
+        #cbi-network-device table, #cbi-network-device tbody { display: block; }
+        #cbi-network-device .cbi-section-table-titles { display: none; }
+        #cbi-network-device tr.cbi-section-table-row:not(.placeholder) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.5rem 1rem;
+            align-items: start;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--orion-border-subtle);
+        }
+
+        #cbi-network-device tr.cbi-section-table-row > td {
+            display: block;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none;
+            padding: 0;
+            border: 0;
+            text-align: start;
+            word-break: normal;
+        }
+
+        #cbi-network-device td[data-title]::before {
+            content: attr(data-title);
+            display: block;
+            margin-bottom: 0.125rem;
+            color: var(--orion-text-muted);
+            font-size: 0.6875rem;
+        }
+
+        #cbi-network-device .cbi-section-actions { grid-column: 1 / -1; }
+        #cbi-network-device .cbi-section-actions > div { justify-content: flex-start; }
+    }
+
+    @container orion-interfaces (max-width: 33rem) {
+        #cbi-network > .cbi-tabmenu { display: flex; }
+        #cbi-network > .cbi-tabmenu > li { flex: 1 1 auto; }
+        #cbi-network-interface [id$="-ifc-description"] { grid-template-columns: minmax(0, 1fr); }
+        #cbi-network-interface [id$="-ifc-description"] > .nowrap {
+            display: grid;
+            grid-template-columns: minmax(4.25rem, 30%) minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        :is(#cbi-network-globals, .modal.cbi-modal) .cbi-value:not(.hidden) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.375rem;
+            padding-inline: 0;
+        }
+        :is(#cbi-network-globals, .modal.cbi-modal) .cbi-value-title {
+            margin: 0;
+            font-size: 0.8125rem;
+        }
+    }
 }
 
 
@@ -3274,29 +3829,419 @@ body[class*="admin-status-routes"] #view ul {
 /* --- Services Pages --- */
 
 /* DDNS (/cgi-bin/luci/admin/services/ddns) */
-[data-page="admin-services-ddns"] .cbi-value-field .cbi-button-apply {
-    padding: 0.4375rem 1rem;
-    background: var(--orion-accent-primary);
-    border: 1px solid var(--orion-border-accent);
-    box-shadow: var(--orion-shadow-control-primary);
-}
+[data-page="admin-services-ddns"] {
+    #view {
+        container: orion-ddns / inline-size;
+    }
 
-[data-page="admin-services-ddns"] .cbi-value-field .cbi-button-apply:hover {
-    background: var(--orion-accent-star);
-}
+    .cbi-tabmenu {
+        flex-flow: row wrap;
+        gap: 0.125rem;
+    }
 
-[data-page="admin-services-ddns"] .cbi-section-table-cell .cbi-button {
-    @apply mr-1;
-}
+    .cbi-tabmenu > li {
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
 
-[data-page="admin-services-ddns"] .cbi-button-neutral {
-    @apply bg-transparent;
+    .cbi-tabmenu a {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .cbi-value.hidden {
+        display: none;
+    }
+
+    .cbi-value-field, .cbi-value-field > *, .cbi-value-description {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #view div[data-tab="info"][data-tab-active="true"] {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    div[data-tab="info"] > .cbi-value {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+        gap: 0.625rem;
+        min-width: 0;
+        padding: 0.375rem 0;
+        border: 0;
+    }
+
+    div[data-tab="info"] .cbi-value-title {
+        margin: 0;
+        color: var(--orion-text-muted);
+        font-size: 0.75rem;
+    }
+
+    div[data-tab="info"] > :is([data-name="_enabled"], [data-name="_services_list"]) {
+        grid-column: 1;
+    }
+
+    div[data-tab="info"] > :is([data-name="_toggle"], [data-name="_restart"], [data-name="_refresh_services"]) {
+        display: block;
+        grid-column: auto;
+        padding: 0;
+    }
+
+    div[data-tab="info"] > [data-name="_refresh_services"] {
+        grid-column: 2 / -1;
+        justify-self: end;
+    }
+
+    div[data-tab="info"] .cbi-value:has(button) > .cbi-value-title {
+        display: none;
+    }
+
+    div[data-tab="info"] .cbi-button-apply {
+        min-height: 2rem;
+        background: var(--orion-bg-control);
+        border: 1px solid var(--orion-border-strong);
+        box-shadow: var(--orion-shadow-control-secondary);
+    }
+
+    div[data-tab="info"] .cbi-button-apply:hover:enabled {
+        background: var(--orion-bg-control-hover);
+        border-color: var(--orion-border-hover);
+    }
+
+    div[data-tab="info"] > [data-name^="_no_"] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+        padding: 0.625rem 0.75rem;
+        background: var(--orion-bg-subtle);
+        border-inline-start: 2px solid var(--orion-status-warning);
+        border-radius: var(--orion-radius-xs);
+        color: var(--orion-text-secondary);
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+
+    #cbi-ddns-service table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    #cbi-ddns-service :is(th, td) {
+        min-width: 0;
+        max-width: none;
+        padding: 0.625rem 0.5rem;
+        vertical-align: middle;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #cbi-ddns-service th {
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    #cbi-ddns-service th:nth-child(1) { width: 12%; }
+    #cbi-ddns-service th:nth-child(2) { width: 15%; }
+    #cbi-ddns-service th:nth-child(4) { width: 4.5rem; }
+    #cbi-ddns-service th:nth-child(5) { width: 18%; }
+    #cbi-ddns-service th.cbi-section-actions { width: 24% !important; }
+
+    #cbi-ddns-service td[data-name="_cfg_update"] {
+        font-variant-numeric: tabular-nums;
+        color: var(--orion-text-secondary);
+        font-size: 0.75rem;
+    }
+
+    #cbi-ddns-service .cbi-section-actions > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.375rem;
+    }
+
+    #cbi-ddns-service .cbi-section-actions button {
+        flex: 0 1 auto;
+        min-width: 0;
+        margin: 0;
+        padding-inline: 0.5rem;
+        white-space: nowrap;
+    }
+
+    #cbi-ddns-service .cbi-section-actions button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    @container orion-ddns (max-width: 54rem) {
+        #cbi-ddns-service table, #cbi-ddns-service tbody {
+            display: block;
+            border: 0;
+            background: none;
+        }
+
+        #cbi-ddns-service .cbi-section-table-titles { display: none; }
+
+        #cbi-ddns-service tr.cbi-section-table-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            grid-template-areas: "name status enabled" "host host host" "time time time" "actions actions actions";
+            align-items: center;
+            gap: 0.625rem 0.75rem;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--orion-border-subtle);
+            border-radius: var(--orion-radius-md);
+            background: var(--orion-bg-subtle);
+        }
+
+        #cbi-ddns-service tr.cbi-section-table-row > td {
+            display: block;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0;
+            border: 0;
+            text-align: start;
+        }
+
+        #cbi-ddns-service td[data-name="_cfg_name"] { grid-area: name; }
+        #cbi-ddns-service td[data-name="_cfg_status"] { grid-area: status; }
+        #cbi-ddns-service td[data-name="_cfg_detail_ip"] { grid-area: host; }
+        #cbi-ddns-service td[data-name="_cfg_update"] { grid-area: time; }
+        #cbi-ddns-service td[data-name="enabled"] { grid-area: enabled; }
+
+        #cbi-ddns-service td:is([data-name="_cfg_detail_ip"], [data-name="_cfg_update"], [data-name="enabled"])::before {
+            content: attr(data-title);
+            display: block;
+            margin-bottom: 0.1875rem;
+            color: var(--orion-text-muted);
+            font-size: 0.6875rem;
+        }
+
+        #cbi-ddns-service td.cbi-section-actions {
+            grid-area: actions;
+            border-top: 1px solid var(--orion-border-subtle);
+            padding-top: 0.5rem;
+        }
+
+        #cbi-ddns-service .cbi-section-actions > div { justify-content: flex-start; }
+        #cbi-ddns-service .cbi-section-actions button { min-height: 2.125rem; }
+    }
+
+    @container orion-ddns (36rem < width <= 54rem) {
+        #cbi-ddns-service tr.cbi-section-table-row {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+            grid-template-areas: "name status enabled" "host time time" "actions actions actions";
+        }
+    }
+
+    @container orion-ddns (max-width: 36rem) {
+        #view div[data-tab="info"][data-tab-active="true"] {
+            grid-template-columns: auto minmax(0, 1fr);
+        }
+
+        div[data-tab="info"] > .cbi-value {
+            grid-template-columns: minmax(6rem, 40%) minmax(0, 1fr);
+        }
+
+        div[data-tab="info"] > :is([data-name="_enabled"], [data-name="_services_list"], [data-name="_refresh_services"]) {
+            grid-column: 1 / -1;
+            justify-self: stretch;
+        }
+
+        div[data-tab="info"] > [data-name^="_no_"] { grid-template-columns: minmax(0, 1fr); }
+        div[data-tab="info"] > [data-name="_restart"] { justify-self: start; }
+    }
+
+    @media (max-width: 768px) {
+        .modal.cbi-modal .cbi-tabmenu { display: flex; }
+        .modal.cbi-modal .cbi-value { grid-template-columns: minmax(0, 1fr); }
+        .modal.cbi-modal .cbi-value-title { margin: 0; font-size: 0.8125rem; }
+        .modal.cbi-modal :is(input, select, textarea) { max-width: 100%; }
+    }
 }
 
 
 /* WOL (/cgi-bin/luci/admin/services/wol) */
-[data-page="admin-services-wol"] .cbi-section {
-    @apply min-h-[59vh];
+[data-page="admin-services-wol"] {
+    #view {
+        container: orion-wol / inline-size;
+    }
+
+    #cbi-luci-wol-defaults-_info {
+        display: block;
+        padding: 0;
+    }
+
+    #cbi-luci-wol-defaults-_info output > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.375rem 1rem;
+    }
+
+    #cbi-luci-wol-defaults-_info p:first-child {
+        grid-column: 1 / -1;
+    }
+
+    #cbi-luci-wol-defaults-_info p + p {
+        margin: 0 !important;
+        font-size: 0.75rem;
+        color: var(--orion-text-muted);
+    }
+
+    #view .cbi-section > .control-group {
+        flex-wrap: wrap;
+    }
+
+    #cbi-luci-wol-target {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.625rem;
+    }
+
+    #cbi-luci-wol-target > h3 {
+        grid-area: 1 / 1;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    #cbi-luci-wol-target > .cbi-section-create {
+        grid-area: 1 / 2;
+        justify-self: end;
+    }
+
+    #cbi-luci-wol-target > :is(.cbi-section-descr, table) {
+        grid-column: 1 / -1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    #cbi-luci-wol-target table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    #cbi-luci-wol-target :is(th, td) {
+        min-width: 0;
+        max-width: none;
+        padding: 0.5rem;
+        vertical-align: middle;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #cbi-luci-wol-target th {
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    #cbi-luci-wol-target th.cbi-section-actions {
+        width: 13.5rem !important;
+    }
+
+    #cbi-luci-wol-target .cbi-section-actions > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.375rem;
+    }
+
+    #cbi-luci-wol-target .cbi-section-actions button {
+        flex: 0 1 auto;
+        margin: 0;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    #cbi-luci-wol-target table:has(.placeholder) { table-layout: auto; }
+    #cbi-luci-wol-target table:has(.placeholder) thead { display: none; }
+
+    #cbi-luci-wol-target tr.placeholder td {
+        padding: 1rem;
+        color: var(--orion-text-muted);
+        text-align: center;
+    }
+
+    #wol-output-text {
+        display: block;
+        height: clamp(6rem, 15vh, 10rem);
+        min-height: 5rem;
+        margin: 0;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    @container orion-wol (max-width: 50rem) {
+        #cbi-luci-wol-target table,
+        #cbi-luci-wol-target tbody {
+            display: block;
+        }
+
+        #cbi-luci-wol-target thead { display: none; }
+
+        #cbi-luci-wol-target tr.cbi-section-table-row:not(.placeholder) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.625rem 0.75rem;
+            align-items: start;
+            padding: 0.75rem;
+        }
+
+        #cbi-luci-wol-target tr + tr {
+            border-top: 1px solid var(--orion-border-subtle);
+        }
+
+        #cbi-luci-wol-target tr.cbi-section-table-row:not(.placeholder) > td {
+            display: block;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0;
+            border: 0;
+            text-align: start;
+        }
+
+        #cbi-luci-wol-target td[data-name="name"],
+        #cbi-luci-wol-target td.cbi-section-actions {
+            grid-column: 1 / -1;
+        }
+
+        #cbi-luci-wol-target td[data-title]::before {
+            content: attr(data-title);
+            display: block;
+            margin-bottom: 0.1875rem;
+            color: var(--orion-text-muted);
+            font-size: 0.6875rem;
+        }
+
+        #cbi-luci-wol-target .cbi-section-actions > div { justify-content: flex-start; }
+        #cbi-luci-wol-target .cbi-section-actions button { min-height: 2.125rem; }
+        #cbi-luci-wol-target tr.placeholder,
+        #cbi-luci-wol-target tr.placeholder td { display: block; }
+    }
+
+    @container orion-wol (max-width: 32rem) {
+        #cbi-luci-wol-defaults-_info output > div {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        #cbi-luci-wol-defaults-_info .control-group { margin-top: 0.25rem; }
+    }
+
+    @media (max-width: 768px) {
+        .modal.cbi-modal .cbi-value {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .modal.cbi-modal .cbi-value-field { min-width: 0; }
+        .modal.cbi-modal :is(input, select, .cbi-dropdown) { max-width: 100%; }
+    }
 }
 
 
@@ -3483,7 +4428,7 @@ body.modal-overlay-active #modal_overlay {
 }
 
 
-@media (max-width: 1024px) {
+@media (width < 64rem) {
 
     /* sidebar add margin bottom to avoid navbar */
     .sidebar-orion {
@@ -3507,7 +4452,7 @@ body.modal-overlay-active #modal_overlay {
     }
 
     #maincontent {
-        @apply mx-0 px-4 pt-16 pb-4;
+        @apply mx-0 px-4 pt-4 pb-4;
     }
 
     .cbi-value {
@@ -3568,8 +4513,8 @@ body.modal-overlay-active #modal_overlay {
         padding-left: 32px;
     }
 
-    #syslog {
-        @apply h-auto min-h-0;
+    #syslog.orion-syslog-textarea {
+        height: clamp(10rem, 44dvh, 24rem);
     }
 
     .ifacebox {
@@ -3753,7 +4698,7 @@ body.modal-overlay-active #modal_overlay {
 
     /* Compact main content */
     #maincontent {
-        @apply px-4 pt-16;
+        @apply px-4 pt-4;
     }
 
     .main {
@@ -3763,4 +4708,177 @@ body.modal-overlay-active #modal_overlay {
     .cbi-section {
         @apply p-4;
     }
+}
+
+.orion-disclosure {
+    display: none;
+}
+
+.orion-dhcp-stats {
+    margin-block: 0.375rem;
+    color: var(--orion-text-secondary);
+    text-align: start;
+}
+
+.orion-dhcp-stats summary {
+    cursor: pointer;
+    color: var(--orion-text-muted);
+}
+
+.orion-dhcp-stats[open] summary {
+    margin-bottom: 0.375rem;
+}
+
+@media (max-width: 768px) {
+    .orion-disclosure {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.25rem;
+        color: var(--orion-text-primary);
+        cursor: pointer;
+    }
+
+    .orion-disclosure::after {
+        content: '';
+        flex: 0 0 0.4rem;
+        height: 0.4rem;
+        border: solid var(--orion-text-muted);
+        border-width: 0 1.5px 1.5px 0;
+        transform: rotate(45deg);
+    }
+
+    .orion-disclosure[aria-expanded="true"]::after {
+        transform: rotate(225deg);
+    }
+
+    .orion-disclosure:focus-visible,
+    .orion-dhcp-stats summary:focus-visible {
+        outline: 2px solid var(--orion-accent-star);
+        outline-offset: -2px;
+    }
+
+    .network-status-table {
+        display: grid;
+        gap: 0.375rem;
+    }
+
+    .network-status-table .ifacebox:has(.orion-disclosure) {
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 0.75rem;
+    }
+
+    .network-status-table .ifacebox-head:has(.orion-disclosure) > strong,
+    .network-status-table .ifacebox:has(.orion-disclosure):not([data-orion-expanded]) > .ifacebox-body {
+        display: none;
+    }
+
+    .network-status-table .orion-disclosure {
+        width: 100%;
+        min-height: 2.5rem;
+        text-align: start;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    .orion-uplink-summary {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--orion-text-muted);
+        font-size: 0.75rem;
+        font-weight: 400;
+        text-align: end;
+    }
+
+    .network-status-table .ifacebox[data-orion-expanded] > .ifacebox-body {
+        display: block;
+        border-top: 1px solid var(--orion-border-subtle);
+        padding-block: 0.5rem;
+        text-align: start;
+        overflow-wrap: anywhere;
+    }
+
+    .network-status-table .ifacebox-body .nowrap {
+        white-space: normal;
+    }
+
+    .cbi-section table.orion-lease-list {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        white-space: normal;
+    }
+
+    .orion-lease-list tbody {
+        display: block;
+    }
+
+    .orion-lease-list .table-titles {
+        display: none;
+    }
+
+    .orion-lease-list tr:not(.table-titles) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 0.375rem 0.75rem;
+        padding: 0.625rem;
+        border-bottom: 1px solid var(--orion-border-subtle);
+    }
+
+    table.orion-lease-list .td {
+        display: block;
+        min-width: 0;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    table.orion-lease-list .orion-lease-host {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+
+    .orion-lease-host .orion-disclosure {
+        flex-shrink: 0;
+        margin-inline-start: auto;
+        padding-inline: 0.5rem;
+        color: var(--orion-accent-text);
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .orion-lease-ip, .orion-lease-time {
+        grid-row: 2;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .orion-lease-list tr:not(.placeholder) td:not(.orion-lease-host)::before {
+        content: attr(data-title);
+        display: block;
+        color: var(--orion-text-muted);
+        font-size: 0.6875rem;
+    }
+
+    .orion-lease-list tr:not([data-orion-expanded], .placeholder) td:not(.orion-lease-host, .orion-lease-ip, .orion-lease-time) {
+        display: none;
+    }
+
+    .orion-lease-list tr[data-orion-expanded] td:not(.orion-lease-ip, .orion-lease-time),
+    .orion-lease-list .placeholder td {
+        grid-column: 1 / -1;
+    }
+
 }

@@ -87,15 +87,10 @@
 		<div class="flex items-center justify-around py-2">
 			{%
 			const navbar_items = [];
-			let menu_button_name = 'Menu';
 
 			for (let item in navbars) {
 				if (item.enable == '1' || item.enable == 'Enable') {
 					push(navbar_items, item);
-					// Use the first navbar item's name as menu button name, or keep default
-					if (length(navbar_items) == 1 && item.name) {
-						menu_button_name = item.name;
-					}
 				}
 			}
 
@@ -139,7 +134,7 @@
 					</svg>
 					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
 				</div>
-				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">{{ entityencode(menu_button_name, true) }}</span>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">{{ _('Menu') }}</span>
 			</button>
 		</div>
 		{% endif %}

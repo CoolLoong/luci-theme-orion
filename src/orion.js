@@ -7,6 +7,7 @@
     class OrionApp {
         constructor() {
             this.isInitialized = false;
+            this.overviewObserver = null;
             this.firewallObserver = null;
             this.logsObserver = null;
             this.logsPollTimer = null;
@@ -15,6 +16,8 @@
         init() {
             if (this.isInitialized) return;
             this.onReady(() => {
+                this.handleOverview();
+                this.handlePackageList();
                 this.handleLogsPage();
             });
             this.onLoad(() => {
@@ -27,7 +30,7 @@
         }
 
         onReady(cb) {
-            if (document.readyState !== 'complete') {
+            if (document.readyState === 'loading') {
                 const handler = () => {
                     cb();
                     document.removeEventListener('DOMContentLoaded', handler);
@@ -44,6 +47,140 @@
                 window.removeEventListener('load', handler);
             };
             window.addEventListener('load', handler, { once: true });
+        }
+
+        handleOverview() {
+            const main = document.querySelector('#maincontent');
+            if (!main || !['', 'admin', 'admin-status', 'admin-status-overview'].includes(document.body.dataset.page)) return;
+
+            const expanded = new Set();
+            const makeToggle = (container, key, label) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'orion-disclosure';
+                button.textContent = label;
+                const setOpen = open => {
+                    container.toggleAttribute('data-orion-expanded', open);
+                    button.setAttribute('aria-expanded', String(open));
+                };
+                setOpen(expanded.has(key));
+                button.addEventListener('click', () => {
+                    if (expanded.has(key)) expanded.delete(key);
+                    else expanded.add(key);
+                    setOpen(expanded.has(key));
+                });
+                return button;
+            };
+
+            const enhance = () => {
+                this.overviewObserver.disconnect();
+                for (const [index, box] of main.querySelectorAll('.network-status-table > .ifacebox').entries()) {
+                    const head = box.querySelector('.ifacebox-head');
+                    const body = box.querySelector('.ifacebox-body');
+                    if (!head || !body || head.querySelector('.orion-disclosure')) continue;
+                    const fields = [...body.querySelectorAll(':scope > span > .nowrap')];
+                    const fieldValue = label => {
+                        const field = fields.find(el => el.firstElementChild?.textContent.trim() === label + ':');
+                        return field ? field.textContent.slice(field.firstElementChild.textContent.length).trim() : '';
+                    };
+                    const name = head.textContent.trim();
+                    const address = fieldValue(_('Address'));
+                    const device = body.querySelector('.ifacebadge')?.textContent.trim();
+                    const key = JSON.stringify([name, device || address || index]);
+                    const button = makeToggle(box, key, name);
+                    const summary = document.createElement('span');
+                    summary.className = 'orion-uplink-summary';
+                    summary.textContent = address || fieldValue(_('Protocol'));
+                    button.append(summary);
+                    head.append(button);
+
+                    const stats = fields.find(el => el.firstElementChild?.textContent.trim() === _('DHCPv6 Statistics') + ':');
+                    const counters = stats?.querySelector('.cbi-tooltip');
+                    if (counters) {
+                        const details = document.createElement('details');
+                        const caption = document.createElement('summary');
+                        const statsKey = 'stats:' + key;
+                        caption.textContent = _('DHCPv6 Statistics');
+                        details.className = 'orion-dhcp-stats';
+                        details.open = expanded.has(statsKey);
+                        details.append(caption, ...counters.childNodes);
+                        details.addEventListener('toggle', () => {
+                            if (!details.isConnected) return;
+                            if (details.open) expanded.add(statsKey);
+                            else expanded.delete(statsKey);
+                        });
+                        stats.replaceWith(details);
+                    }
+                }
+
+                for (const table of main.querySelectorAll('#status_leases, #status_leases6')) {
+                    const headings = [...table.querySelectorAll('th')].map(th => th.textContent.trim());
+                    const host = headings.indexOf(_('Hostname'));
+                    const ip = headings.indexOf(_(table.id === 'status_leases6' ? 'IPv6 address' : 'IPv4 address'));
+                    const time = headings.indexOf(_('Remaining time'));
+                    if ([host, ip, time].includes(-1)) continue;
+                    table.classList.add('orion-lease-list');
+                    for (const row of table.rows) {
+                        if (row.querySelector('th, .orion-disclosure') || row.classList.contains('placeholder') || !row.cells[time]) continue;
+                        const name = row.cells[host].textContent.trim();
+                        const key = JSON.stringify([table.id, row.cells[ip].textContent, name]);
+                        row.cells[host].classList.add('orion-lease-host');
+                        row.cells[ip].classList.add('orion-lease-ip');
+                        row.cells[time].classList.add('orion-lease-time');
+                        const button = makeToggle(row, key, _('Details'));
+                        button.setAttribute('aria-label', name + ' · ' + _('Details'));
+                        row.cells[host].append(button);
+                    }
+                }
+                this.overviewObserver.observe(main, {childList: true, subtree: true});
+            };
+            this.overviewObserver = new MutationObserver(enhance);
+            enhance();
+        }
+
+        handlePackageList() {
+            if (document.body.dataset.page !== 'admin-system-package-manager') return;
+
+            const mount = () => {
+                const table = document.getElementById('packages');
+                const top = table?.previousElementSibling?.querySelector('.pager');
+                const bottom = table?.nextElementSibling?.querySelector('.pager');
+                if (!top || !bottom) return;
+                this.packageObserver.disconnect();
+
+                const down = document.createElement('button');
+                const up = document.createElement('button');
+                for (const button of [down, up]) {
+                    button.type = 'button';
+                    button.className = 'btn orion-list-jump';
+                    button.setAttribute('aria-controls', table.id);
+                }
+                down.textContent = '↓ 到底部';
+                up.textContent = '↑ 回到顶部';
+                top.append(down);
+                bottom.append(up);
+
+                const jump = (target, block) => {
+                    target.focus({ preventScroll: true });
+                    target.scrollIntoView({ behavior: 'instant', block });
+                };
+                down.addEventListener('click', () => jump(up, 'end'));
+                up.addEventListener('click', () => jump(down, 'start'));
+
+                this.updatePackageJumps = () => {
+                    const available = window.innerHeight - document.querySelector('header').offsetHeight -
+                        document.getElementById('mobileNavbar').offsetHeight - top.offsetHeight;
+                    down.hidden = up.hidden = table.offsetHeight <= available;
+                };
+                this.packageSizeObserver = new ResizeObserver(this.updatePackageJumps);
+                this.packageSizeObserver.observe(table);
+                window.addEventListener('resize', this.updatePackageJumps);
+                this.updatePackageJumps();
+            };
+
+            this.packageObserver = new MutationObserver(mount);
+            this.packageObserver.observe(document.getElementById('maincontent'), { childList: true, subtree: true });
+            mount();
         }
 
         handleFirewallPage() {
@@ -698,15 +835,15 @@
                 footTopBtn.className = 'orion-logs-foot-top';
                 footTopBtn.textContent = '↑ 回到顶部';
                 footTopBtn.addEventListener('click', () => {
-                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    textarea.scrollTop = 0;
                 });
                 termFoot.appendChild(footTopBtn);
 
                 goBottomBtn.addEventListener('click', () => {
-                    termFoot.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                    textarea.scrollTop = textarea.scrollHeight;
                 });
                 goTopBtn.addEventListener('click', () => {
-                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    textarea.scrollTop = 0;
                 });
 
                 textarea.classList.add('orion-syslog-textarea');
@@ -758,6 +895,10 @@
         }
 
         destroy() {
+            this.overviewObserver?.disconnect();
+            this.packageObserver?.disconnect();
+            this.packageSizeObserver?.disconnect();
+            if (this.updatePackageJumps) window.removeEventListener('resize', this.updatePackageJumps);
             if (this.firewallObserver) {
                 this.firewallObserver.disconnect();
                 this.firewallObserver = null;

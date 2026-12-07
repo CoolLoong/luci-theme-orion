@@ -24,6 +24,11 @@ return baseclass.extend({
      * Load menu data and trigger rendering
      */
     __init__: function () {
+        this.desktopLayout = window.matchMedia('(min-width: 64rem)');
+        this.closeMobileDrawer = ({ matches }) => {
+            if (matches && document.querySelector('#sidebar.translate-x-0')) window.toggleSidebar();
+        };
+        this.desktopLayout.addEventListener('change', this.closeMobileDrawer);
         ui.menu.load().then(L.bind(this.render, this));
     },
 
@@ -57,6 +62,9 @@ return baseclass.extend({
             }
         }
 
+        const drawerLabel = document.querySelector('#mobileNavbar button span');
+        if (drawerLabel) drawerLabel.textContent = _('Menu');
+
         this.updateStatusIndicators();
 
         // Start polling and keep a reference so it can be removed on detach
@@ -65,6 +73,7 @@ return baseclass.extend({
     },
 
     detach: function () {
+        this.desktopLayout.removeEventListener('change', this.closeMobileDrawer);
         if (this._pollStatus) {
             poll.remove(this._pollStatus);
             this._pollStatus = null;
