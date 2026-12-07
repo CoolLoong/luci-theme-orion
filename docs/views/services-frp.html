@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>frp 客户端 · Orion</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../orion.css"><link rel="stylesheet" href="../preview.css"><script defer src="../version.js"></script><script defer src="../preview.js"></script></head><body class="min-h-screen bg-dark font-inter antialiased overflow-x-hidden lang_zh-cn logged-in node-admin-services-frpc" data-page="admin-services-frpc">
+
+
+<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b animate-fade-in">
+	<div class="max-w-full h-16">
+		<div class="flex items-center justify-between h-full px-6 lg:px-8">
+
+			<div class="flex items-center space-x-4">
+				<a id="logo" href="status-overview.html" class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
+					<div class="relative">
+						<img src="../assets/images/brand.png" class="h-7 w-auto">
+					</div>
+					<div class="hidden sm:block">
+						<p class="text-xs text-neutral-400">OpenWrt Management</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="hidden lg:flex items-center space-x-3">
+				<div id="monitor" class="flex items-center space-x-2">
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">CPU: 4%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">RAM: 22%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">Online</span>
+            </div>
+        </div>
+        </div>
+			</div>
+
+			<div class="flex items-center space-x-3">
+				<div class="status" id="indicators"><span data-indicator="poll-status" data-style="active">刷新</span></div>
+			</div>
+		</div>
+	</div>
+</header>
+
+
+<div class="flex min-h-screen pt-16">
+
+	<aside class="sidebar-orion -translate-x-full lg:translate-x-0 custom-scrollbar" id="sidebar">
+		<nav class="p-4 space-y-2" id="mainmenu">
+
+		<ul class="nav active"><li class="slide"><a href="#" class="menu" data-title="Status"><span>状态</span></a><ul class="slide-menu"><li class=""><a href="status-overview.html" class="food" data-title="Overview"><span>概览</span></a></li><li class=""><a href="status-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="status-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li><li class=""><a href="status-logs.html" class="food" data-title="System_Log"><span>系统日志</span></a></li><li class=""><a href="status-processes.html" class="food" data-title="Processes"><span>进程</span></a></li><li class=""><a href="status-realtime.html" class="food" data-title="Realtime_Graphs"><span>实时信息</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="System"><span>系统</span></a><ul class="slide-menu"><li class=""><a href="system-settings.html" class="food" data-title="System"><span>系统</span></a></li><li class=""><a href="system-admin.html" class="food" data-title="Administration"><span>管理权</span></a></li><li class=""><a href="system-packages.html" class="food" data-title="Software"><span>软件包</span></a></li><li class=""><a href="system-startup.html" class="food" data-title="Startup"><span>启动项</span></a></li><li class=""><a href="system-crontab.html" class="food" data-title="Scheduled_Tasks"><span>计划任务</span></a></li><li class=""><a href="system-mounts.html" class="food" data-title="Mount_Points"><span>挂载点</span></a></li><li class=""><a href="system-orion.html" class="food" data-title="Orion_Theme"><span>Orion Theme</span></a></li><li class=""><a href="system-flash.html" class="food" data-title="Backup_/_Flash_Firmware"><span>备份与更新</span></a></li><li class=""><a href="system-reboot.html" class="food" data-title="Reboot"><span>重启</span></a></li><li class=""><a href="system-terminal.html" class="food" data-title="Terminal"><span>终端</span></a></li></ul></li><li class="slide active"><a href="#" class="menu active" data-title="Services"><span>服务</span></a><ul class="slide-menu active"><li class=""><a href="services-oaf.html" class="food" data-title="Parental_Control"><span>OAF行为管理</span></a></li><li class=""><a href="services-openclash.html" class="food" data-title="OpenClash"><span>OpenClash</span></a></li><li class=""><a href="services-ddns.html" class="food" data-title="Dynamic_DNS"><span>动态 DNS</span></a></li><li class=""><a href="services-bandwidth.html" class="food" data-title="Bandwidth_Monitor"><span>带宽监控</span></a></li><li class=""><a href="services-wol.html" class="food" data-title="Wake_on_LAN"><span>网络唤醒</span></a></li><li class=""><a href="services-ddns-go.html" class="food" data-title="DDNS-Go"><span>DDNS-Go</span></a></li><li class=" active"><a href="services-frp.html" class="food active" data-title="frp_Client"><span>frp 客户端</span></a></li><li class=""><a href="services-upnp.html" class="food" data-title="UPnP_IGD_&amp;_PCP"><span>UPnP IGD 和 PCP</span></a></li><li class=""><a href="services-kms.html" class="food" data-title="Vlmcsd_KMS_Server"><span>Vlmcsd KMS 服务器</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="VPN"><span>VPN</span></a><ul class="slide-menu"><li class=""><a href="vpn-openvpn.html" class="food" data-title="OpenVPN"><span>OpenVPN</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Network"><span>网络</span></a><ul class="slide-menu"><li class=""><a href="network-interfaces.html" class="food" data-title="Interfaces"><span>接口</span></a></li><li class=""><a href="network-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="network-dhcp.html" class="food" data-title="DHCP"><span>DHCP</span></a></li><li class=""><a href="network-dns.html" class="food" data-title="DNS"><span>DNS</span></a></li><li class=""><a href="network-diagnostics.html" class="food" data-title="Diagnostics"><span>网络诊断</span></a></li><li class=""><a href="network-sqm.html" class="food" data-title="SQM_QoS"><span>SQM 队列管理</span></a></li><li class=""><a href="network-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li></ul></li><li class=""><a href="login.html" class="food" data-title="Log_out"><span>退出</span></a></li></ul></nav>
+	</aside>
+
+
+	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300"></div>
+
+
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
+
+		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
+			<div class="px-6 py-3">
+				<nav class="flex space-x-1" id="tabmenu">
+
+				</nav>
+			</div>
+		</div>
+
+
+		<div class="lg:hidden bg-dark-light/30 border-b border-white/10" id="modemenu-container" style="display:none">
+			<div class="p-4">
+				<div class="flex flex-wrap gap-2" id="modemenu">
+
+				</div>
+			</div>
+		</div>
+
+
+		<div class="flex-1" id="maincontent">
+
+
+
+
+
+
+
+<div id="view"><div id="cbi-frpc" class="cbi-map"><h2>frp 客户端</h2><div class="cbi-map"><fieldset class="cbi-section"><p id="service_status">正在收集数据…</p></fieldset></div><div class="cbi-section"><ul class="cbi-tabmenu"><li class="cbi-tab" data-tab="common"><a href="#">常规设置</a></li><li class="cbi-tab-disabled" data-tab="init"><a href="#">启动设置</a></li></ul><div id="cbi-frpc-common" class="cbi-section-node cbi-section-node-tabbed"><div id="container.frpc.common.common" data-tab="common" data-tab-active="true"><div class="cbi-value" id="cbi-frpc-common-server_addr"><label class="cbi-value-title" for="widget.cbid.frpc.common.server_addr">服务器地址</label><div class="cbi-value-field"><div id="cbid.frpc.common.server_addr"><input id="widget.cbid.frpc.common.server_addr" type="text" class="cbi-input-text" value="example.org"></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-server_port"><label class="cbi-value-title" for="widget.cbid.frpc.common.server_port">服务器端口</label><div class="cbi-value-field"><div id="cbid.frpc.common.server_port"><input id="widget.cbid.frpc.common.server_port" type="text" class="cbi-input-text" value="7000"></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-http_proxy"><label class="cbi-value-title" for="widget.cbid.frpc.common.http_proxy">HTTP 代理</label><div class="cbi-value-field"><div id="cbid.frpc.common.http_proxy"><input id="widget.cbid.frpc.common.http_proxy" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-log_file"><label class="cbi-value-title" for="widget.cbid.frpc.common.log_file">日志文件</label><div class="cbi-value-field"><div id="cbid.frpc.common.log_file"><input id="widget.cbid.frpc.common.log_file" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-log_level"><label class="cbi-value-title" for="widget.cbid.frpc.common.log_level">日志级别</label><div class="cbi-value-field"><div id="cbid.frpc.common.log_level"><select id="widget.cbid.frpc.common.log_level" class="cbi-input-select"><option>info</option></select></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-log_max_days"><label class="cbi-value-title" for="widget.cbid.frpc.common.log_max_days">日志最大天数</label><div class="cbi-value-field"><div id="cbid.frpc.common.log_max_days"><input id="widget.cbid.frpc.common.log_max_days" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-disable_log_color"><label class="cbi-value-title" for="widget.cbid.frpc.common.disable_log_color">禁用日志的颜色</label><div class="cbi-value-field"><div id="cbid.frpc.common.disable_log_color" class="cbi-checkbox"><input id="cb079c7525" type="checkbox" value="true"><label for="cb079c7525"></label></div><div class="cbi-value-description">当DisableLogColor设置为true且LogWay=="console"时禁用日志颜色。</div></div></div><div class="cbi-value" id="cbi-frpc-common-token"><label class="cbi-value-title" for="widget.cbid.frpc.common.token">令牌</label><div class="cbi-value-field"><div id="cbid.frpc.common.token"><input id="widget.cbid.frpc.common.token" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-admin_addr"><label class="cbi-value-title" for="widget.cbid.frpc.common.admin_addr">管理地址</label><div class="cbi-value-field"><div id="cbid.frpc.common.admin_addr"><input id="widget.cbid.frpc.common.admin_addr" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-admin_port"><label class="cbi-value-title" for="widget.cbid.frpc.common.admin_port">管理端口</label><div class="cbi-value-field"><div id="cbid.frpc.common.admin_port"><input id="widget.cbid.frpc.common.admin_port" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-admin_user"><label class="cbi-value-title" for="widget.cbid.frpc.common.admin_user">管理用户</label><div class="cbi-value-field"><div id="cbid.frpc.common.admin_user"><input id="widget.cbid.frpc.common.admin_user" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-admin_pwd"><label class="cbi-value-title" for="widget.cbid.frpc.common.admin_pwd">管理密码</label><div class="cbi-value-field"><div id="cbid.frpc.common.admin_pwd"><div class="control-group"><input id="widget.cbid.frpc.common.admin_pwd" type="password" class="cbi-input-password" value=""><button class="cbi-button cbi-button-neutral">∗</button></div></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-assets_dir"><label class="cbi-value-title" for="widget.cbid.frpc.common.assets_dir">资源目录</label><div class="cbi-value-field"><div id="cbid.frpc.common.assets_dir"><input id="widget.cbid.frpc.common.assets_dir" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-tcp_mux"><label class="cbi-value-title" for="widget.cbid.frpc.common.tcp_mux">TCP 多路复用</label><div class="cbi-value-field"><div id="cbid.frpc.common.tcp_mux" class="cbi-checkbox"><input id="cbedf18532" type="checkbox" value="true"><label for="cbedf18532"></label></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-user"><label class="cbi-value-title" for="widget.cbid.frpc.common.user">用户</label><div class="cbi-value-field"><div id="cbid.frpc.common.user"><input id="widget.cbid.frpc.common.user" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-login_fail_exit"><label class="cbi-value-title" for="widget.cbid.frpc.common.login_fail_exit">当登录失败时退出</label><div class="cbi-value-field"><div id="cbid.frpc.common.login_fail_exit" class="cbi-checkbox"><input id="cb910fb04d" type="checkbox" value="true"><label for="cb910fb04d"></label></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-protocol"><label class="cbi-value-title" for="widget.cbid.frpc.common.protocol">协议</label><div class="cbi-value-field"><div id="cbid.frpc.common.protocol"><select id="widget.cbid.frpc.common.protocol" class="cbi-input-select"><option>默认</option></select></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-tls_enable"><label class="cbi-value-title" for="widget.cbid.frpc.common.tls_enable">TLS</label><div class="cbi-value-field"><div id="cbid.frpc.common.tls_enable" class="cbi-checkbox"><input id="cbadff72bb" type="checkbox" value="true"><label for="cbadff72bb"></label></div><div class="cbi-value-description">TLS Enable 指定在与服务器通信时是否应使用 TLS。</div></div></div><div class="cbi-value" id="cbi-frpc-common-heartbeat_interval"><label class="cbi-value-title" for="widget.cbid.frpc.common.heartbeat_interval">心跳包间隔时间</label><div class="cbi-value-field"><div id="cbid.frpc.common.heartbeat_interval"><input id="widget.cbid.frpc.common.heartbeat_interval" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-heartbeat_timeout"><label class="cbi-value-title" for="widget.cbid.frpc.common.heartbeat_timeout">心跳包超时</label><div class="cbi-value-field"><div id="cbid.frpc.common.heartbeat_timeout"><input id="widget.cbid.frpc.common.heartbeat_timeout" type="text" class="cbi-input-text" value=""></div><div class="cbi-value-description">—<br>—</div></div></div><div class="cbi-value" id="cbi-frpc-common-_"><label class="cbi-value-title" for="widget.cbid.frpc.common._">其他设置</label><div class="cbi-value-field"><div id="cbid.frpc.common._" class="cbi-dynlist"><div class="add-item control-group"><input id="widget.cbid.frpc.common._" type="text" class="cbi-input-text" value=""><div class="btn cbi-button cbi-button-add">+</div></div></div><div class="cbi-value-description">此列表可用于指定此LuCI中未包括的一些其他参数。</div></div></div></div><div id="container.frpc.common.init" data-tab="init" data-tab-active="false"><div class="cbi-value" id="cbi-frpc-common-init"><div id="cbi-frpc-init" class="cbi-section"><h3>启动设置</h3><div id="cbi-frpc-cfg018539" class="cbi-section-node"><div class="cbi-value" id="cbi-frpc-cfg018539-stdout"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.stdout">普通日志</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.stdout" class="cbi-checkbox"><input id="cb022cac49" type="checkbox" value="1"><label for="cb022cac49"></label></div></div></div><div class="cbi-value" id="cbi-frpc-cfg018539-stderr"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.stderr">错误日志</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.stderr" class="cbi-checkbox"><input id="cb5818140d" type="checkbox" value="1"><label for="cb5818140d"></label></div></div></div><div class="cbi-value" id="cbi-frpc-cfg018539-user"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.user">以此用户权限运行</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.user"><select id="widget.cbid.frpc.cfg018539.user" class="cbi-input-select"><option>root</option></select></div></div></div><div class="cbi-value" id="cbi-frpc-cfg018539-group"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.group">以此组权限运行</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.group"><select id="widget.cbid.frpc.cfg018539.group" class="cbi-input-select"><option>root</option></select></div></div></div><div class="cbi-value" id="cbi-frpc-cfg018539-respawn"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.respawn">崩溃时重启</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.respawn" class="cbi-checkbox"><input id="cb8206434b" type="checkbox" value="1"><label for="cb8206434b"></label></div></div></div><div class="cbi-value" id="cbi-frpc-cfg018539-env"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.env">环境变量</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.env" class="cbi-dynlist"><div class="add-item control-group"><input id="widget.cbid.frpc.cfg018539.env" type="text" class="cbi-input-text" value=""><div class="btn cbi-button cbi-button-add">+</div></div></div><div class="cbi-value-description">—<a href="#">—</a>—</div></div></div><div class="cbi-value" id="cbi-frpc-cfg018539-conf_inc"><label class="cbi-value-title" for="widget.cbid.frpc.cfg018539.conf_inc">额外配置</label><div class="cbi-value-field"><div id="cbid.frpc.cfg018539.conf_inc" class="cbi-dynlist"><div class="add-item control-group"><input id="widget.cbid.frpc.cfg018539.conf_inc" type="text" class="cbi-input-text" value=""><div class="btn cbi-button cbi-button-add">+</div></div></div><div class="cbi-value-description">配置文件包含在临时配置文件中</div></div></div></div></div></div></div></div></div><div id="cbi-frpc-conf" class="cbi-section cbi-tblsection"><h3>代理设置</h3><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell">代理名称</th><th class="th cbi-section-table-cell">代理类型</th><th class="th cbi-section-table-cell">本地 IP</th><th class="th cbi-section-table-cell">本地端口</th><th class="th cbi-section-table-cell">远程端口</th><th class="th cbi-section-table-cell cbi-section-actions" style="min-width: 159px; width: 159px;"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-frpc-Jlw6iUCnhi1Q" class="tr cbi-section-table-row"><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 159px; width: 159px;"><div><button class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;">☰</button><button class="btn cbi-button cbi-button-edit">编辑</button><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr><tr id="cbi-frpc-factory_age_voice" class="tr cbi-section-table-row"><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 159px; width: 159px;"><div><button class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;">☰</button><button class="btn cbi-button cbi-button-edit">编辑</button><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add">添加新代理…</button></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0"><ul tabindex="-1"><li selected="">保存并应用</li><li>强制应用</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div></div></div> <button class="cbi-button cbi-button-save">保存</button> <button class="cbi-button cbi-button-reset">复位</button></div></div>
+
+
+
+
+</div>
+
+
+<footer class="mt-auto mb-4 max-w-full mx-6">
+	<div class="glass-panel rounded-lg text-center px-5 py-4">
+		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
+			<div class="flex items-center space-x-3">
+				<img src="../assets/images/brand.png" class="h-6 w-auto">
+				<div class="text-left">
+					<p class="text-neutral-400 text-xs"><span data-theme-version></span></p>
+				</div>
+			</div>
+			<div class="flex items-center space-x-3 text-xs text-neutral-400">
+				<span>LuCI d6167ea</span>
+				<span>·</span>
+				<a href="#" class="hover:text-primary-300 transition-colors">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+</main>
+</div>
+
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden" id="mobileNavbar">
+	<div class="glass-heavy border-t border-white/10">
+		<div class="flex items-center justify-around py-2">
+			<a href="status-overview.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/overview.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="system-terminal.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/terminal.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="services-openclash.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/openclash.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+
+
+			<button class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<svg class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</button>
+		</div>
+	</div>
+</nav>
+
+
+
+
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog"></div></div></body></html>

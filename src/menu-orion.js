@@ -60,15 +60,15 @@ return baseclass.extend({
         this.updateStatusIndicators();
 
         // Start polling and keep a reference so it can be removed on detach
-        this._pollId = poll.add(() => this.updateStatusIndicators());
+        this._pollStatus ??= () => this.updateStatusIndicators();
+        poll.add(this._pollStatus);
     },
 
     detach: function () {
-        if (this._pollId) {
-            poll.remove(this._pollId);
-            this._pollId = null;
+        if (this._pollStatus) {
+            poll.remove(this._pollStatus);
+            this._pollStatus = null;
         }
-        return this.super('detach', arguments);
     },
 
     /**
@@ -233,14 +233,11 @@ return baseclass.extend({
         // Append tab container to main tab menu element
         if (container) {
             container.appendChild(tabContainer);
-            container.style.display = '';
+            document.getElementById('tabmenu-container').style.display = '';
 
             // Recursively render nested tab menus if there's an active node
             if (activeNode) {
-                var nestedTabs = this.renderTabMenu(activeNode, url + '/' + activeNode.name, currentLevel);
-                if (nestedTabs.children.length > 0) {
-                    container.appendChild(nestedTabs);
-                }
+                this.renderTabMenu(activeNode, url + '/' + activeNode.name, currentLevel);
             }
         }
 
@@ -286,26 +283,26 @@ return baseclass.extend({
         const mem = Math.floor(stats.memory);
 
         function getStatusColor(usage) {
-            if (usage > 90) return '#ef4444';
-            if (usage > 70) return '#f59e42';
-            return '#22c55e';
+            if (usage > 90) return '#d46a6a';
+            if (usage > 70) return '#d9a441';
+            return '#3db88b';
         }
 
         const isOnline = stats && stats.isOnline !== false;
 
         container.innerHTML = `
-        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px;">
-            <div style="display: flex; align-items: center; gap: 4px;">
-                <div style="width: 8px; height: 8px; border-radius: 9999px; background: ${getStatusColor(cpu)};"></div>
-                <span style="color: #d4d4d8;">CPU: ${cpu}%</span>
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: ${getStatusColor(cpu)};"></div>
+                <span style="color: #c7cddc;">CPU: ${cpu}%</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 4px;">
-                <div style="width: 8px; height: 8px; border-radius: 9999px; background: ${getStatusColor(mem)};"></div>
-                <span style="color: #d4d4d8;">RAM: ${mem}%</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: ${getStatusColor(mem)};"></div>
+                <span style="color: #c7cddc;">RAM: ${mem}%</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 4px;">
-                <div style="width: 8px; height: 8px; border-radius: 9999px; background: ${isOnline ? '#22c55e' : '#ef4444'};${isOnline ? 'animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;' : ''}"></div>
-                <span style="color: #d4d4d8;">${isOnline ? 'Online' : 'Offline'}</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: ${isOnline ? '#3db88b' : '#d46a6a'};"></div>
+                <span style="color: #c7cddc;">${isOnline ? 'Online' : 'Offline'}</span>
             </div>
         </div>
         `;

@@ -3,6 +3,11 @@
 'require form';
 'require uci';
 
+function loadNavbarFlag(sectionId) {
+	const value = uci.get('orion', sectionId, this.option);
+	return ['1', 'Enable', 'Yes'].includes(value) ? '1' : '0';
+}
+
 return view.extend({
 	load: function() {
 		return uci.load('orion');
@@ -28,14 +33,16 @@ return view.extend({
 		o.rmempty = false;
 
 		o = s.option(form.Flag, 'enable', _('Enable'));
-		o.default = 'Enable';
+		o.default = '1';
+		o.rmempty = false;
+		o.load = loadNavbarFlag;
 
 		o = s.option(form.Value, 'line', _('Order'));
 		o.default = '1';
 		o.datatype = 'uinteger';
 
 		o = s.option(form.Flag, 'newtab', _('Open in New Tab'));
-		o.default = 'No';
+		o.load = loadNavbarFlag;
 
 		o = s.option(form.ListValue, 'icon', _('Icon'));
 		o.value('resources/icons/navbar/overview.png', _('Overview'));

@@ -2,8 +2,8 @@
 	import { getuid, getspnam } from 'luci.core';
 
 	const boardinfo = ubus.call('system', 'board');
-	const node = dispatcher.context?.dispatched;
-	const path = ctx.request_path ? join('-', ctx.request_path) : '';
+	const page = dispatched ?? node;
+	const path = join('-', ctx.request_path ?? []);
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
@@ -15,20 +15,20 @@
 	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"/>
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="mobile-web-app-capable" content="yes">
-	<meta name="theme-color" content="#09c">
+	<meta name="theme-color" content="#08090e">
 	<meta name="msapplication-tap-highlight" content="no">
-	<meta name="msapplication-TileColor" content="#09c">
+	<meta name="msapplication-TileColor" content="#08090e">
 	<meta name="application-name" content="{{ striptags(boardinfo.hostname ?? '?') }} - LuCI">
 	<meta name="apple-mobile-web-app-title" content="{{ striptags(boardinfo.hostname ?? '?') }} - LuCI">
 	<link rel="stylesheet" href="{{ media }}/orion.css">
 	<link rel="shortcut icon" href="{{ media }}/resources/favicon.ico">
-	{% if (node?.css): %}
-	<link rel="stylesheet" href="{{ resource }}/{{ node.css }}">
+	{% if (page?.css): %}
+	<link rel="stylesheet" href="{{ resource }}/{{ entityencode(page.css, true) }}">
 	{% endif %}
 	<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
 	<script src="{{ resource }}/cbi.js"></script>
 	<script src="{{ media }}/resources/js/orion.js"></script>
-	<title>{{ striptags(`${boardinfo.hostname ?? '?'}${node ? ` - ${node.title}` : ''}`) }} - LuCI</title>
+	<title>{{ striptags(`${boardinfo.hostname ?? '?'}${page?.title ? ` - ${_(page.title)}` : ''}`) }} - LuCI</title>
 	{% if (css): %}
 	<style title="text/css">{{ css }}</style>
 	{% endif %}
@@ -37,16 +37,15 @@
 <body class="min-h-screen bg-dark font-inter antialiased overflow-x-hidden lang_{{ dispatcher.lang }} {{ ctx.authsession ? 'logged-in' : '' }} {{ path != '' ? 'node-' + entityencode(path, true) : 'node-main-login' }}" data-page="{{ entityencode(path, true) }}">
 
 <!-- Main Header -->
-<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b border-white/10 animate-fade-in">
+<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b animate-fade-in">
 	<div class="max-w-full h-16">
 		<div class="flex items-center justify-between h-full px-6 lg:px-8">
 			<!-- Logo Section -->
 			<div class="flex items-center space-x-4">
 				<a id="logo" href="{{ ctx.authsession ? dispatcher.build_url('admin/status/overview') : '#' }}"
-				   class="flex items-center space-x-3 group transition-all duration-300 hover:scale-105">
+				   class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
 					<div class="relative">
-						<img src="{{ media }}/resources/images/brand.png" alt="OpenWrt" class="h-8 w-auto transition-all duration-300 group-hover:brightness-110">
-						<div class="absolute inset-0 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
+						<img src="{{ media }}/resources/images/brand.png" alt="OpenWrt" class="h-7 w-auto">
 					</div>
 					<div class="hidden sm:block">
 						<p class="text-xs text-neutral-400">OpenWrt Management</p>
@@ -78,7 +77,7 @@
 	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300" onclick="toggleSidebar()"></div>
 
 	<!-- Main Content Area -->
-	<main class="flex-1 lg:ml-64 transition-all duration-300">
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
 		<!-- Top Navigation Tabs -->
 		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
 			<div class="px-6 py-3">

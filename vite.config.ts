@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from "fs/promises";
 import { dirname, join, resolve } from "path";
 import type { AtRule, Container } from "postcss";
 import { minify as terserMinify } from "terser";
-import { defineConfig, loadEnv, Plugin, ResolvedConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin, type ResolvedConfig } from "vite";
 
 const CURRENT_DIR = process.cwd();
 const BUILD_OUTPUT = resolve(CURRENT_DIR, "htdocs/luci-static");
@@ -27,22 +27,18 @@ function createLuciJsCompressPlugin(): Plugin {
       ];
 
       for (const { src, dest } of jsFiles) {
-        try {
-          const filePath = resolve(CURRENT_DIR, src);
-          const sourceCode = await readFile(filePath, "utf-8");
-          const compressed = await terserMinify(sourceCode, {
-            parse: { bare_returns: true },
-            compress: false,
-            mangle: false,
-            format: { comments: false, beautify: false },
-          });
+        const filePath = resolve(CURRENT_DIR, src);
+        const sourceCode = await readFile(filePath, "utf-8");
+        const compressed = await terserMinify(sourceCode, {
+          parse: { bare_returns: true },
+          compress: false,
+          mangle: false,
+          format: { comments: false, beautify: false },
+        });
 
-          const outputPath = join(outDir, dest);
-          await mkdir(dirname(outputPath), { recursive: true });
-          await writeFile(outputPath, compressed.code || sourceCode, "utf-8");
-        } catch (error: any) {
-          console.error(`JS compress failed: ${src}`, error?.message);
-        }
+        const outputPath = join(outDir, dest);
+        await mkdir(dirname(outputPath), { recursive: true });
+        await writeFile(outputPath, compressed.code || sourceCode, "utf-8");
       }
     },
   };
@@ -57,15 +53,11 @@ function createStaticAssetsCopyPlugin(): Plugin {
       const publicDir = resolve(CURRENT_DIR, "public");
       const targetDir = resolve(BUILD_OUTPUT, "orion/resources");
 
-      try {
-        cpSync(publicDir, targetDir, {
-          recursive: true,
-          force: true,
-        });
-        console.log(`✓ Copied static assets from public/ to htdocs/luci-static/orion/resources/`);
-      } catch (error: any) {
-        console.error(`Failed to copy static assets:`, error?.message);
-      }
+      cpSync(publicDir, targetDir, {
+        recursive: true,
+        force: true,
+      });
+      console.log(`✓ Copied static assets from public/ to htdocs/luci-static/orion/resources/`);
     },
   };
 }

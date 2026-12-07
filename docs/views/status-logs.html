@@ -1,0 +1,321 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>系统日志 · Orion</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../orion.css"><link rel="stylesheet" href="../preview.css"><script defer src="../version.js"></script><script defer src="../preview.js"></script></head><body class="min-h-screen bg-dark font-inter antialiased overflow-x-hidden lang_zh-cn logged-in node-admin-status-logs-syslog" data-page="admin-status-logs-syslog">
+
+
+<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b animate-fade-in">
+	<div class="max-w-full h-16">
+		<div class="flex items-center justify-between h-full px-6 lg:px-8">
+
+			<div class="flex items-center space-x-4">
+				<a id="logo" href="status-overview.html" class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
+					<div class="relative">
+						<img src="../assets/images/brand.png" class="h-7 w-auto">
+					</div>
+					<div class="hidden sm:block">
+						<p class="text-xs text-neutral-400">OpenWrt Management</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="hidden lg:flex items-center space-x-3">
+				<div id="monitor" class="flex items-center space-x-2">
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">CPU: 4%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">RAM: 22%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">Online</span>
+            </div>
+        </div>
+        </div>
+			</div>
+
+			<div class="flex items-center space-x-3">
+				<div class="status" id="indicators"><span data-indicator="poll-status" data-style="active">刷新</span></div>
+			</div>
+		</div>
+	</div>
+</header>
+
+
+<div class="flex min-h-screen pt-16">
+
+	<aside class="sidebar-orion -translate-x-full lg:translate-x-0 custom-scrollbar" id="sidebar">
+		<nav class="p-4 space-y-2" id="mainmenu">
+
+		<ul class="nav active"><li class="slide active"><a href="#" class="menu active" data-title="Status"><span>状态</span></a><ul class="slide-menu active"><li class=""><a href="status-overview.html" class="food" data-title="Overview"><span>概览</span></a></li><li class=""><a href="status-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="status-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li><li class=" active"><a href="status-logs.html" class="food active" data-title="System_Log"><span>系统日志</span></a></li><li class=""><a href="status-processes.html" class="food" data-title="Processes"><span>进程</span></a></li><li class=""><a href="status-realtime.html" class="food" data-title="Realtime_Graphs"><span>实时信息</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="System"><span>系统</span></a><ul class="slide-menu"><li class=""><a href="system-settings.html" class="food" data-title="System"><span>系统</span></a></li><li class=""><a href="system-admin.html" class="food" data-title="Administration"><span>管理权</span></a></li><li class=""><a href="system-packages.html" class="food" data-title="Software"><span>软件包</span></a></li><li class=""><a href="system-startup.html" class="food" data-title="Startup"><span>启动项</span></a></li><li class=""><a href="system-crontab.html" class="food" data-title="Scheduled_Tasks"><span>计划任务</span></a></li><li class=""><a href="system-mounts.html" class="food" data-title="Mount_Points"><span>挂载点</span></a></li><li class=""><a href="system-orion.html" class="food" data-title="Orion_Theme"><span>Orion Theme</span></a></li><li class=""><a href="system-flash.html" class="food" data-title="Backup_/_Flash_Firmware"><span>备份与更新</span></a></li><li class=""><a href="system-reboot.html" class="food" data-title="Reboot"><span>重启</span></a></li><li class=""><a href="system-terminal.html" class="food" data-title="Terminal"><span>终端</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Services"><span>服务</span></a><ul class="slide-menu"><li class=""><a href="services-oaf.html" class="food" data-title="Parental_Control"><span>OAF行为管理</span></a></li><li class=""><a href="services-openclash.html" class="food" data-title="OpenClash"><span>OpenClash</span></a></li><li class=""><a href="services-ddns.html" class="food" data-title="Dynamic_DNS"><span>动态 DNS</span></a></li><li class=""><a href="services-bandwidth.html" class="food" data-title="Bandwidth_Monitor"><span>带宽监控</span></a></li><li class=""><a href="services-wol.html" class="food" data-title="Wake_on_LAN"><span>网络唤醒</span></a></li><li class=""><a href="services-ddns-go.html" class="food" data-title="DDNS-Go"><span>DDNS-Go</span></a></li><li class=""><a href="services-frp.html" class="food" data-title="frp_Client"><span>frp 客户端</span></a></li><li class=""><a href="services-upnp.html" class="food" data-title="UPnP_IGD_&amp;_PCP"><span>UPnP IGD 和 PCP</span></a></li><li class=""><a href="services-kms.html" class="food" data-title="Vlmcsd_KMS_Server"><span>Vlmcsd KMS 服务器</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="VPN"><span>VPN</span></a><ul class="slide-menu"><li class=""><a href="vpn-openvpn.html" class="food" data-title="OpenVPN"><span>OpenVPN</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Network"><span>网络</span></a><ul class="slide-menu"><li class=""><a href="network-interfaces.html" class="food" data-title="Interfaces"><span>接口</span></a></li><li class=""><a href="network-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="network-dhcp.html" class="food" data-title="DHCP"><span>DHCP</span></a></li><li class=""><a href="network-dns.html" class="food" data-title="DNS"><span>DNS</span></a></li><li class=""><a href="network-diagnostics.html" class="food" data-title="Diagnostics"><span>网络诊断</span></a></li><li class=""><a href="network-sqm.html" class="food" data-title="SQM_QoS"><span>SQM 队列管理</span></a></li><li class=""><a href="network-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li></ul></li><li class=""><a href="login.html" class="food" data-title="Log_out"><span>退出</span></a></li></ul></nav>
+	</aside>
+
+
+	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300"></div>
+
+
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
+
+		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
+			<div class="px-6 py-3">
+				<nav class="flex space-x-1" id="tabmenu">
+
+				<ul class="tabs"><li class="tabmenu-item-syslog active"><a href="status-logs.html">系统日志</a></li><li class="tabmenu-item-dmesg "><a href="status-logs.html">内核日志</a></li></ul></nav>
+			</div>
+		</div>
+
+
+		<div class="lg:hidden bg-dark-light/30 border-b border-white/10" id="modemenu-container" style="display:none">
+			<div class="p-4">
+				<div class="flex flex-wrap gap-2" id="modemenu">
+
+				</div>
+			</div>
+		</div>
+
+
+		<div class="flex-1" id="maincontent">
+
+
+
+
+
+
+
+<div id="view"><div id="content_syslog"><div class="orion-logs-topbar"><div class="orion-logs-title-group"><h2>系统日志</h2><span class="orion-logs-stream-badge"><span class="orion-logs-live-dot"></span><span id="orionLogsCount">syslog · 160 / 1000 行</span></span></div><div class="orion-logs-header-actions"><button type="button" class="btn orion-logs-tool-btn">复制</button><button type="button" class="btn orion-logs-tool-btn">下载 .log</button></div></div><div class="orion-logs-panel orion-card-featured"><div class="orion-logs-row1"><div class="orion-logs-compound orion-logs-kw"><div class="orion-logs-seg"><button type="button" class="orion-logs-seg-btn active">包含</button><button type="button" class="orion-logs-seg-btn">排除</button></div><input id="logTextFilter" class="cbi-input-text" placeholder="过滤关键字、进程名（如 netifd / dnsmasq）..." value=""><input id="invertLogTextSearch" type="checkbox" class="cbi-input-checkbox orion-sr-checkbox"></div><div class="orion-logs-compound orion-logs-select-box"><button type="button" class="orion-logs-ex-btn">!</button><span class="orion-logs-prefix">类型</span><select id="logFacilitySelect" class="cbi-input-select" style="margin-bottom: 0px;"><option value="any">任意</option><option value="kern">内核</option><option value="user">用户</option><option value="mail">邮件</option><option value="daemon">守护进程</option><option value="auth">认证</option><option value="syslog">系统日志</option><option value="lpr">远程打印机协议</option><option value="news">消息</option><option value="uucp">UUCP</option><option value="cron">Cron</option><option value="authpriv">认证权限</option><option value="ftp">FTP</option><option value="ntp">网络时间协议</option><option value="security">日志审查</option><option value="console">日志警报</option><option value="cron">调度守护进程</option><option value="local0">本地 0</option><option value="local1">本地 1</option><option value="local2">本地 2</option><option value="local3">本地 3</option><option value="local4">本地 4</option><option value="local5">本地 5</option><option value="local6">本地 6</option><option value="local7">本地 7</option></select><input id="invertLogFacilitySearch" type="checkbox" class="cbi-input-checkbox orion-sr-checkbox"></div><div class="orion-logs-compound orion-logs-select-box"><button type="button" class="orion-logs-ex-btn">!</button><span class="orion-logs-prefix">级别</span><select id="logSeveritySelect" class="cbi-input-select" style="margin-bottom: 0px;"><option value="any">任意</option><option value="emerg">紧急</option><option value="alert">警报</option><option value="crit">严重</option><option value="err">错误</option><option value="warn">警告</option><option value="notice">通知</option><option value="info">信息</option><option value="debug">调试</option></select><input id="invertLogSeveritySearch" type="checkbox" class="cbi-input-checkbox orion-sr-checkbox"></div><div class="orion-logs-compound orion-logs-rows-box"><span class="orion-logs-prefix">行数</span><input id="logMaxRows" placeholder="1000" type="number" class="cbi-input" value=""></div></div><div class="orion-logs-row2"><div class="orion-logs-sev-chips"><button type="button" class="orion-logs-sev-chip active"><span>全部</span><span class="orion-chip-cnt">160</span></button><button type="button" class="orion-logs-sev-chip"><span class="orion-dot orion-dot-danger"></span><span>err</span><span class="orion-chip-cnt">20</span></button><button type="button" class="orion-logs-sev-chip"><span class="orion-dot orion-dot-warning"></span><span>warn</span><span class="orion-chip-cnt">20</span></button><button type="button" class="orion-logs-sev-chip"><span class="orion-dot orion-dot-accent"></span><span>notice</span><span class="orion-chip-cnt">40</span></button><button type="button" class="orion-logs-sev-chip"><span class="orion-dot orion-dot-info"></span><span>info</span><span class="orion-chip-cnt">80</span></button></div><div class="orion-logs-nav-btns"><button type="button" class="orion-logs-ghost-btn">↓ 跳到底部</button><button type="button" class="orion-logs-ghost-btn">↑ 回到顶部</button><button type="button" class="orion-logs-ghost-btn">↻ 重置</button></div></div></div><div class="orion-logs-terminal"><div class="orion-logs-term-head"><span>SYSLOG STREAM</span><button type="button" class="orion-logs-wrap-btn">自动换行：关</button></div><textarea rows="160" wrap="off" id="syslog" style="font-size:12px" readonly="readonly" class="orion-syslog-textarea">Mon Dec  7 09:00:00 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:01 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:02 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:03 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:04 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:05 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:06 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:07 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:08 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:09 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:10 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:11 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:12 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:13 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:14 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:15 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:16 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:17 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:18 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:19 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:20 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:21 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:22 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:23 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:24 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:25 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:26 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:27 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:28 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:29 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:30 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:31 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:32 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:33 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:34 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:35 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:36 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:37 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:38 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:39 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:40 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:41 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:42 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:43 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:44 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:45 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:46 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:47 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:48 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:49 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:50 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:51 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:00:52 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:00:53 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:00:54 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:00:55 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:00:56 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:00:57 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:00:58 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:00:59 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:00 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:01 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:02 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:03 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:04 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:05 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:06 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:07 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:08 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:09 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:10 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:11 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:12 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:13 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:14 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:15 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:16 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:17 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:18 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:19 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:20 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:21 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:22 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:23 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:24 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:25 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:26 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:27 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:28 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:29 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:30 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:31 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:32 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:33 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:34 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:35 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:36 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:37 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:38 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:39 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:40 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:41 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:42 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:43 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:44 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:45 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:46 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:47 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:48 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:49 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:50 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:51 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:01:52 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:01:53 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:01:54 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:01:55 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:01:56 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:01:57 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:01:58 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:01:59 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:02:00 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:02:01 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:02:02 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:02:03 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:02:04 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:02:05 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:02:06 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:02:07 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:02:08 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:02:09 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:02:10 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:02:11 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:02:12 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:02:13 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:02:14 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:02:15 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:02:16 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:02:17 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:02:18 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:02:19 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:02:20 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:02:21 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:02:22 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:02:23 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:02:24 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:02:25 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:02:26 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:02:27 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:02:28 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:02:29 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:02:30 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:02:31 2026 daemon.err demo-service: Sample connection timed out
+Mon Dec  7 09:02:32 2026 daemon.info netifd: Interface lan is ready
+Mon Dec  7 09:02:33 2026 daemon.info dnsmasq: DHCPACK 192.0.2.24 demo-client
+Mon Dec  7 09:02:34 2026 daemon.notice netifd: Network device eth0 link is up
+Mon Dec  7 09:02:35 2026 daemon.info dnsmasq: using local addresses only for domain example.test
+Mon Dec  7 09:02:36 2026 daemon.warn odhcpd: Example prefix has no default route
+Mon Dec  7 09:02:37 2026 daemon.info uhttpd: Demo web session opened
+Mon Dec  7 09:02:38 2026 daemon.notice netifd: Interface wan is up
+Mon Dec  7 09:02:39 2026 daemon.err demo-service: Sample connection timed out</textarea><div class="orion-logs-term-foot"><span id="orionLogsFootInfo">点击筛选框左侧 [!] 可反选排除该条件</span><button type="button" class="orion-logs-foot-top">↑ 回到顶部</button></div></div></div></div>
+
+
+
+
+</div>
+
+
+<footer class="mt-auto mb-4 max-w-full mx-6">
+	<div class="glass-panel rounded-lg text-center px-5 py-4">
+		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
+			<div class="flex items-center space-x-3">
+				<img src="../assets/images/brand.png" class="h-6 w-auto">
+				<div class="text-left">
+					<p class="text-neutral-400 text-xs"><span data-theme-version></span></p>
+				</div>
+			</div>
+			<div class="flex items-center space-x-3 text-xs text-neutral-400">
+				<span>LuCI d6167ea</span>
+				<span>·</span>
+				<a href="#" class="hover:text-primary-300 transition-colors">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+</main>
+</div>
+
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden" id="mobileNavbar">
+	<div class="glass-heavy border-t border-white/10">
+		<div class="flex items-center justify-around py-2">
+			<a href="status-overview.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/overview.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="system-terminal.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/terminal.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="services-openclash.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/openclash.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+
+
+			<button class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<svg class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</button>
+		</div>
+	</div>
+</nav>
+
+
+
+
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog"></div></div></body></html>

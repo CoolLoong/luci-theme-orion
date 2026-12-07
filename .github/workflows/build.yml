@@ -1,8 +1,9 @@
-name: Build IPK
+name: Build LuCI theme packages
 
 on:
   push:
-    tags: ['v*']
+    tags:
+      - 'v[0-9][0-9].[0-9][0-9]-*'
   workflow_dispatch:
 
 concurrency:
@@ -10,12 +11,70 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SDK_URL: https://downloads.immortalwrt.org/releases/24.10.1/targets/x86/64/immortalwrt-sdk-24.10.1-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
   SDK_DIR: /home/runner/sdk
 
 jobs:
-  build:
+  resolve:
+    name: Resolve build targets
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.resolve.outputs.matrix }}
+      theme_version: ${{ steps.resolve.outputs.theme_version }}
+      prerelease: ${{ steps.resolve.outputs.prerelease }}
+    steps:
+      - name: Resolve baseline and version
+        id: resolve
+        shell: bash
+        run: |
+          target_2512='{"series":"25.12","version":"25.12.2","gcc":"14.3.0","format":"apk"}'
+          target_2410='{"series":"24.10","version":"24.10.4","gcc":"13.3.0","format":"ipk"}'
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+            if [[ ! "$tag" =~ ^v([0-9]{2}\.[0-9]{2})-([0-9]+\.[0-9]+\.[0-9]+)(-(alpha|beta|rc)\.([0-9]+))?$ ]]; then
+              echo "::error::Invalid tag '$tag'. Expected v<YY.MM>-<X.Y.Z> or v<YY.MM>-<X.Y.Z>-(alpha|beta|rc).<N> (e.g. v25.12-1.0.0)"
+              exit 1
+            fi
+            baseline="${BASH_REMATCH[1]}"
+            theme_version="${tag#*-}"
+            pre_type="${BASH_REMATCH[4]}"
+
+            if [ -n "$pre_type" ]; then
+              prerelease="true"
+            else
+              prerelease="false"
+            fi
+
+            case "$baseline" in
+              25.12)
+                matrix="[${target_2512}]"
+                ;;
+              24.10)
+                matrix="[${target_2410}]"
+                ;;
+              *)
+                echo "::error::Unsupported baseline '$baseline' in tag '$tag'. Supported: 25.12, 24.10"
+                exit 1
+                ;;
+            esac
+          else
+            matrix="[${target_2512},${target_2410}]"
+            theme_version=""
+            prerelease="false"
+          fi
+
+          printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
+          printf 'theme_version=%s\n' "$theme_version" >> "$GITHUB_OUTPUT"
+          printf 'prerelease=%s\n' "$prerelease" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ImmortalWrt ${{ matrix.version }} (${{ matrix.format }})
+    needs: resolve
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.resolve.outputs.matrix) }}
 
     steps:
       - name: Checkout theme source
@@ -24,71 +83,89 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt -y update
-          sudo apt install -y build-essential gawk git gettext libncurses-dev libssl-dev \
+          sudo apt install -y build-essential coreutils gawk git gettext libncurses-dev libssl-dev \
             python3 python3-setuptools rsync unzip wget zstd
+
+      - name: Verify GNU install
+        run: |
+          if ! LC_ALL=C install --version | grep -F 'install (GNU coreutils)'; then
+            echo "::error::The ImmortalWrt SDK requires GNU install from coreutils."
+            exit 1
+          fi
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
-
-      - name: Cache SDK
-        id: cache-sdk
-        uses: actions/cache@v4
         with:
-          path: ${{ env.SDK_DIR }}
-          key: immortalwrt-sdk-24.10.1-x86-64
+          bun-version: 1.4.3
 
-      - name: Download and extract SDK
-        if: steps.cache-sdk.outputs.cache-hit != 'true'
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download and verify SDK
+        env:
+          IMMORTALWRT_VERSION: ${{ matrix.version }}
+          IMMORTALWRT_GCC: ${{ matrix.gcc }}
         run: |
-          wget -q "${{ env.SDK_URL }}" -O /tmp/sdk.tar.zst
-          mkdir -p ${{ env.SDK_DIR }}
-          tar --zstd -xf /tmp/sdk.tar.zst -C ${{ env.SDK_DIR }} --strip-components=1
-          rm -f /tmp/sdk.tar.zst
+          sdk_url="https://downloads.immortalwrt.org/releases/$IMMORTALWRT_VERSION/targets/x86/64"
+          sdk_archive="immortalwrt-sdk-$IMMORTALWRT_VERSION-x86-64_gcc-${IMMORTALWRT_GCC}_musl.Linux-x86_64.tar.zst"
+          download_dir=$(mktemp -d)
+          trap 'rm -rf "$download_dir"' EXIT
+          cd "$download_dir"
+          wget -q "$sdk_url/$sdk_archive"
+          wget -q "$sdk_url/sha256sums"
+          awk -v file="$sdk_archive" '$2 == file || $2 == "*" file { print }' sha256sums | sha256sum --check
+          mkdir -p "$SDK_DIR"
+          tar --zstd -xf "$sdk_archive" -C "$SDK_DIR" --strip-components=1
 
       - name: Update and install feeds
-        if: steps.cache-sdk.outputs.cache-hit != 'true'
+        working-directory: ${{ env.SDK_DIR }}
         run: |
-          cd ${{ env.SDK_DIR }}
           ./scripts/feeds update -a
-          ./scripts/feeds install -a
+          ./scripts/feeds install -p luci luci-base
 
       - name: Copy theme package into SDK
+        env:
+          THEME_VERSION_OVERRIDE: ${{ needs.resolve.outputs.theme_version }}
         run: |
-          PKG_DIR=${{ env.SDK_DIR }}/package/luci-theme-orion
-          rm -rf "$PKG_DIR"
-          mkdir -p "$PKG_DIR"
-          cp -a . "$PKG_DIR/"
-          rm -rf "$PKG_DIR/.git"
+          package_dir="$SDK_DIR/package/luci-theme-orion"
+          mkdir -p "$package_dir"
+          git archive HEAD | tar -xf - -C "$package_dir"
+          if [ -n "$THEME_VERSION_OVERRIDE" ]; then
+            printf '%s\n' "$THEME_VERSION_OVERRIDE" > "$package_dir/VERSION"
+          fi
 
       - name: Generate config
+        working-directory: ${{ env.SDK_DIR }}
         run: |
-          cd ${{ env.SDK_DIR }}
-          cat > .config <<EOF
-          CONFIG_PACKAGE_luci-theme-orion=m
-          EOF
+          printf '%s\n' 'CONFIG_PACKAGE_luci-theme-orion=m' > .config
           make defconfig
+          grep -qx 'CONFIG_PACKAGE_luci-theme-orion=m' .config
 
-      - name: Build IPK
-        run: |
-          cd ${{ env.SDK_DIR }}
-          make package/luci-theme-orion/{clean,compile} V=s -j$(nproc)
+      - name: Build package
+        working-directory: ${{ env.SDK_DIR }}
+        run: make package/luci-theme-orion/compile V=s -j"$(nproc)"
 
-      - name: Collect IPK
+      - name: Collect package
+        env:
+          PACKAGE_FORMAT: ${{ matrix.format }}
         run: |
           mkdir -p artifacts
-          find ${{ env.SDK_DIR }}/bin -name "luci-theme-orion*.ipk" -exec cp {} artifacts/ \;
+          find "$SDK_DIR/bin" -type f -name "luci-theme-orion*.$PACKAGE_FORMAT" -exec cp {} artifacts/ \;
           ls -lh artifacts/
 
-      - name: Upload IPK artifact
+      - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: luci-theme-orion
-          path: artifacts/*.ipk
+          name: luci-theme-orion-${{ matrix.version }}-${{ matrix.format }}
+          path: artifacts/*.${{ matrix.format }}
+          if-no-files-found: error
 
   release:
-    needs: build
+    needs: [resolve, build]
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref_type == 'tag'
 
     permissions:
       contents: write
@@ -103,5 +180,6 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/*.ipk
+          files: artifacts/*
+          prerelease: ${{ needs.resolve.outputs.prerelease == 'true' }}
           generate_release_notes: true

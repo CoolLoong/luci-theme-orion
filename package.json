@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/clean.js && vite build",
-    "clean": "node scripts/clean.js"
+    "clean": "node scripts/clean.js",
+    "preview:version": "node scripts/preview-version.js"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.11",

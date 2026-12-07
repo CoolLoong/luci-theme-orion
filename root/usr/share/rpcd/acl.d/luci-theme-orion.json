@@ -1,0 +1,7 @@
+{
+	"luci-theme-orion": {
+		"description": "Manage Orion theme settings",
+		"read": { "uci": [ "orion" ] },
+		"write": { "uci": [ "orion" ] }
+	}
+}

@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>登录 · Orion</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../orion.css"><link rel="stylesheet" href="../preview.css"><script defer src="../version.js"></script><script defer src="../preview.js"></script></head><body class="min-h-screen bg-dark font-inter antialiased overflow-hidden" style="background: linear-gradient(135deg, rgba(8, 9, 14, 0.92) 0%, rgba(16, 18, 27, 0.88) 100%), url('../assets/images/background.png') center/cover fixed;">
+
+
+<div class="min-h-screen flex items-center justify-center p-4 relative z-10">
+	<div class="w-full max-w-md">
+
+		<div class="text-center mb-6 animate-fade-in">
+			<div class="relative inline-block mb-4">
+				<img src="../assets/images/brand.png" alt="Orion" class="h-14 w-auto mx-auto">
+			</div>
+			<p class="text-neutral-400 text-xs">OpenWrt Management Portal</p>
+			<div class="mt-3">
+				<img src="../assets/images/openwrt20thanniversary.png" alt="OpenWrt" class="h-7 w-auto mx-auto opacity-75">
+			</div>
+		</div>
+
+
+		<div class="glass-ultra orion-card-featured rounded-lg p-7 animate-glass-appear">
+			<div class="text-center mb-6">
+				<h2 class="text-xl font-semibold text-white mb-2">Sign In</h2>
+				<p class="text-neutral-400 text-sm">Please enter your credentials to continue</p>
+			</div>
+
+
+
+
+			<form novalidate class="space-y-5" id="loginForm">
+
+				<div class="space-y-2">
+					<label for="luci_username" class="block text-sm font-medium text-neutral-300">
+						用户名
+					</label>
+					<div class="relative group">
+						<input type="text"  id="luci_username" value="demo" autocomplete="off" readonly class="w-full rounded-md px-3.5 py-2.5 !pl-12 text-sm text-white placeholder-neutral-500 focus:outline-none transition-colors duration-150" placeholder="Enter username" required="">
+						<div class="absolute inset-y-0 left-0 flex items-center pl-3.5">
+							<svg class="w-4 h-4 text-neutral-500 group-focus-within:text-[#b5aaff] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+							</svg>
+						</div>
+					</div>
+				</div>
+
+
+				<div class="space-y-2">
+					<label for="luci_password" class="block text-sm font-medium text-neutral-300">
+						密码
+					</label>
+					<div class="relative group">
+						<input type="password"  id="luci_password" autocomplete="off" readonly class="w-full rounded-md px-3.5 py-2.5 !pl-12 pr-11 text-sm text-white placeholder-neutral-500 focus:outline-none transition-colors duration-150" placeholder="Enter password">
+						<div class="absolute inset-y-0 left-0 flex items-center pl-3.5">
+							<svg class="w-4 h-4 text-neutral-500 group-focus-within:text-[#b5aaff] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+							</svg>
+						</div>
+						<button type="button" data-action="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-neutral-500 hover:text-primary-400 transition-colors">
+							<svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+							</svg>
+						</button>
+					</div>
+				</div>
+
+
+				<div class="pt-1">
+					<button type="submit" class="btn-primary w-full py-2.5 text-sm font-semibold rounded-md transition-colors duration-150" id="loginButton">
+						<span id="loginButtonText">Sign In</span>
+						<svg id="loginSpinner" class="hidden w-5 h-5 ml-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+							<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+						</svg>
+					</button>
+				</div>
+			</form>
+
+
+			<div class="mt-8 pt-6 border-t border-white/10">
+				<div class="flex items-center justify-center space-x-4 text-sm">
+					<a href="#" class="text-neutral-400 hover:text-primary-400 transition-colors" data-action="showHelp">
+						Need Help?
+					</a>
+					<span class="text-neutral-600">•</span>
+					<a href="guide-menu.html" class="text-neutral-400 hover:text-primary-400 transition-colors">
+						About Orion
+					</a>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="text-center mt-6 text-neutral-500 text-xs animate-fade-in animation-delay-300">
+			<p>Orion Theme <span data-theme-version></span></p>
+			<p class="mt-1">Powered by OpenWrt &amp; LuCI</p>
+		</div>
+	</div>
+</div>
+
+
+<div id="helpModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75">
+	<div class="glass-ultra rounded-lg p-5 max-w-md w-full animate-glass-appear">
+		<div class="flex items-center justify-between mb-4">
+			<h3 class="text-lg font-semibold text-white">Login Help</h3>
+			<button data-action="hideHelp" class="text-neutral-400 hover:text-white transition-colors">
+				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+				</svg>
+			</button>
+		</div>
+		<div class="space-y-3 text-sm text-neutral-300">
+			<p>Sign in using the credentials configured on this router.</p>
+		</div>
+	</div>
+</div>
+
+
+
+
+<style>
+	@keyframes float {
+		0%, 100% {
+			transform: translateY(0px) rotate(0deg);
+		}
+		33% {
+			transform: translateY(-20px) rotate(120deg);
+		}
+		66% {
+			transform: translateY(-10px) rotate(240deg);
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes glass-appear {
+		from {
+			opacity: 0;
+			transform: scale(0.95);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	.animate-fade-in {
+		animation: fade-in 0.6s ease-out;
+	}
+
+	.animate-glass-appear {
+		animation: glass-appear 0.5s ease-out;
+	}
+
+	.animation-delay-300 {
+		animation-delay: 300ms;
+	}
+
+	.animation-delay-500 {
+		animation-delay: 500ms;
+	}
+
+	.glass-ultra {
+		background: var(--orion-bg-surface);
+		border: 1px solid var(--orion-border-default);
+		box-shadow: var(--orion-shadow-popover);
+	}
+
+	.shadow-hero-xl {
+		box-shadow: var(--orion-shadow-popover);
+	}
+
+	.text-shadow {
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+	}
+</style>
+
+
+</body></html>

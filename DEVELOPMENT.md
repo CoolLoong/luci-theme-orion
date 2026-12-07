@@ -257,6 +257,9 @@ Key plugins in `vite.config.ts`:
 ---
 
 ## OpenWrt Packaging
+
+Build with the SDK for the target firmware. The package workflow covers ImmortalWrt 25.12.2 (`.apk`) and 24.10.4 (`.ipk`). The theme build uses Bun 1.4.3, Node.js 22, and the repository's `bun.lock`.
+
 ### Makefile Build Process
 
 ```
@@ -266,8 +269,8 @@ make package/luci-theme-orion/compile
    └─ Copy source files to build directory
     ↓
 2. Build/Compile
-   ├─ npm install --production=false
-   └─ npm run build
+   ├─ bun install --frozen-lockfile
+   └─ bun run build
     ↓
 3. Package/Install
    ├─ Install to /www/luci-static/orion/
@@ -280,17 +283,28 @@ make package/luci-theme-orion/compile
 |--------|-------------------|
 | `htdocs/luci-static/orion/*` | `/www/luci-static/orion/` |
 | `htdocs/luci-static/resources/*` | `/www/luci-static/resources/` |
-| `ucode/view/*` | `/usr/share/rpcd/ucode/luci/` |
+| `ucode/view/*` | `/www/luci-static/resources/view/` |
 | `ucode/template/*` | `/usr/share/ucode/luci/template/` |
 | `root/*` | `/` (system root) |
 
+### Release Tag Convention
+
+Tags follow `v<YY.MM>-<X.Y.Z>` (or `v<YY.MM>-<X.Y.Z>-(alpha|beta|rc).<N>` for pre-releases):
+
+- `<YY.MM>`: OpenWrt / ImmortalWrt baseline series (`25.12` builds ImmortalWrt `25.12.2` `.apk`; `24.10` builds ImmortalWrt `24.10.4` `.ipk`).
+- `<X.Y.Z>`: Orion theme SemVer version (e.g. `v25.12-1.0.0`, `v25.12-1.0.0-rc.1`, `v24.10-1.0.0`).
+- CI writes the tag’s SemVer to the SDK copy of `VERSION`. Local builds use the repository’s `VERSION`. Both templates show that version, while package metadata maps suffixes such as `-rc.1` to `_rc1`. Run `bun run preview:version` after changing `VERSION` to refresh the offline preview.
+
 ### Manual Installation
 
-**deployment**:
-```bash
-sshpass -p 'YOUR_PASSWORD' scp -o StrictHostKeyChecking=no luci-theme-orion_0.0.1-r1_all.ipk root@192.168.4.1:/root && sshpass -p 'YOUR_PASSWORD' ssh -o StrictHostKeyChecking=no root@192.168.4.1 'cd /root && opkg install --force-reinstall luci-theme-orion_0.0.1-r1_all.ipk && /etc/init.d/uhttpd restart'
+Use the package manager supplied by the test firmware. If the APK was built with a separate SDK key, verify the signing key and configure it as trusted on the test VM before installing.
 
-scp -O -i ~/.ssh/YOUR_KEY -r htdocs/luci-static/orion root@192.168.4.1:/www/luci-static/ && scp -O -i ~/.ssh/YOUR_KEY -r ucode/template/themes/orion root@192.168.4.1:/usr/share/ucode/luci/template/themes/ && scp -O -i ~/.ssh/YOUR_KEY -r ucode/view/orion root@192.168.4.1:/usr/share/rpcd/ucode/luci/ && scp -O -i ~/.ssh/YOUR_KEY root/etc/config/orion root@192.168.4.1:/etc/config/ && ssh -i ~/.ssh/YOUR_KEY root@192.168.4.1 '/etc/init.d/uhttpd restart'
+```bash
+# On ImmortalWrt 25.12, after copying the built package to the test VM
+apk add /tmp/luci-theme-orion-1.0.0-r1.apk
+
+# On ImmortalWrt 24.10, after copying the built package to the test VM
+opkg install /tmp/luci-theme-orion_1.0.0-r1_all.ipk
 ```
 
 ---

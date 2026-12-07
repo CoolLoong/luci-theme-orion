@@ -8,14 +8,18 @@
         constructor() {
             this.isInitialized = false;
             this.firewallObserver = null;
+            this.logsObserver = null;
+            this.logsPollTimer = null;
         }
 
         init() {
             if (this.isInitialized) return;
             this.onReady(() => {
+                this.handleLogsPage();
             });
             this.onLoad(() => {
                 this.handleFirewallPage();
+                this.handleLogsPage();
                 console.log('📱 Orion App loaded!');
             });
             this.isInitialized = true;
@@ -152,6 +156,7 @@
                 } catch (error) {
                     console.warn('Failed to process .ifacebadge elements on firewall page:', error);
                 }
+                this.enhanceFirewallView();
             };
 
             // Remove existing elements immediately
@@ -167,13 +172,16 @@
                             if (node.nodeType === Node.ELEMENT_NODE) {
                                 if (node.classList && (node.classList.contains('nft-set-items') ||
                                     node.classList.contains('nft-set') ||
+                                    node.classList.contains('nft-table') ||
+                                    node.classList.contains('nft-chain') ||
                                     node.classList.contains('ifacebadge'))) {
                                     shouldProcess = true;
                                     break;
                                 }
-                                // Check descendants
                                 if (node.querySelector && (node.querySelector('.nft-set-items') ||
                                     node.querySelector('.nft-set.cbi-tooltip-container') ||
+                                    node.querySelector('.nft-table') ||
+                                    node.querySelector('.nft-chain') ||
                                     node.querySelector('.ifacebadge'))) {
                                     shouldProcess = true;
                                     break;
@@ -193,9 +201,559 @@
                 subtree: true
             });
 
-            // Store observer for cleanup
             if (!this.firewallObserver) {
                 this.firewallObserver = observer;
+            }
+        }
+
+        enhanceFirewallView() {
+            const view = document.querySelector('#view');
+            if (!view) return;
+            const tables = view.querySelectorAll('.nft-table');
+            if (!tables.length) return;
+
+            tables.forEach((tableEl) => {
+                if (tableEl.dataset.orionFwEnhanced !== '1') {
+                    tableEl.dataset.orionFwEnhanced = '1';
+                    const h3 = tableEl.querySelector(':scope > h3');
+                    if (h3) {
+                        const rawTitle = h3.textContent.trim();
+                        const m = rawTitle.match(/"([^"]+)"/);
+                        const tableName = m ? m[1] : 'fw4';
+                        const chains = tableEl.querySelectorAll('.nft-chain');
+                        const rules = tableEl.querySelectorAll('table.nft-rules tr.tr:not(.table-titles)');
+                        const realRules = Array.from(rules).filter((r) => !r.querySelector('td[colspan]'));
+
+                        const bar = document.createElement('div');
+                        bar.className = 'orion-fw-topbar';
+
+                        const left = document.createElement('div');
+                        left.className = 'orion-fw-title-group';
+
+                        const titleSpan = document.createElement('span');
+                        titleSpan.className = 'orion-fw-title';
+                        titleSpan.textContent = rawTitle.replace(/\s*"[^"]+"\s*/, '').trim() || rawTitle;
+
+                        const tag = document.createElement('span');
+                        tag.className = 'orion-fw-table-tag';
+                        tag.innerHTML = '<span class="orion-fw-tag-muted">nft</span><span></span>';
+                        tag.lastElementChild.textContent = tableName;
+
+                        const stats = document.createElement('span');
+                        stats.className = 'orion-fw-stats';
+                        stats.textContent = `${chains.length} 条链 · ${realRules.length} 条规则`;
+
+                        left.append(titleSpan, tag, stats);
+
+                        const searchWrap = document.createElement('div');
+                        searchWrap.className = 'orion-fw-search';
+                        searchWrap.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                        const searchInput = document.createElement('input');
+                        searchInput.type = 'text';
+                        searchInput.placeholder = '筛选链名、接口、端口或注释...';
+                        searchInput.addEventListener('input', () => {
+                            const q = searchInput.value.trim().toLowerCase();
+                            tableEl.querySelectorAll('.nft-chain').forEach((chainEl) => {
+                                const chainName = (chainEl.dataset.orionChainName || '').toLowerCase();
+                                const chainMatch = q && chainName.includes(q);
+                                let visibleRows = 0;
+                                chainEl.querySelectorAll('table.nft-rules tr.tr:not(.table-titles)').forEach((row) => {
+                                    if (!q || chainMatch || row.textContent.toLowerCase().includes(q)) {
+                                        row.style.display = '';
+                                        visibleRows++;
+                                    } else {
+                                        row.style.display = 'none';
+                                    }
+                                });
+                                chainEl.style.display = (!q || chainMatch || visibleRows > 0) ? '' : 'none';
+                            });
+                        });
+                        searchWrap.appendChild(searchInput);
+
+                        bar.append(left, searchWrap);
+                        h3.replaceWith(bar);
+                    }
+                }
+
+                tableEl.querySelectorAll('.nft-chain').forEach((chainEl, chainIdx) => {
+                    if (chainEl.dataset.orionChainEnhanced === '1') return;
+                    chainEl.dataset.orionChainEnhanced = '1';
+                    if (chainIdx === 0) chainEl.classList.add('orion-card-featured');
+
+                    const h4 = chainEl.querySelector(':scope > h4');
+                    const hookEl = chainEl.querySelector(':scope > .nft-chain-hook');
+                    if (h4) {
+                        const raw = h4.textContent.trim();
+                        const nameMatch = raw.match(/"([^"]+)"/);
+                        const chainName = nameMatch ? nameMatch[1] : raw;
+                        const chainDesc = raw.replace(/\s*"[^"]+"\s*/, '').trim();
+                        chainEl.dataset.orionChainName = chainName;
+
+                        const header = document.createElement('div');
+                        header.className = 'orion-chain-header';
+                        header.id = h4.id || '';
+
+                        const idGroup = document.createElement('div');
+                        idGroup.className = 'orion-chain-id';
+                        const nameEl = document.createElement('span');
+                        nameEl.className = 'orion-chain-name';
+                        nameEl.textContent = chainName;
+                        idGroup.appendChild(nameEl);
+
+                        if (chainDesc && chainDesc !== chainName) {
+                            const descEl = document.createElement('span');
+                            descEl.className = 'orion-chain-desc';
+                            descEl.textContent = chainDesc;
+                            idGroup.appendChild(descEl);
+                        }
+
+                        const metaGroup = document.createElement('div');
+                        metaGroup.className = 'orion-chain-meta';
+
+                        if (hookEl) {
+                            const items = hookEl.querySelectorAll('li');
+                            if (items[0]) {
+                                const strongs = items[0].querySelectorAll('strong');
+                                if (strongs[0]) {
+                                    const chip = document.createElement('span');
+                                    chip.className = 'orion-meta-chip';
+                                    chip.innerHTML = '<span class="orion-meta-k">HOOK</span><span class="orion-meta-v"></span>';
+                                    chip.lastElementChild.textContent = strongs[0].textContent.trim();
+                                    metaGroup.appendChild(chip);
+                                }
+                                if (strongs[1]) {
+                                    const chip = document.createElement('span');
+                                    chip.className = 'orion-meta-chip';
+                                    chip.innerHTML = '<span class="orion-meta-k">PRIO</span><span class="orion-meta-v"></span>';
+                                    chip.lastElementChild.textContent = strongs[1].textContent.trim();
+                                    metaGroup.appendChild(chip);
+                                }
+                            }
+                            if (items[1]) {
+                                const pStrong = items[1].querySelector('strong');
+                                if (pStrong) {
+                                    const pVal = pStrong.textContent.trim().toLowerCase();
+                                    const isDrop = pVal === 'drop' || pVal === 'reject';
+                                    const chip = document.createElement('span');
+                                    chip.className = 'orion-meta-chip';
+                                    chip.dataset.policy = isDrop ? 'drop' : 'accept';
+                                    chip.innerHTML = '<span class="orion-meta-k">POLICY</span><span class="orion-meta-dot"></span><span class="orion-meta-v"></span>';
+                                    chip.lastElementChild.textContent = pStrong.textContent.trim();
+                                    metaGroup.appendChild(chip);
+                                }
+                            }
+                            hookEl.remove();
+                        }
+
+                        header.append(idGroup, metaGroup);
+                        h4.replaceWith(header);
+                    }
+
+                    const rows = chainEl.querySelectorAll('table.nft-rules tr.tr:not(.table-titles)');
+                    let idx = 0;
+                    rows.forEach((row) => {
+                        const cells = row.querySelectorAll(':scope > td');
+                        if (cells.length < 2) return;
+                        idx++;
+                        const matchTd = cells[0];
+                        const actionTd = cells[1];
+
+                        const matchWrap = document.createElement('div');
+                        matchWrap.className = 'orion-rule-match-cell';
+
+                        const numEl = document.createElement('span');
+                        numEl.className = 'orion-rule-num';
+                        numEl.textContent = String(idx).padStart(2, '0');
+
+                        const chipsWrap = document.createElement('div');
+                        chipsWrap.className = 'orion-rule-chips';
+
+                        let counterNode = null;
+                        Array.from(matchTd.childNodes).forEach((child) => {
+                            if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains('nft-counter')) {
+                                const tip = child.querySelector('.cbi-tooltip');
+                                const varEl = child.querySelector('var');
+                                const counterSpan = document.createElement('span');
+                                counterSpan.className = 'orion-rule-counter';
+                                const tipText = tip ? tip.textContent.trim() : '';
+                                const bytesText = varEl ? varEl.textContent.trim() : '';
+                                const pktsMatch = tipText.match(/([\d.]+\s*[kMGT]?)\s*(?:Packets|packets|数据包)/i);
+                                counterSpan.textContent = pktsMatch ? `${pktsMatch[1]} pkts · ${bytesText}` : (bytesText || tipText);
+                                if (tipText) counterSpan.title = tipText;
+                                counterNode = counterSpan;
+                                child.remove();
+                                return;
+                            }
+                            if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains('nft-comment')) {
+                                const tip = child.querySelector('.cbi-tooltip');
+                                const rawComment = tip ? tip.textContent.replace(/^[^:：]+[:：]\s*/, '').trim() : '';
+                                if (rawComment) {
+                                    const varEl = child.querySelector('var');
+                                    if (varEl) varEl.textContent = `# ${rawComment}`;
+                                    child.title = rawComment;
+                                }
+                                chipsWrap.appendChild(child);
+                                return;
+                            }
+                            if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains('ifacebadge')) {
+                                if (child.querySelector('var') && child.querySelector('strong')) {
+                                    child.classList.add('orion-kv-chip');
+                                }
+                                chipsWrap.appendChild(child);
+                            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                                chipsWrap.appendChild(child);
+                            }
+                        });
+
+                        matchWrap.append(numEl, chipsWrap);
+                        if (counterNode) matchWrap.appendChild(counterNode);
+                        matchTd.innerHTML = '';
+                        matchTd.appendChild(matchWrap);
+
+                        const actWrap = document.createElement('div');
+                        actWrap.className = 'orion-rule-actions-cell';
+                        Array.from(actionTd.querySelectorAll(':scope > .ifacebadge')).forEach((badge) => {
+                            const txt = badge.textContent.trim().toLowerCase();
+                            const hasJump = Boolean(badge.querySelector('a[href^="#"]'));
+                            if (hasJump || txt.includes('jump') || txt.includes('goto') || txt.includes('继续') || txt.includes('跳转')) {
+                                badge.dataset.verdict = 'jump';
+                            } else if (txt.includes('drop') || txt.includes('丢弃')) {
+                                badge.dataset.verdict = 'drop';
+                            } else if (txt.includes('reject') || txt.includes('拒绝')) {
+                                badge.dataset.verdict = 'reject';
+                            } else if (txt.includes('accept') || txt.includes('接受') || txt.includes('放行')) {
+                                badge.dataset.verdict = 'accept';
+                            } else {
+                                badge.dataset.verdict = 'other';
+                            }
+                            actWrap.appendChild(badge);
+                        });
+                        if (actWrap.children.length > 0) {
+                            actionTd.innerHTML = '';
+                            actionTd.appendChild(actWrap);
+                        }
+                    });
+                });
+            });
+        }
+
+        handleLogsPage() {
+            if (!window.location.pathname.includes('/cgi-bin/luci/admin/status/logs')) {
+                return;
+            }
+
+            const enhance = () => {
+                const content = document.getElementById('content_syslog');
+                const textarea = document.getElementById('syslog');
+                if (!content || !textarea || content.dataset.orionLogsEnhanced === '1') return;
+
+                const facInv = document.getElementById('invertLogFacilitySearch');
+                const facSel = document.getElementById('logFacilitySelect');
+                const sevInv = document.getElementById('invertLogSeveritySearch');
+                const sevSel = document.getElementById('logSeveritySelect');
+                const txtInv = document.getElementById('invertLogTextSearch');
+                const txtInp = document.getElementById('logTextFilter');
+                const maxRows = document.getElementById('logMaxRows');
+                const scrollDown = document.getElementById('scrollDownButton');
+                const scrollUp = document.getElementById('scrollUpButton');
+                if (!facSel || !sevSel || !txtInp || !maxRows) return;
+
+                content.dataset.orionLogsEnhanced = '1';
+
+                const view = document.getElementById('view');
+                const h2 = view ? view.querySelector(':scope > h2') : null;
+                const descr = content.querySelector('.cbi-section-descr');
+                const descrText = descr ? descr.textContent.trim() : '';
+
+                const topbar = document.createElement('div');
+                topbar.className = 'orion-logs-topbar';
+
+                const titleGroup = document.createElement('div');
+                titleGroup.className = 'orion-logs-title-group';
+                if (h2) titleGroup.appendChild(h2);
+
+                const streamBadge = document.createElement('span');
+                streamBadge.className = 'orion-logs-stream-badge';
+                streamBadge.innerHTML = '<span class="orion-logs-live-dot"></span><span id="orionLogsCount">syslog</span>';
+                titleGroup.appendChild(streamBadge);
+
+                const headerActions = document.createElement('div');
+                headerActions.className = 'orion-logs-header-actions';
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'btn orion-logs-tool-btn';
+                copyBtn.textContent = '复制';
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(textarea.value || '');
+                        copyBtn.textContent = '已复制';
+                        setTimeout(() => { copyBtn.textContent = '复制'; }, 1400);
+                    } catch {}
+                });
+
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'btn orion-logs-tool-btn';
+                dlBtn.textContent = '下载 .log';
+                dlBtn.addEventListener('click', () => {
+                    const blob = new Blob([textarea.value || ''], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `orion-syslog-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.log`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+
+                headerActions.append(copyBtn, dlBtn);
+                topbar.append(titleGroup, headerActions);
+
+                const panel = document.createElement('div');
+                panel.className = 'orion-logs-panel orion-card-featured';
+
+                const row1 = document.createElement('div');
+                row1.className = 'orion-logs-row1';
+
+                const kwWrap = document.createElement('div');
+                kwWrap.className = 'orion-logs-compound orion-logs-kw';
+
+                const modeSeg = document.createElement('div');
+                modeSeg.className = 'orion-logs-seg';
+                const incBtn = document.createElement('button');
+                incBtn.type = 'button';
+                incBtn.className = 'orion-logs-seg-btn active';
+                incBtn.textContent = '包含';
+                const excBtn = document.createElement('button');
+                excBtn.type = 'button';
+                excBtn.className = 'orion-logs-seg-btn';
+                excBtn.textContent = '排除';
+
+                const syncTxtInv = () => {
+                    const excluded = Boolean(txtInv && txtInv.checked);
+                    incBtn.classList.toggle('active', !excluded);
+                    excBtn.classList.toggle('active', excluded);
+                    kwWrap.classList.toggle('is-excluded', excluded);
+                };
+                incBtn.addEventListener('click', () => {
+                    if (txtInv && txtInv.checked) {
+                        txtInv.checked = false;
+                        txtInv.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    syncTxtInv();
+                });
+                excBtn.addEventListener('click', () => {
+                    if (txtInv && !txtInv.checked) {
+                        txtInv.checked = true;
+                        txtInv.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    syncTxtInv();
+                });
+                modeSeg.append(incBtn, excBtn);
+
+                txtInp.placeholder = '过滤关键字、进程名（如 netifd / dnsmasq）...';
+                if (txtInv) txtInv.classList.add('orion-sr-checkbox');
+                kwWrap.append(modeSeg, txtInp);
+                if (txtInv) kwWrap.appendChild(txtInv);
+                syncTxtInv();
+
+                const makeSelectCompound = (labelText, invCheckbox, selectEl) => {
+                    const box = document.createElement('div');
+                    box.className = 'orion-logs-compound orion-logs-select-box';
+                    const exBtn = document.createElement('button');
+                    exBtn.type = 'button';
+                    exBtn.className = 'orion-logs-ex-btn';
+                    exBtn.textContent = '!';
+                    exBtn.title = `排除所选${labelText}`;
+                    const sync = () => {
+                        const on = Boolean(invCheckbox && invCheckbox.checked);
+                        exBtn.classList.toggle('active', on);
+                        box.classList.toggle('is-excluded', on);
+                    };
+                    exBtn.addEventListener('click', () => {
+                        if (invCheckbox) {
+                            invCheckbox.checked = !invCheckbox.checked;
+                            invCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                        sync();
+                    });
+                    const lbl = document.createElement('span');
+                    lbl.className = 'orion-logs-prefix';
+                    lbl.textContent = labelText;
+                    selectEl.style.marginBottom = '0';
+                    if (invCheckbox) invCheckbox.classList.add('orion-sr-checkbox');
+                    box.append(exBtn, lbl, selectEl);
+                    if (invCheckbox) box.appendChild(invCheckbox);
+                    sync();
+                    return { box, sync };
+                };
+
+                const facComp = makeSelectCompound('类型', facInv, facSel);
+                const sevComp = makeSelectCompound('级别', sevInv, sevSel);
+
+                const rowsBox = document.createElement('div');
+                rowsBox.className = 'orion-logs-compound orion-logs-rows-box';
+                const rowsLbl = document.createElement('span');
+                rowsLbl.className = 'orion-logs-prefix';
+                rowsLbl.textContent = '行数';
+                maxRows.placeholder = '1000';
+                rowsBox.append(rowsLbl, maxRows);
+
+                row1.append(kwWrap, facComp.box, sevComp.box, rowsBox);
+
+                const row2 = document.createElement('div');
+                row2.className = 'orion-logs-row2';
+
+                const sevChipsWrap = document.createElement('div');
+                sevChipsWrap.className = 'orion-logs-sev-chips';
+                const sevDefs = [
+                    { val: 'any', label: '全部', dot: '' },
+                    { val: 'err', label: 'err', dot: 'danger' },
+                    { val: 'warn', label: 'warn', dot: 'warning' },
+                    { val: 'notice', label: 'notice', dot: 'accent' },
+                    { val: 'info', label: 'info', dot: 'info' },
+                ];
+                const chipMap = new Map();
+                const syncSevChips = () => {
+                    const cur = (sevInv && sevInv.checked) ? '' : sevSel.value;
+                    chipMap.forEach((btn, val) => btn.classList.toggle('active', val === cur));
+                };
+                sevDefs.forEach((def) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'orion-logs-sev-chip';
+                    btn.innerHTML = `${def.dot ? `<span class="orion-dot orion-dot-${def.dot}"></span>` : ''}<span>${def.label}</span><span class="orion-chip-cnt" data-sev="${def.val}">0</span>`;
+                    btn.addEventListener('click', () => {
+                        if (sevInv && sevInv.checked) {
+                            sevInv.checked = false;
+                            sevComp.sync();
+                        }
+                        sevSel.value = def.val;
+                        sevSel.dispatchEvent(new Event('change', { bubbles: true }));
+                        syncSevChips();
+                    });
+                    chipMap.set(def.val, btn);
+                    sevChipsWrap.appendChild(btn);
+                });
+                sevSel.addEventListener('change', syncSevChips);
+                if (sevInv) sevInv.addEventListener('change', syncSevChips);
+                syncSevChips();
+
+                const navBtns = document.createElement('div');
+                navBtns.className = 'orion-logs-nav-btns';
+                const goBottomBtn = document.createElement('button');
+                goBottomBtn.type = 'button';
+                goBottomBtn.className = 'orion-logs-ghost-btn';
+                goBottomBtn.textContent = '↓ 跳到底部';
+                const goTopBtn = document.createElement('button');
+                goTopBtn.type = 'button';
+                goTopBtn.className = 'orion-logs-ghost-btn';
+                goTopBtn.textContent = '↑ 回到顶部';
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = 'orion-logs-ghost-btn';
+                resetBtn.textContent = '↻ 重置';
+                resetBtn.addEventListener('click', () => {
+                    facSel.value = 'any';
+                    sevSel.value = 'any';
+                    txtInp.value = '';
+                    maxRows.value = '';
+                    if (facInv) facInv.checked = false;
+                    if (sevInv) sevInv.checked = false;
+                    if (txtInv) txtInv.checked = false;
+                    facComp.sync();
+                    sevComp.sync();
+                    syncTxtInv();
+                    syncSevChips();
+                    facSel.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                navBtns.append(goBottomBtn, goTopBtn, resetBtn);
+
+                row2.append(sevChipsWrap, navBtns);
+                panel.append(row1, row2);
+
+                const termCard = document.createElement('div');
+                termCard.className = 'orion-logs-terminal';
+
+                const termHead = document.createElement('div');
+                termHead.className = 'orion-logs-term-head';
+                termHead.innerHTML = '<span>SYSLOG STREAM</span>';
+
+                const wrapBtn = document.createElement('button');
+                wrapBtn.type = 'button';
+                wrapBtn.className = 'orion-logs-wrap-btn';
+                wrapBtn.textContent = '自动换行：关';
+                wrapBtn.addEventListener('click', () => {
+                    const wrapped = textarea.classList.toggle('is-wrapped');
+                    textarea.setAttribute('wrap', wrapped ? 'soft' : 'off');
+                    wrapBtn.textContent = wrapped ? '自动换行：开' : '自动换行：关';
+                });
+                termHead.appendChild(wrapBtn);
+
+                const termFoot = document.createElement('div');
+                termFoot.className = 'orion-logs-term-foot';
+                termFoot.innerHTML = '<span id="orionLogsFootInfo">点击筛选框左侧 [!] 可反选排除该条件</span>';
+                const footTopBtn = document.createElement('button');
+                footTopBtn.type = 'button';
+                footTopBtn.className = 'orion-logs-foot-top';
+                footTopBtn.textContent = '↑ 回到顶部';
+                footTopBtn.addEventListener('click', () => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                termFoot.appendChild(footTopBtn);
+
+                goBottomBtn.addEventListener('click', () => {
+                    termFoot.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                });
+                goTopBtn.addEventListener('click', () => {
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+
+                textarea.classList.add('orion-syslog-textarea');
+                termCard.append(termHead, textarea, termFoot);
+
+                content.innerHTML = '';
+                content.appendChild(topbar);
+                if (descrText) {
+                    const d = document.createElement('div');
+                    d.className = 'orion-logs-descr';
+                    d.textContent = descrText;
+                    content.appendChild(d);
+                }
+                content.append(panel, termCard);
+
+                const updateCounts = () => {
+                    const raw = textarea.value || '';
+                    const lines = raw ? raw.split('\n').filter(Boolean) : [];
+                    const countEl = document.getElementById('orionLogsCount');
+                    if (countEl) {
+                        const maxVal = maxRows.value || '1000';
+                        countEl.textContent = `syslog · ${lines.length} / ${maxVal} 行`;
+                    }
+                    const counts = { any: lines.length, err: 0, warn: 0, notice: 0, info: 0 };
+                    for (const line of lines) {
+                        if (line.includes('.err') || line.includes('.crit') || line.includes('.alert') || line.includes('.emerg')) counts.err++;
+                        else if (line.includes('.warn')) counts.warn++;
+                        else if (line.includes('.notice')) counts.notice++;
+                        else if (line.includes('.info') || line.includes('.debug')) counts.info++;
+                    }
+                    panel.querySelectorAll('.orion-chip-cnt').forEach((el) => {
+                        const k = el.getAttribute('data-sev');
+                        if (k && k in counts) el.textContent = String(counts[k]);
+                    });
+                };
+
+                updateCounts();
+                if (!this.logsPollTimer) {
+                    this.logsPollTimer = window.setInterval(updateCounts, 2000);
+                }
+            };
+
+            enhance();
+            const targetNode = document.querySelector('#view') || document.body;
+            if (!this.logsObserver) {
+                this.logsObserver = new MutationObserver(() => enhance());
+                this.logsObserver.observe(targetNode, { childList: true, subtree: true });
             }
         }
 
@@ -203,6 +761,14 @@
             if (this.firewallObserver) {
                 this.firewallObserver.disconnect();
                 this.firewallObserver = null;
+            }
+            if (this.logsObserver) {
+                this.logsObserver.disconnect();
+                this.logsObserver = null;
+            }
+            if (this.logsPollTimer) {
+                clearInterval(this.logsPollTimer);
+                this.logsPollTimer = null;
             }
         }
     }

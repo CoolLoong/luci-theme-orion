@@ -8,6 +8,8 @@
   "MD041": false
 } -->
 
+[upstream]: https://github.com/immortalwrt/immortalwrt/tree/v25.12.2
+[upstream-badge]: https://img.shields.io/badge/ImmortalWrt-25.12.2-0078AD?style=flat-square
 [license]: /LICENSE
 [license-badge]: https://img.shields.io/github/license/CoolLoong/luci-theme-orion?style=flat-square&a=1
 [prs]: https://github.com/CoolLoong/luci-theme-orion/pulls
@@ -23,23 +25,15 @@
 
 # A brand new OpenWrt LuCI theme
 
-Orion is **a dark style OpenWrt LuCI theme** that allows<br/>
-users to customize their login interface with images or videos.  
+Orion is a dark LuCI theme with rounded cards and violet-to-pink accents.
 
+[![ImmortalWrt 25.12.2][upstream-badge]][upstream]
 [![license][license-badge]][license]
 [![prs][prs-badge]][prs]
 [![issues][issues-badge]][issues]
 
 ## Getting started
 This project is still in early development and there are many issues.
-
-## Screenshots
-
-![login](/.github/img/login.png)
-![pc1](/.github/img/pc1.png)
-![pc2](/.github/img/pc2.png)
-![mobile1](/.github/img/mobile1.png)
-![mobile2](/.github/img/mobile2.png)
 
 ## Contributors
 

@@ -1,0 +1,18 @@
+@font-face {
+  font-family: Inter;
+  src: url(assets/fonts/Inter-Regular.woff2) format("woff2");
+  font-weight: 100 599;
+}
+@font-face {
+  font-family: Inter;
+  src: url(assets/fonts/Inter-Bold.woff2) format("woff2");
+  font-weight: 600 900;
+}
+html, body { margin: 0; padding: 0; background: #08090e; }
+main { position: relative; }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: Inter, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+svg text[font-family*="Mono"] { font-family: ui-monospace, "SFMono-Regular", monospace; }
+.hotspot { position: absolute; border-radius: 4px; }
+.hotspot:hover { background-color: rgba(140,126,255,.09); }
+.hotspot:focus-visible { outline: 2px solid #b5aaff; outline-offset: -2px; }

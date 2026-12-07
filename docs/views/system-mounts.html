@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>挂载点 · Orion</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../orion.css"><link rel="stylesheet" href="../preview.css"><script defer src="../version.js"></script><script defer src="../preview.js"></script></head><body class="min-h-screen bg-dark font-inter antialiased overflow-x-hidden lang_zh-cn logged-in node-admin-system-mounts" data-page="admin-system-mounts">
+
+
+<header class="fixed top-0 left-0 right-0 z-50 glass-heavy border-b animate-fade-in">
+	<div class="max-w-full h-16">
+		<div class="flex items-center justify-between h-full px-6 lg:px-8">
+
+			<div class="flex items-center space-x-4">
+				<a id="logo" href="status-overview.html" class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
+					<div class="relative">
+						<img src="../assets/images/brand.png" class="h-7 w-auto">
+					</div>
+					<div class="hidden sm:block">
+						<p class="text-xs text-neutral-400">OpenWrt Management</p>
+					</div>
+				</a>
+			</div>
+
+			<div class="hidden lg:flex items-center space-x-3">
+				<div id="monitor" class="flex items-center space-x-2">
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">CPU: 4%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">RAM: 22%</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <div style="width: 6px; height: 6px; border-radius: 9999px; background: #3db88b;"></div>
+                <span style="color: #c7cddc;">Online</span>
+            </div>
+        </div>
+        </div>
+			</div>
+
+			<div class="flex items-center space-x-3">
+				<div class="status" id="indicators"><span data-indicator="poll-status" data-style="active">刷新</span></div>
+			</div>
+		</div>
+	</div>
+</header>
+
+
+<div class="flex min-h-screen pt-16">
+
+	<aside class="sidebar-orion -translate-x-full lg:translate-x-0 custom-scrollbar" id="sidebar">
+		<nav class="p-4 space-y-2" id="mainmenu">
+
+		<ul class="nav active"><li class="slide"><a href="#" class="menu" data-title="Status"><span>状态</span></a><ul class="slide-menu"><li class=""><a href="status-overview.html" class="food" data-title="Overview"><span>概览</span></a></li><li class=""><a href="status-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="status-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li><li class=""><a href="status-logs.html" class="food" data-title="System_Log"><span>系统日志</span></a></li><li class=""><a href="status-processes.html" class="food" data-title="Processes"><span>进程</span></a></li><li class=""><a href="status-realtime.html" class="food" data-title="Realtime_Graphs"><span>实时信息</span></a></li></ul></li><li class="slide active"><a href="#" class="menu active" data-title="System"><span>系统</span></a><ul class="slide-menu active"><li class=""><a href="system-settings.html" class="food" data-title="System"><span>系统</span></a></li><li class=""><a href="system-admin.html" class="food" data-title="Administration"><span>管理权</span></a></li><li class=""><a href="system-packages.html" class="food" data-title="Software"><span>软件包</span></a></li><li class=""><a href="system-startup.html" class="food" data-title="Startup"><span>启动项</span></a></li><li class=""><a href="system-crontab.html" class="food" data-title="Scheduled_Tasks"><span>计划任务</span></a></li><li class=" active"><a href="system-mounts.html" class="food active" data-title="Mount_Points"><span>挂载点</span></a></li><li class=""><a href="system-orion.html" class="food" data-title="Orion_Theme"><span>Orion Theme</span></a></li><li class=""><a href="system-flash.html" class="food" data-title="Backup_/_Flash_Firmware"><span>备份与更新</span></a></li><li class=""><a href="system-reboot.html" class="food" data-title="Reboot"><span>重启</span></a></li><li class=""><a href="system-terminal.html" class="food" data-title="Terminal"><span>终端</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Services"><span>服务</span></a><ul class="slide-menu"><li class=""><a href="services-oaf.html" class="food" data-title="Parental_Control"><span>OAF行为管理</span></a></li><li class=""><a href="services-openclash.html" class="food" data-title="OpenClash"><span>OpenClash</span></a></li><li class=""><a href="services-ddns.html" class="food" data-title="Dynamic_DNS"><span>动态 DNS</span></a></li><li class=""><a href="services-bandwidth.html" class="food" data-title="Bandwidth_Monitor"><span>带宽监控</span></a></li><li class=""><a href="services-wol.html" class="food" data-title="Wake_on_LAN"><span>网络唤醒</span></a></li><li class=""><a href="services-ddns-go.html" class="food" data-title="DDNS-Go"><span>DDNS-Go</span></a></li><li class=""><a href="services-frp.html" class="food" data-title="frp_Client"><span>frp 客户端</span></a></li><li class=""><a href="services-upnp.html" class="food" data-title="UPnP_IGD_&amp;_PCP"><span>UPnP IGD 和 PCP</span></a></li><li class=""><a href="services-kms.html" class="food" data-title="Vlmcsd_KMS_Server"><span>Vlmcsd KMS 服务器</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="VPN"><span>VPN</span></a><ul class="slide-menu"><li class=""><a href="vpn-openvpn.html" class="food" data-title="OpenVPN"><span>OpenVPN</span></a></li></ul></li><li class="slide"><a href="#" class="menu" data-title="Network"><span>网络</span></a><ul class="slide-menu"><li class=""><a href="network-interfaces.html" class="food" data-title="Interfaces"><span>接口</span></a></li><li class=""><a href="network-routes.html" class="food" data-title="Routing"><span>路由</span></a></li><li class=""><a href="network-dhcp.html" class="food" data-title="DHCP"><span>DHCP</span></a></li><li class=""><a href="network-dns.html" class="food" data-title="DNS"><span>DNS</span></a></li><li class=""><a href="network-diagnostics.html" class="food" data-title="Diagnostics"><span>网络诊断</span></a></li><li class=""><a href="network-sqm.html" class="food" data-title="SQM_QoS"><span>SQM 队列管理</span></a></li><li class=""><a href="network-firewall.html" class="food" data-title="Firewall"><span>防火墙</span></a></li></ul></li><li class=""><a href="login.html" class="food" data-title="Log_out"><span>退出</span></a></li></ul></nav>
+	</aside>
+
+
+	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300"></div>
+
+
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
+
+		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
+			<div class="px-6 py-3">
+				<nav class="flex space-x-1" id="tabmenu">
+
+				</nav>
+			</div>
+		</div>
+
+
+		<div class="lg:hidden bg-dark-light/30 border-b border-white/10" id="modemenu-container" style="display:none">
+			<div class="p-4">
+				<div class="flex flex-wrap gap-2" id="modemenu">
+
+				</div>
+			</div>
+		</div>
+
+
+		<div class="flex-1" id="maincontent">
+
+
+
+
+
+
+
+<div id="view"><div id="cbi-fstab" class="cbi-map"><h2>挂载点</h2><div id="cbi-fstab-global" class="cbi-section"><h3>全局设置</h3><div id="cbi-fstab-cfg013fd6" class="cbi-section-node"><div class="cbi-value" id="cbi-fstab-cfg013fd6-_detect"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6._detect">生成配置</label><div class="cbi-value-field"><output for="cbid.fstab.cfg013fd6._detect"><button class="cbi-button cbi-button-reload">生成配置</button></output><div class="cbi-value-description">查找当前系统上的所有文件系统和交换分区，并根据查找结果生成并替换现有配置</div></div></div><div class="cbi-value" id="cbi-fstab-cfg013fd6-_mountall"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6._mountall">挂载已连接的设备</label><div class="cbi-value-field"><output for="cbid.fstab.cfg013fd6._mountall"><button class="cbi-button cbi-button-reload">挂载已连接的设备</button></output><div class="cbi-value-description">尝试将已连接的设备挂载到已配置的挂载点</div></div></div><div class="cbi-value" id="cbi-fstab-cfg013fd6-anon_swap"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6.anon_swap">自动挂载未配置的 Swap 分区</label><div class="cbi-value-field"><div id="cbid.fstab.cfg013fd6.anon_swap" class="cbi-checkbox"><input id="cbb58c7430" type="checkbox" value="1"><label for="cbb58c7430"></label></div><div class="cbi-value-description">自动挂载未专门配置的 swap 分区</div></div></div><div class="cbi-value" id="cbi-fstab-cfg013fd6-anon_mount"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6.anon_mount">自动挂载未配置的磁盘分区</label><div class="cbi-value-field"><div id="cbid.fstab.cfg013fd6.anon_mount" class="cbi-checkbox"><input id="cb37728519" type="checkbox" value="1"><label for="cb37728519"></label></div><div class="cbi-value-description">自动挂载未专门配置挂载点的分区</div></div></div><div class="cbi-value" id="cbi-fstab-cfg013fd6-auto_swap"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6.auto_swap">自动挂载交换分区</label><div class="cbi-value-field"><div id="cbid.fstab.cfg013fd6.auto_swap" class="cbi-checkbox"><input id="cbfe52b5e1" type="checkbox" value="1"><label for="cbfe52b5e1"></label></div><div class="cbi-value-description">通过热插拔事件自动挂载交换分区</div></div></div><div class="cbi-value" id="cbi-fstab-cfg013fd6-auto_mount"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6.auto_mount">自动挂载磁盘</label><div class="cbi-value-field"><div id="cbid.fstab.cfg013fd6.auto_mount" class="cbi-checkbox"><input id="cb4cce9287" type="checkbox" value="1"><label for="cb4cce9287"></label></div><div class="cbi-value-description">通过热插拔事件自动挂载磁盘</div></div></div><div class="cbi-value" id="cbi-fstab-cfg013fd6-check_fs"><label class="cbi-value-title" for="widget.cbid.fstab.cfg013fd6.check_fs">在挂载前检查文件系统</label><div class="cbi-value-field"><div id="cbid.fstab.cfg013fd6.check_fs" class="cbi-checkbox"><input id="cbe7327a0e" type="checkbox" value="1"><label for="cbe7327a0e"></label></div><div class="cbi-value-description">在挂载前自动检查文件系统错误</div></div></div><h3>已挂载的文件系统</h3><table class="table"><tr class="tr table-titles"><th class="th">文件系统</th><th class="th">挂载点</th><th class="th center">可用</th><th class="th center">已使用</th><th class="th">卸载分区</th></tr><tr class="tr cbi-rowstyle-1"><td class="td">—</td><td class="td">—</td><td class="td center">—</td><td class="td center">—</td><td class="td">—</td></tr><tr class="tr cbi-rowstyle-2"><td class="td">—</td><td class="td">—</td><td class="td center">—</td><td class="td center">—</td><td class="td">—</td></tr><tr class="tr cbi-rowstyle-1"><td class="td">—</td><td class="td">—</td><td class="td center">—</td><td class="td center">—</td><td class="td"><button class="btn cbi-button-remove">卸载分区</button></td></tr><tr class="tr cbi-rowstyle-2"><td class="td">—</td><td class="td">—</td><td class="td center">—</td><td class="td center">—</td><td class="td"><button class="btn cbi-button-remove">卸载分区</button></td></tr><tr class="tr cbi-rowstyle-1"><td class="td">—</td><td class="td">—</td><td class="td center">—</td><td class="td center">—</td><td class="td">—</td></tr><tr class="tr cbi-rowstyle-2"><td class="td">—</td><td class="td">—</td><td class="td center">—</td><td class="td center">—</td><td class="td"><button class="btn cbi-button-remove">卸载分区</button></td></tr></table></div></div><div id="cbi-fstab-mount" class="cbi-section cbi-tblsection"><h3>挂载点</h3><div class="cbi-section-descr">配置存储设备挂载到文件系统中的位置和参数</div><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell">已启用</th><th class="th cbi-section-table-cell">设备</th><th class="th cbi-section-table-cell">挂载点</th><th class="th cbi-section-table-cell">文件系统</th><th class="th cbi-section-table-cell">挂载选项</th><th class="th cbi-section-table-cell cbi-section-actions" style="min-width: 76px; width: 76px;"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr id="cbi-fstab-cfg024d78" class="tr cbi-section-table-row"><td class="td cbi-value-field"><div id="cbi-fstab-cfg024d78-enabled"><div id="cbid.fstab.cfg024d78.enabled" class="cbi-checkbox"><input id="cbcdcc5419" type="checkbox" value="1"><label for="cbcdcc5419"></label></div></div></td><td class="td cbi-value-field"><span>—</span></td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 76px; width: 76px;"><div><button class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;">☰</button><button class="btn cbi-button cbi-button-edit">编辑</button><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr><tr id="cbi-fstab-cfg034d78" class="tr cbi-section-table-row"><td class="td cbi-value-field"><div id="cbi-fstab-cfg034d78-enabled"><div id="cbid.fstab.cfg034d78.enabled" class="cbi-checkbox"><input id="cba911b98e" type="checkbox" value="1"><label for="cba911b98e"></label></div></div></td><td class="td cbi-value-field"><span>—</span></td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-value-field">—</td><td class="td cbi-section-table-cell nowrap cbi-section-actions" style="min-width: 76px; width: 76px;"><div><button class="cbi-button drag-handle center" style="cursor:move; user-select:none; -webkit-user-select:none; display:inline-block;">☰</button><button class="btn cbi-button cbi-button-edit">编辑</button><button class="btn cbi-button cbi-button-remove">删除</button></div></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add">添加</button></div></div><div id="cbi-fstab-swap" class="cbi-section cbi-tblsection"><h3>交换分区</h3><div class="cbi-section-descr">—<abbr>—</abbr>—<abbr>—</abbr>—</div><table class="table cbi-section-table"><thead class="thead cbi-section-thead"><tr class="tr cbi-section-table-titles anonymous"><th class="th cbi-section-table-cell">已启用</th><th class="th cbi-section-table-cell" style="width: 90%;">设备</th><th class="th cbi-section-table-cell cbi-section-actions"></th></tr></thead><tbody class="tbody cbi-section-tbody"><tr class="tr cbi-section-table-row placeholder"><td class="td"><em>尚无任何配置</em></td></tr></tbody></table><div class="cbi-section-create cbi-tblsection-create"><button class="cbi-button cbi-button-add">添加</button></div></div></div><div class="cbi-page-actions"><div class="cbi-dropdown btn cbi-button cbi-button-apply important" tabindex="0"><ul tabindex="-1"><li selected="">保存并应用</li><li>强制应用</li></ul><span class="more" tabindex="-1">···</span><span class="open" tabindex="-1">▾</span><div></div></div> <button class="cbi-button cbi-button-save">保存</button> <button class="cbi-button cbi-button-reset">复位</button></div></div>
+
+
+
+
+</div>
+
+
+<footer class="mt-auto mb-4 max-w-full mx-6">
+	<div class="glass-panel rounded-lg text-center px-5 py-4">
+		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
+			<div class="flex items-center space-x-3">
+				<img src="../assets/images/brand.png" class="h-6 w-auto">
+				<div class="text-left">
+					<p class="text-neutral-400 text-xs"><span data-theme-version></span></p>
+				</div>
+			</div>
+			<div class="flex items-center space-x-3 text-xs text-neutral-400">
+				<span>LuCI d6167ea</span>
+				<span>·</span>
+				<a href="#" class="hover:text-primary-300 transition-colors">
+					GitHub
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+</main>
+</div>
+
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 lg:hidden" id="mobileNavbar">
+	<div class="glass-heavy border-t border-white/10">
+		<div class="flex items-center justify-around py-2">
+			<a href="status-overview.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/overview.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="system-terminal.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/terminal.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+			<a href="services-openclash.html" class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<img src="../assets/icons/navbar/openclash.png" class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity">
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</a>
+
+
+			<button class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group" style="width: calc(100% / 4);">
+				<div class="w-6 h-6 relative">
+					<svg class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
+				</div>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">—</span>
+			</button>
+		</div>
+	</div>
+</nav>
+
+
+
+
+
+
+
+<div id="modal_overlay" tabindex="-1"><div class="modal" role="dialog"></div></div></body></html>

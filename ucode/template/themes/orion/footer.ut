@@ -56,20 +56,20 @@
 </div>
 
 <!-- Footer -->
-<footer class="mt-8 max-w-full mx-8">
-	<div class="glass-panel rounded-xl text-center p-6">
-		<div class="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+<footer class="mt-auto mb-4 max-w-full mx-6">
+	<div class="glass-panel rounded-lg text-center px-5 py-4">
+		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
 			<div class="flex items-center space-x-3">
-				<img src="{{ media }}/resources/images/brand.png" alt="Orion OS" class="h-8 w-auto">
+				<img src="{{ media }}/resources/images/brand.png" alt="Orion OS" class="h-6 w-auto">
 				<div class="text-left">
-					<p class="text-neutral-400 text-sm">v0.0.1</p>
+					<p class="text-neutral-400 text-xs">v@ORION_VERSION@</p>
 				</div>
 			</div>
-			<div class="flex items-center space-x-4 text-sm text-neutral-400">
+			<div class="flex items-center space-x-3 text-xs text-neutral-400">
 				<span>{{ version?.luciname ?? 'LuCI' }}</span>
 				<span>·</span>
 				<a href="https://github.com/CoolLoong/luci-theme-orion"
-					class="hover:text-primary-400 transition-colors"
+					class="hover:text-primary-300 transition-colors"
 					target="_blank" rel="noopener">
 					GitHub
 				</a>
@@ -108,20 +108,21 @@
 
 			// Render navbar items
 			for (let item in navbar_items):
-				const address = item.address;
+				const address = trim(item.address ?? '');
+				const href = match(address, /^[a-z][a-z0-9+.-]*:/i) && !match(address, /^https?:/i) ? '#' : address;
 				const icon_url = icons[address] ?? 'resources/icons/navbar/overview.png';
-				const target_blank = item.newtab == 'Yes' ? 'target="_blank"' : '';
+				const target_blank = (item.newtab == '1' || item.newtab == 'Yes') ? 'target="_blank" rel="noopener"' : '';
 				const title = item.name ?? 'Menu';
 			%}
-			<a href="{{ address }}" {{ target_blank }}
+			<a href="{{ entityencode(href, true) }}" {{ target_blank }}
 			   class="flex flex-col items-center space-y-1 p-2 rounded-lg hover:bg-white/10 transition-all duration-300 group"
 			   style="width: {{ item_width }};">
 				<div class="w-6 h-6 relative">
-					<img src="{{ media }}/{{ icon_url }}" alt="{{ title }}"
+					<img src="{{ media }}/{{ entityencode(icon_url, true) }}" alt="{{ entityencode(title, true) }}"
 					     class="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity"/>
 					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
 				</div>
-				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">{{ title }}</span>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">{{ entityencode(title, true) }}</span>
 			</a>
 			{% endfor %}
 
@@ -137,7 +138,7 @@
 					</svg>
 					<div class="absolute inset-0 bg-primary-500 rounded opacity-0 group-hover:opacity-20 transition-opacity"></div>
 				</div>
-				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">{{ menu_button_name }}</span>
+				<span class="text-xs text-neutral-400 group-hover:text-white transition-colors truncate w-full text-center">{{ entityencode(menu_button_name, true) }}</span>
 			</button>
 		</div>
 		{% endif %}

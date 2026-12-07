@@ -1,7 +1,59 @@
 @import "tailwindcss";
 
+:root {
+    --orion-bg-canvas: #08090e;
+    --orion-bg-chrome: #0b0d14;
+    --orion-bg-subtle: #0d0f17;
+    --orion-bg-input-focus: #151826;
+    --orion-bg-surface: #10121b;
+    --orion-bg-elevated: #141723;
+    --orion-bg-active: #161822;
+    --orion-bg-control: #171a26;
+    --orion-bg-control-hover: #1e2232;
+
+    --orion-border-subtle: #1b1e2c;
+    --orion-border-default: #1f2333;
+    --orion-border-strong: #262a3a;
+    --orion-border-hover: #2e344a;
+    --orion-border-accent: rgba(196, 184, 255, 0.28);
+    --orion-border-danger: rgba(220, 90, 90, 0.24);
+
+    --orion-text-strong: #f3f4f8;
+    --orion-text-primary: #e6e8f0;
+    --orion-text-secondary: #c7cddc;
+    --orion-text-muted: #8c93a8;
+    --orion-text-disabled: #5f667c;
+    --orion-text-on-accent: #ffffff;
+
+    --orion-accent-primary: #7468eb;
+    --orion-accent-primary-deep: #5f53d6;
+    --orion-accent-star: #8c7eff;
+    --orion-accent-text: #b5aaff;
+    --orion-accent-subtle: rgba(116, 104, 235, 0.14);
+    --orion-accent-trail: #eab0cf;
+
+    --orion-status-success: #3db88b;
+    --orion-status-success-bg: rgba(61, 184, 139, 0.1);
+    --orion-status-warning: #d9a441;
+    --orion-status-warning-bg: rgba(217, 164, 65, 0.1);
+    --orion-status-danger: #d46a6a;
+    --orion-status-danger-text: #e07b7b;
+    --orion-status-danger-bg: rgba(220, 90, 90, 0.08);
+    --orion-status-info: #5b9bf0;
+
+    --orion-radius-xs: 4px;
+    --orion-radius-sm: 6px;
+    --orion-radius-md: 8px;
+    --orion-radius-full: 9999px;
+
+    --orion-shadow-control-secondary: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --orion-shadow-control-primary: inset 0 1px 0 rgba(244, 194, 215, 0.28), 0 1px 2px rgba(0, 0, 0, 0.5);
+    --orion-shadow-focus: none;
+    --orion-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
 @theme {
-    --color-primary: #09c;
+    --color-primary: #7468eb;
     --color-primary-*: initial;
 
     --color-success-*: initial;
@@ -10,182 +62,201 @@
     --color-dark-*: initial;
     --color-neutral-*: initial;
 
-    --radius-hero: 0.75rem;
-    --radius-glass: 1.25rem;
+    --radius-hero: 0.375rem;
+    --radius-glass: 0.5rem;
 
-    --shadow-hero:
-        0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
-    --shadow-hero-lg:
-        0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
-    --shadow-hero-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --shadow-hero: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --shadow-hero-lg: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-hero-xl: 0 12px 32px rgba(0, 0, 0, 0.55);
+    --shadow-glass: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
-    --color-primary-50: #eff6ff;
-    --color-primary-100: #dbeafe;
-    --color-primary-200: #bfdbfe;
-    --color-primary-300: #93c5fd;
-    --color-primary-400: #60a5fa;
-    --color-primary-500: #09c;
-    --color-primary-600: #2563eb;
-    --color-primary-700: #1d4ed8;
-    --color-primary-800: #1e40af;
-    --color-primary-900: #1e3a8a;
+    --color-primary-50: #f3f1ff;
+    --color-primary-100: #e7e3ff;
+    --color-primary-200: #d1caff;
+    --color-primary-300: #b5aaff;
+    --color-primary-400: #8c7eff;
+    --color-primary-500: #7468eb;
+    --color-primary-600: #5f53d6;
+    --color-primary-700: #4f44bd;
+    --color-primary-800: #3f3699;
+    --color-primary-900: #312b78;
 
-    --color-success-50: #f0fdf4;
-    --color-success-100: #dcfce7;
-    --color-success-200: #bbf7d0;
-    --color-success-300: #86efac;
-    --color-success-400: #4ade80;
-    --color-success-500: #22c55e;
-    --color-success-600: #16a34a;
-    --color-success-700: #15803d;
-    --color-success-800: #166534;
-    --color-success-900: #14532d;
+    --color-success-50: #ecfdf5;
+    --color-success-100: #d1fae5;
+    --color-success-200: #a7f3d0;
+    --color-success-300: #6ee7b7;
+    --color-success-400: #4cc99b;
+    --color-success-500: #3db88b;
+    --color-success-600: #2f9a73;
+    --color-success-700: #247c5d;
+    --color-success-800: #1c624a;
+    --color-success-900: #154c3a;
 
     --color-warning-50: #fffbeb;
     --color-warning-100: #fef3c7;
     --color-warning-200: #fde68a;
-    --color-warning-300: #fcd34d;
-    --color-warning-400: #fbbf24;
-    --color-warning-500: #f59e0b;
-    --color-warning-600: #d97706;
-    --color-warning-700: #b45309;
-    --color-warning-800: #92400e;
-    --color-warning-900: #78350f;
+    --color-warning-300: #f3cc73;
+    --color-warning-400: #e5b756;
+    --color-warning-500: #d9a441;
+    --color-warning-600: #b8872f;
+    --color-warning-700: #966c23;
+    --color-warning-800: #78551b;
+    --color-warning-900: #5c4115;
 
     --color-danger-50: #fef2f2;
     --color-danger-100: #fee2e2;
     --color-danger-200: #fecaca;
-    --color-danger-300: #fca5a5;
-    --color-danger-400: #f87171;
-    --color-danger-500: #ef4444;
-    --color-danger-600: #dc2626;
-    --color-danger-700: #b91c1c;
-    --color-danger-800: #991b1b;
-    --color-danger-900: #7f1d1d;
+    --color-danger-300: #f2a2a2;
+    --color-danger-400: #e07b7b;
+    --color-danger-500: #d46a6a;
+    --color-danger-600: #b85353;
+    --color-danger-700: #994141;
+    --color-danger-800: #7c3434;
+    --color-danger-900: #612929;
 
-    --color-dark: #0a0a0a;
-    --color-dark-50: #f8fafc;
-    --color-dark-100: #f1f5f9;
-    --color-dark-200: #e2e8f0;
-    --color-dark-300: #cbd5e1;
-    --color-dark-400: #94a3b8;
-    --color-dark-500: #64748b;
-    --color-dark-600: #475569;
-    --color-dark-700: #334155;
-    --color-dark-800: #1e293b;
-    --color-dark-900: #0f172a;
-    --color-dark-light: #222235;
+    --color-dark: #08090e;
+    --color-dark-50: #f3f4f8;
+    --color-dark-100: #e6e8f0;
+    --color-dark-200: #c7cddc;
+    --color-dark-300: #9ea6bc;
+    --color-dark-400: #8c93a8;
+    --color-dark-500: #5f667c;
+    --color-dark-600: #2e344a;
+    --color-dark-700: #262a3a;
+    --color-dark-800: #161822;
+    --color-dark-900: #0b0d14;
+    --color-dark-light: #10121b;
 
-    --color-neutral-50: #fafafa;
-    --color-neutral-100: #f5f5f5;
-    --color-neutral-200: #e5e5e5;
-    --color-neutral-300: #d4d4d4;
-    --color-neutral-400: #a3a3a3;
-    --color-neutral-500: #737373;
-    --color-neutral-600: #525252;
-    --color-neutral-700: #404040;
-    --color-neutral-800: #262626;
-    --color-neutral-900: #171717;
+    --color-neutral-50: #f3f4f8;
+    --color-neutral-100: #e6e8f0;
+    --color-neutral-200: #d5d9e6;
+    --color-neutral-300: #c7cddc;
+    --color-neutral-400: #8c93a8;
+    --color-neutral-500: #5f667c;
+    --color-neutral-600: #3d4358;
+    --color-neutral-700: #262a3a;
+    --color-neutral-800: #171a26;
+    --color-neutral-900: #10121b;
 }
 
 @layer components {
     /* Glass Effects */
     .glass-panel {
-        background-color: rgba(34, 35, 53, 0.6);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        background-color: var(--orion-bg-surface);
+        border: 1px solid var(--orion-border-default);
+        box-shadow: none;
     }
 
     .glass-heavy {
-        background-color: rgba(34, 35, 53, 0.8);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        background-color: var(--orion-bg-chrome);
+        border-color: var(--orion-border-subtle);
+        box-shadow: none;
     }
 
     .glass-ultra {
-        background-color: rgba(34, 35, 53, 0.9);
-        backdrop-filter: blur(40px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        background-color: var(--orion-bg-surface);
+        border: 1px solid var(--orion-border-default);
+        box-shadow: var(--orion-shadow-popover);
+    }
+
+    .orion-card-featured {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .orion-card-featured::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, rgba(155, 135, 255, 0.72) 38%, rgba(244, 172, 210, 0.5) 68%, transparent 100%);
+        pointer-events: none;
+        z-index: 2;
     }
 
     /* Buttons */
     .btn-hero {
-        @apply relative inline-flex cursor-pointer items-center justify-center overflow-hidden text-sm font-medium transition-all duration-200 select-none;
-        border-radius: 0.75rem;
+        @apply relative inline-flex cursor-pointer items-center justify-center overflow-hidden text-sm font-medium transition-colors duration-150 select-none;
+        border-radius: var(--orion-radius-sm);
     }
 
     .btn-primary {
-        @apply shadow-hero px-6 py-3 text-white;
-        background: linear-gradient(135deg, #09c, #2563eb);
+        @apply px-4 py-2 text-white;
+        background: var(--orion-accent-primary);
+        border: 1px solid var(--orion-border-accent);
+        box-shadow: var(--orion-shadow-control-primary);
+        border-radius: var(--orion-radius-sm);
     }
 
     .btn-primary:hover {
-        @apply shadow-hero-lg -translate-y-0.5;
+        background: var(--orion-accent-star);
     }
 
     .btn-primary:active {
-        @apply shadow-hero translate-y-0;
+        background: var(--orion-accent-primary-deep);
     }
 
     .btn-glass {
-        @apply px-6 py-3 text-white;
-        background-color: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        @apply px-4 py-2;
+        color: var(--orion-text-primary);
+        background-color: var(--orion-bg-control);
+        border: 1px solid var(--orion-border-strong);
+        box-shadow: var(--orion-shadow-control-secondary);
+        border-radius: var(--orion-radius-sm);
     }
 
     .btn-glass:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-        @apply -translate-y-px;
+        background-color: var(--orion-bg-control-hover);
+        border-color: var(--orion-border-hover);
     }
 
     /* Cards */
     .card-hero {
-        @apply rounded-glass p-6 transition-all duration-300;
-        background-color: rgba(34, 35, 53, 0.6);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        @apply p-4 transition-colors duration-150;
+        background-color: var(--orion-bg-surface);
+        border: 1px solid var(--orion-border-default);
+        border-radius: var(--orion-radius-md);
     }
 
     .card-hero:hover {
-        @apply shadow-hero-xl -translate-y-1;
-        border-color: rgba(9, 12, 196, 0.3);
+        border-color: var(--orion-border-strong);
     }
 
     /* Alerts */
     .alert-error {
-        @apply flex items-center gap-3 rounded-lg p-4;
-        background-color: rgba(239, 68, 68, 0.1);
-        border: 1px solid rgba(239, 68, 68, 0.3);
-        color: #f87171;
+        @apply flex items-center gap-3 p-3.5;
+        border-radius: var(--orion-radius-sm);
+        background-color: var(--orion-status-danger-bg);
+        border: 1px solid var(--orion-border-danger);
+        color: var(--orion-status-danger-text);
     }
 
     .alert-warning {
-        @apply flex items-center gap-3 rounded-lg p-4;
-        background-color: rgba(245, 158, 11, 0.1);
-        border: 1px solid rgba(245, 158, 11, 0.3);
-        color: #fbbf24;
+        @apply flex items-center gap-3 p-3.5;
+        border-radius: var(--orion-radius-sm);
+        background-color: var(--orion-status-warning-bg);
+        border: 1px solid rgba(217, 164, 65, 0.28);
+        color: var(--orion-status-warning);
     }
 
     .alert-success {
-        @apply flex items-center gap-3 rounded-lg p-4;
-        background-color: rgba(34, 197, 94, 0.1);
-        border: 1px solid rgba(34, 197, 94, 0.3);
-        color: #4ade80;
+        @apply flex items-center gap-3 p-3.5;
+        border-radius: var(--orion-radius-sm);
+        background-color: var(--orion-status-success-bg);
+        border: 1px solid rgba(61, 184, 139, 0.28);
+        color: var(--orion-status-success);
     }
 
     .alert-info {
-        @apply flex items-center gap-3 rounded-lg p-4;
-        background-color: rgba(96, 165, 250, 0.1);
-        border: 1px solid rgba(96, 165, 250, 0.3);
-        color: #60a5fa;
+        @apply flex items-center gap-3 p-3.5;
+        border-radius: var(--orion-radius-sm);
+        background-color: rgba(91, 155, 240, 0.1);
+        border: 1px solid rgba(91, 155, 240, 0.28);
+        color: var(--orion-status-info);
     }
 }
 
@@ -410,30 +481,23 @@
 
 @layer base {
     * {
-        @apply border-gray-300;
+        border-color: var(--orion-border-default);
     }
 
     html {
         @apply scroll-smooth;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
+        color-scheme: dark;
     }
 
     body {
-        @apply min-h-screen overflow-x-hidden text-white scroll-smooth;
-        font-family: "Inter-Regular", system-ui, sans-serif;
+        @apply min-h-screen overflow-x-hidden scroll-smooth;
+        font-family: "Inter-Regular", Inter, system-ui, -apple-system, sans-serif;
+        color: var(--orion-text-primary);
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
-
-        background-color: rgb(10, 10, 10);
-
-        background-image:
-            linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(34, 35, 53, 0.9) 50%, rgba(15, 23, 42, 0.9) 100%),
-            url('/luci-static/orion/resources/images/background.png');
-
-        background-size: cover;
-        background-attachment: fixed;
-        background-position: center;
+        background-color: var(--orion-bg-canvas);
     }
 
     html::-webkit-scrollbar,
@@ -443,7 +507,7 @@
 
     html::-webkit-scrollbar-thumb,
     body::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, #0a0a0a 0%, #222235 50%, #0f172a 100%);
+        background: var(--orion-border-strong);
         @apply min-h-5 rounded-lg border-2 border-transparent transition-colors duration-200;
         background-clip: padding-box;
     }
@@ -460,43 +524,47 @@
     h4,
     h5,
     h6 {
-        @apply font-sans font-bold text-white;
+        @apply font-sans font-semibold;
+        color: var(--orion-text-strong);
+        letter-spacing: -0.015em;
     }
 
     h1 {
-        @apply text-3xl leading-9;
+        @apply text-2xl leading-8;
     }
 
     h2 {
-        @apply my-6 text-2xl leading-8;
+        @apply my-5 text-xl leading-7;
     }
 
     h3 {
-        @apply my-2 text-xl leading-7;
+        @apply my-2 text-base leading-6;
     }
 
     h4 {
-        @apply text-lg leading-7;
-    }
-
-    h5 {
-        @apply text-base leading-6;
-    }
-
-    h6 {
         @apply text-sm leading-5;
     }
 
+    h5 {
+        @apply text-sm leading-5;
+    }
+
+    h6 {
+        @apply text-xs leading-4;
+    }
+
     p {
-        @apply leading-relaxed text-neutral-300;
+        @apply leading-relaxed;
+        color: var(--orion-text-secondary);
     }
 
     a {
-        @apply text-blue-400 transition-colors duration-200;
+        color: var(--orion-accent-text);
+        @apply transition-colors duration-150;
     }
 
     a:hover {
-        @apply text-blue-300;
+        color: var(--orion-text-strong);
     }
 
     /* Form Elements */
@@ -506,9 +574,13 @@
     input[type="number"],
     select,
     textarea {
-        @apply rounded-xl border-0 px-4 py-3 text-white;
-        background-color: rgba(34, 35, 53, 0.6);
-        transition: border-color 0.2s, box-shadow 0.2s;
+        @apply px-3 py-1.5 text-sm;
+        border-radius: var(--orion-radius-sm);
+        border: 1px solid var(--orion-border-strong);
+        color: var(--orion-text-primary);
+        background-color: var(--orion-bg-subtle);
+        caret-color: var(--orion-accent-star);
+        transition: background-color 0.16s ease;
     }
 
     /* Base Button Styles - Unified */
@@ -516,17 +588,22 @@
     .cbi-button,
     input[type="submit"],
     input[type="button"] {
-        @apply inline-flex cursor-pointer items-center justify-center rounded-lg border-0 px-4 py-2 text-sm font-medium text-white transition-all duration-200;
-        background: rgba(71, 85, 105, 0.8);
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        @apply inline-flex cursor-pointer items-center justify-center px-3 py-1.5 text-xs font-medium transition-colors duration-150;
+        min-height: 30px;
+        border-radius: var(--orion-radius-sm);
+        color: var(--orion-text-primary);
+        background: var(--orion-bg-control);
+        border: 1px solid var(--orion-border-strong);
+        box-shadow: var(--orion-shadow-control-secondary);
     }
 
     .btn:hover,
     .cbi-button:hover,
     input[type="submit"]:hover,
     input[type="button"]:hover {
-        background: rgba(71, 85, 105, 1);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        background: var(--orion-bg-control-hover);
+        border-color: var(--orion-border-hover);
+        color: var(--orion-text-strong);
     }
 
     /* Hide select scrollbar */
@@ -540,10 +617,10 @@
         appearance: none;
         -webkit-appearance: none;
         -moz-appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238c93a8' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
-        background-position: right 0.75rem center;
-        padding-right: 3rem;
+        background-position: right 0.65rem center;
+        padding-right: 2.25rem;
     }
 
     input[type="text"]::placeholder,
@@ -552,7 +629,7 @@
     input[type="number"]::placeholder,
     select::placeholder,
     textarea::placeholder {
-        @apply text-neutral-400;
+        color: var(--orion-text-disabled);
     }
 
     input[type="text"]:focus,
@@ -562,79 +639,92 @@
     select:focus,
     textarea:focus {
         @apply outline-none;
-        box-shadow: 0 0 0 2px #006688 !important;
+        background-color: var(--orion-bg-input-focus);
+        box-shadow: none !important;
     }
 
     /* Tables */
     table {
-        @apply w-full overflow-hidden rounded-2xl;
-        background: rgba(34, 35, 53, 0.6);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        @apply w-full overflow-hidden;
+        border-radius: var(--orion-radius-md);
+        background: var(--orion-bg-surface);
+        border: 1px solid var(--orion-border-default);
     }
 
     thead {
-        @apply bg-gray-700;
+        background: var(--orion-bg-elevated);
     }
 
     th {
-        @apply border-b border-gray-600 px-6 py-4 text-left text-sm font-medium tracking-wider text-neutral-300 uppercase;
+        @apply px-4 py-2.5 text-left text-xs font-medium tracking-wider uppercase;
+        border-bottom: 1px solid var(--orion-border-default);
+        color: var(--orion-text-muted);
     }
 
     td {
-        @apply border-b border-gray-800 px-6 py-4 text-sm text-gray-200;
+        @apply px-4 py-2.5 text-sm;
+        border-bottom: 1px solid var(--orion-border-subtle);
+        color: var(--orion-text-primary);
     }
 
     tr:hover {
-        @apply bg-gray-700/50;
+        background: rgba(255, 255, 255, 0.02);
     }
 }
 
 /* Layout */
 .content-main {
-    @apply ml-64 min-h-screen p-8 pt-20;
+    @apply ml-64 min-h-screen p-6 pt-20;
 }
 
 .content-card {
-    @apply mb-6 rounded-2xl p-6;
-    background: rgba(34, 35, 53, 0.6);
-    backdrop-filter: blur(20px);
-    @apply border border-white/10;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    @apply mb-4 p-4;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
 }
 
 .luci-header {
-    @apply border-b border-gray-600 px-6 py-4;
-    background: rgba(34, 35, 53, 0.8);
-    backdrop-filter: blur(20px);
+    @apply px-5 py-3;
+    border-bottom: 1px solid var(--orion-border-subtle);
+    background: var(--orion-bg-chrome);
 }
 
 .luci-breadcrumb {
-    @apply flex items-center gap-2 text-sm text-neutral-400;
+    @apply flex items-center gap-2 text-xs;
+    color: var(--orion-text-muted);
 }
 
 .luci-breadcrumb a {
-    @apply text-neutral-300 transition-colors duration-150;
+    color: var(--orion-text-secondary);
+    @apply transition-colors duration-150;
 }
 
 .luci-breadcrumb a:hover {
-    @apply text-blue-400;
+    color: var(--orion-text-strong);
 }
 
 .luci-tabs {
-    @apply flex gap-1 rounded-2xl bg-gray-700 p-1;
+    @apply flex gap-1 p-1;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-default);
 }
 
 .luci-tab {
-    @apply rounded-xl px-4 py-2 text-sm font-medium text-neutral-400 transition-all duration-200;
+    @apply px-3 py-1.5 text-xs font-medium transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
+    color: var(--orion-text-muted);
 }
 
 .luci-tab:hover {
-    @apply text-white;
+    color: var(--orion-text-primary);
 }
 
 .luci-tab.active {
-    @apply bg-white/10 text-white;
+    background: var(--orion-bg-active);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-strong);
 }
 
 #mainmenu {
@@ -648,67 +738,279 @@
 }
 
 #mainmenu .nav {
-    @apply space-y-2 p-3;
+    @apply space-y-1 p-2.5;
 }
 
 /* Accordion-style menu items*/
 #mainmenu .nav>li {
-    @apply relative overflow-visible rounded-xl transition-all duration-200 ease-in-out;
+    @apply relative overflow-visible transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
+}
+
+/* Shell Proportions (Linear 48px Topbar + 220px Sidebar) */
+header.glass-heavy > div {
+    height: 3rem !important;
+}
+
+header.glass-heavy > div > div {
+    padding-left: 1rem !important;
+    padding-right: 1.25rem !important;
+}
+
+header #logo img {
+    height: 1.375rem !important;
+}
+
+body > .flex.min-h-screen {
+    padding-top: 3rem !important;
+}
+
+#sidebar.sidebar-orion,
+.sidebar-orion {
+    top: 3rem !important;
+    width: 13.75rem !important;
+}
+
+body > .flex.min-h-screen > main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: calc(100vh - 3rem);
+    min-height: calc(100dvh - 3rem);
+}
+
+body > .flex.min-h-screen > main > footer {
+    margin-top: auto;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    body > .flex.min-h-screen > main {
+        margin-left: 13.75rem !important;
+    }
+}
+
+/* Top Indicators Strip */
+#indicators {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#indicators > span[data-indicator] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.75rem;
+    padding: 0 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-secondary);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#indicators > span[data-indicator]:hover {
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
+    color: var(--orion-text-strong);
+}
+
+#indicators > span[data-indicator][data-style="active"]::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--orion-accent-star);
+    flex-shrink: 0;
+}
+
+/* Secondary Top Tab Navigation (#tabmenu) */
+#tabmenu-container {
+    background: var(--orion-bg-chrome) !important;
+    border-bottom: 1px solid var(--orion-border-subtle) !important;
+}
+
+#tabmenu-container > div {
+    padding: 0 1.5rem !important;
+}
+
+#tabmenu {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+#tabmenu ul.tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#tabmenu ul.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+#tabmenu ul.tabs > li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+#tabmenu ul.tabs > li > a {
+    display: inline-flex;
+    align-items: center;
+    height: 2.375rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--orion-text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+#tabmenu ul.tabs > li > a:hover {
+    color: var(--orion-text-primary);
+}
+
+#tabmenu ul.tabs > li.active > a {
+    color: var(--orion-text-strong);
+}
+
+#tabmenu ul.tabs > li.active::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--orion-accent-star);
 }
 
 #maincontent {
-    @apply mx-8 overflow-x-hidden scroll-smooth;
+    @apply overflow-x-hidden scroll-smooth;
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.75rem;
     -webkit-overflow-scrolling: touch;
-    max-width: 100vw;
-    min-height: 75vh;
+    max-width: 100%;
+    flex: 1 0 auto;
+    min-height: 0;
+}
+
+#maincontent h2,
+#view > h2,
+.cbi-map > h2 {
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--orion-text-strong);
+    margin: 0 0 0.75rem 0;
+}
+
+#maincontent h3,
+.cbi-section > h3 {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--orion-text-strong);
+    margin: 0 0 0.75rem 0;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--orion-border-subtle);
+}
+
+.cbi-section-descr {
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    color: var(--orion-text-muted);
+    margin: -0.25rem 0 0.75rem 0;
 }
 
 
 /* Main Content Cards */
 .main {
-    @apply mb-6 rounded-2xl p-8 transition-all duration-300;
-    background: rgba(34, 35, 53, 0.8);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    @apply relative mb-3 overflow-hidden p-4 transition-colors duration-150;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
+}
+
+.main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(155, 135, 255, 0.72) 38%, rgba(244, 172, 210, 0.5) 68%, transparent 100%);
+    pointer-events: none;
 }
 
 .main:hover {
-    @apply -translate-y-0.5;
-    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+    border-color: var(--orion-border-strong);
 }
 
 
 /* CBI Form Sections */
 .cbi-section {
-    @apply mb-6 rounded-2xl p-6 transition-all duration-300;
-    background: rgba(34, 35, 53, 0.7);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 6px 24px 0 rgba(31, 38, 135, 0.3);
+    @apply relative mb-3 px-4 py-3.5 transition-colors duration-150;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
     overflow-x: auto;
     max-width: 100%;
 }
 
+#maincontent .cbi-section:first-of-type::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(155, 135, 255, 0.72) 38%, rgba(244, 172, 210, 0.5) 68%, transparent 100%);
+    pointer-events: none;
+}
+
 .cbi-section:hover {
-    @apply -translate-y-px;
-    box-shadow: 0 8px 28px 0 rgba(31, 38, 135, 0.4);
+    border-color: var(--orion-border-default);
 }
 
 .cbi-section-head {
-    @apply mb-6 pb-4;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    @apply mb-3 pb-2.5;
+    border-bottom: 1px solid var(--orion-border-subtle);
 }
 
 .cbi-section-head h3 {
-    @apply m-0 text-xl font-semibold text-white;
+    @apply m-0 border-0 pb-0 text-sm font-semibold;
+    color: var(--orion-text-strong);
 }
 
-/* Form Values */
+/* Form Values - Linear Flat Setting Rows */
 .cbi-value {
-    @apply mb-6 grid items-center gap-6 rounded-xl p-4 transition-all duration-200;
-    grid-template-columns: 1fr 2fr;
-    background: rgba(55, 65, 81, 0.3);
+    @apply mb-0 grid items-center gap-4 px-2 py-2.5 transition-colors duration-150;
+    border-radius: 0;
+    grid-template-columns: minmax(180px, 1fr) 2fr;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--orion-border-subtle);
+}
+
+.cbi-value:last-of-type {
+    border-bottom: none;
 }
 
 /* Button-only form values should use auto-fit layout */
@@ -719,15 +1021,103 @@
 }
 
 .cbi-value:hover {
-    background: rgba(55, 65, 81, 0.5);
+    background: rgba(255, 255, 255, 0.015);
 }
 
 .cbi-value-title {
-    @apply m-0 text-sm font-medium text-gray-300;
+    @apply m-0 text-xs font-medium;
+    color: var(--orion-text-secondary);
 }
 
 .cbi-value-field {
-    @apply grid grid-cols-1 gap-2;
+    @apply grid grid-cols-1 gap-1.5;
+}
+
+/* LuCI Div-Based Tables (.table / .tr / .th / .td) */
+.table {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-subtle);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+}
+
+.table .tr {
+    display: table-row;
+    transition: background-color 0.12s ease;
+}
+
+.table .tr.table-titles,
+.table .tr.cbi-section-table-titles {
+    background: var(--orion-bg-elevated);
+}
+
+.table .th {
+    display: table-cell;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--orion-text-muted);
+    border-bottom: 1px solid var(--orion-border-default);
+    vertical-align: middle;
+    text-align: left;
+}
+
+.table .td {
+    display: table-cell;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--orion-text-primary);
+    border-bottom: 1px solid var(--orion-border-subtle);
+    vertical-align: middle;
+}
+
+.table .tr:last-child .td {
+    border-bottom: none;
+}
+
+.table .tr:not(.table-titles):not(.cbi-section-table-titles):hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.table .tr .td.left:first-child:not(:only-child) {
+    color: var(--orion-text-muted);
+    font-size: 0.75rem;
+}
+
+.table .tr.placeholder .td {
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--orion-text-muted);
+    font-size: 0.75rem;
+}
+
+/* LuCI Bottom Page Actions Bar */
+.cbi-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
+}
+
+.cbi-page-actions .cbi-button-apply,
+.cbi-page-actions .cbi-button-save,
+.cbi-page-actions .cbi-button-reset {
+    min-height: 30px;
 }
 
 /* Form Inputs */
@@ -736,73 +1126,68 @@
 .cbi-value input[type="number"],
 .cbi-value select,
 .cbi-value textarea {
-    @apply w-full rounded-lg border px-4 py-3 text-sm text-white;
-    border-color: rgba(255, 255, 255, 0.2);
-    background-color: rgba(34, 35, 53, 0.8);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    @apply w-full px-3 py-1.5 text-sm;
+    border-radius: var(--orion-radius-sm);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-primary);
+    background-color: var(--orion-bg-subtle);
+    transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .cbi-value select {
-    padding-right: 3rem;
+    padding-right: 2.25rem;
 }
 
 /* File Upload Input */
 input[type="file"] {
-    @apply w-full cursor-pointer rounded-xl px-4 py-3 text-sm text-white transition-all duration-200;
-    background: linear-gradient(135deg,
-            rgba(34, 35, 53, 0.9),
-            rgba(55, 65, 81, 0.8));
-    border: 2px dashed rgba(99, 102, 241, 0.4);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.2);
+    @apply w-full cursor-pointer px-3 py-2 text-xs transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
+    color: var(--orion-text-secondary);
+    background: var(--orion-bg-subtle);
+    border: 1px dashed var(--orion-border-strong);
 }
 
 input[type="file"]:hover {
-    border-color: rgba(99, 102, 241, 0.6);
-    background: linear-gradient(135deg,
-            rgba(55, 65, 81, 0.9),
-            rgba(75, 85, 99, 0.8));
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.25);
+    border-color: var(--orion-border-accent);
+    background: var(--orion-bg-elevated);
 }
 
 input[type="file"]:focus {
     @apply outline-none;
-    border-color: #0099cc;
-    box-shadow:
-        0 0 0 3px rgba(0, 153, 204, 0.2),
-        0 6px 20px rgba(99, 102, 241, 0.25);
+    background: var(--orion-bg-input-focus);
+    box-shadow: none;
 }
 
 /* File upload button styling */
 input[type="file"]::file-selector-button {
-    @apply mr-3 cursor-pointer rounded-lg border-0 px-4 py-2 text-sm font-medium transition-all duration-200;
-    background: linear-gradient(135deg, #0099cc, #2563eb);
-    color: white;
-    box-shadow: 0 2px 8px rgba(0, 153, 204, 0.3);
+    @apply mr-3 cursor-pointer px-3 py-1.5 text-xs font-medium transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-primary);
 }
 
 input[type="file"]::file-selector-button:hover {
-    background: linear-gradient(135deg, #0080b3, #1d4ed8);
-    box-shadow: 0 4px 12px rgba(0, 153, 204, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
 .cbi-value input:focus,
 .cbi-value select:focus,
 .cbi-value textarea:focus {
     @apply outline-none;
-    border-color: #0099cc;
-    box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.1);
-    background: rgba(34, 35, 53, 0.9);
+    background: var(--orion-bg-input-focus);
+    box-shadow: none;
 }
 
 
 /* CBI Tables */
 .cbi-section-table {
-    @apply my-4 w-full rounded-xl;
-    background: rgba(34, 35, 53, 0.8);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.2);
+    @apply my-3 w-full;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
     table-layout: auto;
     width: 100%;
     word-wrap: break-word;
@@ -810,17 +1195,21 @@ input[type="file"]::file-selector-button:hover {
 }
 
 .cbi-section-table thead {
-    @apply bg-gray-700/80;
+    background: var(--orion-bg-elevated);
 }
 
 .cbi-section-table th {
-    @apply border-b border-white/10 px-6 py-4 text-sm font-semibold tracking-wider text-gray-300 uppercase;
+    @apply px-4 py-2.5 text-xs font-medium tracking-wider uppercase;
+    border-bottom: 1px solid var(--orion-border-default);
+    color: var(--orion-text-muted);
     display: table-cell;
     vertical-align: middle;
 }
 
 .cbi-section-table td {
-    @apply border-b border-white/5 px-6 py-4 text-sm text-gray-200;
+    @apply px-4 py-2.5 text-sm;
+    border-bottom: 1px solid var(--orion-border-subtle);
+    color: var(--orion-text-primary);
     display: table-cell;
     vertical-align: middle;
 }
@@ -831,20 +1220,20 @@ input[type="file"]::file-selector-button:hover {
 }
 
 table.table tr:hover {
-    @apply bg-gray-700/30;
+    background: rgba(255, 255, 255, 0.02);
 }
 
 
 /* Interface Box */
 .ifacebox {
-    @apply relative block overflow-hidden rounded-2xl border-2 border-transparent bg-linear-to-br from-indigo-400/15 to-indigo-700/10 p-6 shadow-xl backdrop-blur-lg transition-all duration-300;
-    margin: 0.5rem 0 !important;
+    @apply relative block overflow-hidden p-4 transition-colors duration-150;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-default);
+    margin: 0.375rem 0 !important;
     width: auto !important;
     height: auto;
     background-clip: padding-box;
-    box-shadow:
-        0 8px 32px rgba(31, 38, 135, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .ifacebox .ifacebox-body:nth-of-type(2) {
@@ -866,36 +1255,38 @@ table.table tr:hover {
 
 /* Refresh Button */
 [data-indicator="poll-status"] {
-    @apply relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background: rgba(34, 35, 53, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    @apply relative flex h-8 cursor-pointer items-center justify-center px-2.5 text-xs font-medium transition-colors duration-150;
+    min-width: 2rem;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-primary);
 }
 
 [data-indicator="poll-status"]:hover {
-    @apply bg-white/10;
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
 [data-indicator="poll-status"][data-style="active"] {
-    @apply border border-blue-500/30;
-    background: rgba(59, 130, 246, 0.2);
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+    background: var(--orion-bg-control);
+    border-color: var(--orion-border-strong);
 }
 
 [data-indicator="poll-status"][data-style="active"] svg {
-    @apply animate-spin text-blue-400;
+    @apply animate-spin;
+    color: var(--orion-accent-star);
     animation-duration: 2s;
 }
 
 [data-indicator="poll-status"][data-style="inactive"] {
-    @apply border border-gray-500/20;
-    background: rgba(115, 115, 115, 0.2);
+    background: var(--orion-bg-subtle);
+    border-color: var(--orion-border-subtle);
 }
 
 [data-indicator="poll-status"][data-style="inactive"] svg {
-    color: rgba(163, 163, 163, 0.8);
+    color: var(--orion-text-muted);
 }
 
 [data-indicator="poll-status"][data-style]+span {
@@ -906,6 +1297,7 @@ table.table tr:hover {
 /* CPU/RAM Monitor */
 #monitor .flex {
     @apply items-center gap-4 text-xs;
+    font-variant-numeric: tabular-nums;
 }
 
 #monitor .flex>div {
@@ -915,9 +1307,11 @@ table.table tr:hover {
 
 /* Dropdown Styles */
 .cbi-dropdown {
-    @apply relative cursor-pointer rounded-lg border px-4 py-3 text-sm text-white;
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(34, 35, 53, 0.8);
+    @apply relative cursor-pointer px-3 py-1.5 text-sm;
+    border-radius: var(--orion-radius-sm);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-primary);
+    background: var(--orion-bg-subtle);
     width: auto;
     min-width: 150px;
 }
@@ -928,7 +1322,7 @@ table.table tr:hover {
     @apply m-0 flex list-none items-center;
     @apply border-none bg-transparent shadow-none;
     @apply visible static opacity-100;
-    min-height: 38px;
+    min-height: 28px;
     width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -946,7 +1340,8 @@ table.table tr:hover {
 .cbi-dropdown ul:not(.dropdown) li[selected],
 .cbi-dropdown ul:not(.dropdown) li[display="0"],
 .cbi-dropdown ul:not(.dropdown) li[placeholder]:not([data-value]) {
-    @apply flex items-center text-white;
+    @apply flex items-center;
+    color: var(--orion-text-primary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -954,7 +1349,11 @@ table.table tr:hover {
 }
 
 .cbi-dropdown ul.dropdown {
-    @apply visible absolute z-50 m-0 block max-h-60 origin-top scale-100 list-none overflow-y-auto rounded-lg border border-neutral-600 bg-neutral-700 p-0 opacity-100 shadow-lg;
+    @apply visible absolute z-50 m-0 block max-h-60 origin-top scale-100 list-none overflow-y-auto p-1 opacity-100;
+    border-radius: var(--orion-radius-sm);
+    border: 1px solid var(--orion-border-strong);
+    background: var(--orion-bg-elevated);
+    box-shadow: var(--orion-shadow-popover);
     min-height: auto !important;
     width: max-content !important;
     min-width: 100% !important;
@@ -964,18 +1363,20 @@ table.table tr:hover {
 }
 
 .cbi-dropdown ul.dropdown li {
-    @apply cursor-pointer px-3 py-2 text-white transition-colors;
+    @apply cursor-pointer px-2.5 py-1.5 text-sm transition-colors;
     @apply flex items-center;
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(34, 35, 53, 0.8);
+    border-radius: var(--orion-radius-xs);
+    color: var(--orion-text-primary);
+    background: transparent;
 }
 
 .cbi-dropdown ul.dropdown li:hover {
-    @apply bg-primary-600;
+    background: var(--orion-bg-active);
+    color: var(--orion-text-strong);
 }
 
 .cbi-dropdown ul.dropdown li[placeholder] {
-    @apply text-neutral-400;
+    color: var(--orion-text-muted);
 }
 
 /* Hide dropdown scrollbar */
@@ -989,7 +1390,7 @@ table.table tr:hover {
 }
 
 .cbi-dropdown ul li em {
-    @apply text-neutral-400;
+    color: var(--orion-text-muted);
 }
 
 .cbi-dropdown .open {
@@ -997,12 +1398,13 @@ table.table tr:hover {
 }
 
 .cbi-dropdown .more {
-    @apply absolute top-1/2 right-4 -translate-y-1/2 transform text-neutral-400;
+    @apply absolute top-1/2 right-3 -translate-y-1/2 transform;
+    color: var(--orion-text-muted);
     @apply pointer-events-none select-none;
 }
 
 .cbi-dropdown .ifacebadge {
-    @apply flex items-center gap-1 text-sm;
+    @apply flex items-center gap-1 text-xs;
 }
 
 .cbi-dropdown .ifacebadge img {
@@ -1010,8 +1412,17 @@ table.table tr:hover {
 }
 
 .cbi-dropdown .create-item-input {
-    @apply rounded border border-neutral-600 bg-neutral-800 px-2 py-1 text-white;
-    @apply focus:border-primary-500 outline-none;
+    @apply px-2 py-1 text-sm outline-none;
+    border-radius: var(--orion-radius-xs);
+    border: 1px solid var(--orion-border-strong);
+    background: var(--orion-bg-subtle);
+    color: var(--orion-text-primary);
+    caret-color: var(--orion-accent-star);
+    transition: background-color 0.16s ease;
+}
+
+.cbi-dropdown .create-item-input:focus {
+    background: var(--orion-bg-input-focus);
 }
 
 
@@ -1026,54 +1437,52 @@ button[onclick="toggleUserMenu()"],
 
 /* Sidebar and Menu Styles */
 .sidebar-orion {
-    @apply fixed top-2 bottom-2 left-0 z-40 flex w-64 flex-col overflow-x-hidden overflow-y-auto transition-all duration-300 ease-out;
-    background: linear-gradient(145deg,
-            rgba(15, 23, 42, 0.98),
-            rgba(34, 35, 53, 0.95));
-    backdrop-filter: blur(32px);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.4);
+    @apply fixed top-2 bottom-2 left-0 z-40 flex w-64 flex-col overflow-x-hidden overflow-y-auto transition-all duration-200 ease-out;
+    background: var(--orion-bg-chrome);
+    border-right: 1px solid var(--orion-border-subtle);
 }
 
 .sidebar-toggle {
-    @apply absolute top-6 -right-3 z-50 hidden h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-neutral-600 bg-gray-800 transition-all duration-200;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    @apply absolute top-6 -right-3 z-50 hidden h-6 w-6 cursor-pointer items-center justify-center rounded-full transition-colors duration-150;
+    border: 1px solid var(--orion-border-strong);
+    background: var(--orion-bg-control);
 }
 
 .sidebar-toggle:hover {
-    @apply scale-110 border-neutral-500 bg-gray-700;
+    border-color: var(--orion-border-hover);
+    background: var(--orion-bg-control-hover);
 }
 
 .sidebar-toggle svg {
-    @apply h-3 w-3 text-neutral-300 transition-transform duration-200;
+    @apply h-3 w-3 transition-transform duration-200;
+    color: var(--orion-text-secondary);
 }
 
 #sidebar.sidebar-orion {
     @apply visible fixed bottom-0 left-0 z-30 block w-64 opacity-100;
     top: 4rem;
-    background: rgba(34, 35, 53, 0.9);
-    backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--orion-bg-chrome);
+    border-right: 1px solid var(--orion-border-subtle);
 }
 
 #mainmenu .nav>li>a.menu,
 #mainmenu .nav>li>a.food {
-    @apply relative flex items-center rounded-xl px-4 py-3.5 text-neutral-300 transition-all duration-200;
+    @apply relative flex items-center px-3 py-2 transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
+    color: var(--orion-text-muted);
     font-weight: 500;
-    font-size: 0.95rem;
-    min-height: 3.5rem;
+    font-size: 0.875rem;
+    min-height: 2.375rem;
     position: relative;
     background: transparent;
     border: 1px solid transparent;
-    transform: translateX(0);
 }
 
 #mainmenu .nav>li:not(.active)>a.menu:not(.active),
 #mainmenu .nav>li:not(.active)>a.food:not(.active) {
     background: transparent;
-    color: rgba(209, 213, 219, 0.8);
+    color: var(--orion-text-muted);
     border-color: transparent;
-    transform: translateX(0);
     box-shadow: none;
 }
 
@@ -1090,29 +1499,22 @@ button[onclick="toggleUserMenu()"],
 
 #mainmenu .nav>li>a.menu:hover,
 #mainmenu .nav>li>a.food:hover {
-    @apply text-white;
-    background: rgba(99, 102, 241, 0.08);
-    border-color: rgba(99, 102, 241, 0.2);
-    box-shadow:
-        0 4px 16px rgba(99, 102, 241, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: var(--orion-text-primary);
+    background: var(--orion-bg-surface);
+    border-color: transparent;
 }
 
 #mainmenu .nav>li>a.menu.active,
 #mainmenu .nav>li>a.food.active {
-    @apply text-white;
-    background: linear-gradient(135deg, rgb(99, 102, 241), rgb(79, 70, 229));
-    border-color: rgb(99, 102, 241);
-    box-shadow:
-        0 0 24px rgba(99, 102, 241, 0.4),
-        0 4px 16px rgba(99, 102, 241, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    animation: scale 0.3s ease-out;
+    color: var(--orion-text-strong);
+    background: var(--orion-bg-active);
+    border-color: var(--orion-border-strong);
+    box-shadow: none;
 }
 
 #mainmenu .nav>li>a.menu:not(.active),
 #mainmenu .nav>li>a.food:not(.active) {
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 #mainmenu .nav>li>a::before {
@@ -1178,23 +1580,22 @@ button[onclick="toggleUserMenu()"],
 }
 
 #mainmenu .nav>li.slide {
-    @apply overflow-hidden rounded-xl transition-all duration-300;
+    @apply overflow-hidden transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
 }
 
 #mainmenu .nav>li.slide>ul.slide-menu {
     @apply relative z-10 m-0 hidden list-none p-0;
-    background: rgba(15, 23, 42, 0.9);
-    border-radius: 0 0 12px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--orion-bg-subtle);
+    border-radius: 0 0 var(--orion-radius-sm) var(--orion-radius-sm);
+    border: 1px solid var(--orion-border-subtle);
     border-top: none;
-    backdrop-filter: blur(12px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 #mainmenu .nav>li.slide.active>ul.slide-menu,
 #mainmenu .nav>li.slide>ul.slide-menu.active {
-    @apply block py-2;
-    animation: slideDownSmooth 0.25s ease-out forwards;
+    @apply block py-1.5;
+    animation: slideDownSmooth 0.2s ease-out forwards;
 }
 
 .sidebar-orion.collapsed #mainmenu .nav>li.slide>ul.slide-menu {
@@ -1206,33 +1607,30 @@ button[onclick="toggleUserMenu()"],
 }
 
 #mainmenu .nav>li.slide>ul.slide-menu>li>a.food {
-    @apply relative mx-2 my-0.5 flex items-center rounded-lg border-l-4 border-l-transparent px-5 py-2.5 text-sm font-normal no-underline transition-all duration-200;
-    color: rgba(209, 213, 219, 0.8);
+    @apply relative mx-1.5 my-0.5 flex items-center px-3 py-1.5 text-xs font-normal no-underline transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
+    border: 1px solid transparent;
+    color: var(--orion-text-muted);
 }
 
 #mainmenu .nav>li.slide>ul.slide-menu>li>a.food:hover {
-    @apply translate-x-1 text-white;
-    background: rgba(99, 102, 241, 0.1);
-    border-left-color: rgba(99, 102, 241, 0.3);
+    color: var(--orion-text-primary);
+    background: var(--orion-bg-surface);
 }
 
-#mainmenu .nav>li.slide>ul.slide-menu>li>a.food.active {
-    @apply font-medium text-violet-300;
-    background: rgba(99, 102, 241, 0.2);
-    border-left-color: rgb(99, 102, 241);
-}
-
+#mainmenu .nav>li.slide>ul.slide-menu>li>a.food.active,
 #mainmenu .nav>li.slide>ul.slide-menu>li.active>a.food {
-    @apply text-violet-300;
-    background: rgba(99, 102, 241, 0.15);
-    border-left-color: rgb(99, 102, 241);
+    @apply font-medium;
+    color: var(--orion-text-strong);
+    background: var(--orion-bg-active);
+    border-color: var(--orion-border-strong);
 }
 
 #mainmenu .nav>li.slide>a.menu::after {
     content: "";
-    @apply absolute top-1/2 right-4 h-4 w-4 shrink-0 -translate-y-1/2 transform opacity-60 transition-all duration-300;
-    background-size: 16px;
-    background: transparent url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%23D1D5DB'><path stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /></svg>") no-repeat center;
+    @apply absolute top-1/2 right-3 h-3.5 w-3.5 shrink-0 -translate-y-1/2 transform opacity-60 transition-transform duration-200;
+    background-size: 14px;
+    background: transparent url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%238c93a8'><path stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /></svg>") no-repeat center;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -1246,12 +1644,10 @@ button[onclick="toggleUserMenu()"],
 }
 
 .sidebar-brand {
-    @apply flex items-center border-b p-6;
-    border-color: rgba(115, 115, 115, 0.3);
-    background: linear-gradient(135deg,
-            rgba(99, 102, 241, 0.08),
-            rgba(34, 35, 53, 0.3));
-    transition: all 0.3s ease;
+    @apply flex items-center border-b p-4;
+    border-color: var(--orion-border-subtle);
+    background: var(--orion-bg-chrome);
+    transition: all 0.2s ease;
 }
 
 .sidebar-orion.collapsed .sidebar-brand {
@@ -1263,8 +1659,9 @@ button[onclick="toggleUserMenu()"],
 }
 
 .sidebar-brand h1 {
-    @apply ml-3 text-lg font-bold text-white transition-opacity duration-300;
-    font-family: "Inter-Bold", system-ui, sans-serif;
+    @apply ml-3 text-base font-semibold transition-opacity duration-200;
+    color: var(--orion-text-strong);
+    font-family: "Inter-Bold", Inter, system-ui, sans-serif;
 }
 
 .sidebar-orion.collapsed .sidebar-brand h1 {
@@ -1272,20 +1669,17 @@ button[onclick="toggleUserMenu()"],
 }
 
 .sidebar-footer {
-    @apply absolute right-0 bottom-0 left-0 border-t p-4 transition-all duration-300;
-    border-color: rgba(115, 115, 115, 0.3);
-    background: linear-gradient(135deg,
-            rgba(15, 23, 42, 0.95),
-            rgba(34, 35, 53, 0.9));
+    @apply absolute right-0 bottom-0 left-0 border-t p-3 transition-all duration-200;
+    border-color: var(--orion-border-subtle);
+    background: var(--orion-bg-chrome);
 }
 
 .sidebar-overlay {
-    @apply fixed inset-0 z-30 bg-black/60 transition-opacity duration-300 lg:hidden;
-    backdrop-filter: blur(8px);
+    @apply fixed inset-0 z-30 bg-black/70 transition-opacity duration-200 lg:hidden;
 }
 
 .sidebar-icon {
-    @apply mr-3 inline-block h-5 w-5 shrink-0 opacity-80;
+    @apply mr-2.5 inline-block h-4 w-4 shrink-0 opacity-80;
 }
 
 .sidebar-icon svg {
@@ -1299,31 +1693,46 @@ button[onclick="toggleUserMenu()"],
 
 /* Progressbar */
 .cbi-progressbar {
-    @apply relative mt-1 mb-1 h-5 w-full min-w-[120px] overflow-hidden rounded-xl border border-white/10 bg-gray-800/40 text-center text-sm leading-5 font-medium tracking-wide text-white shadow;
+    @apply relative mt-1 mb-1 h-4 w-full min-w-[120px] overflow-hidden text-center text-xs leading-4 font-medium;
+    border-radius: var(--orion-radius-full);
+    border: 1px solid var(--orion-border-subtle);
+    background: var(--orion-bg-control-hover);
+    color: var(--orion-text-strong);
+    font-variant-numeric: tabular-nums;
 }
 
 .cbi-progressbar>div {
-    @apply absolute top-0 left-0 z-1 h-full rounded-xl bg-linear-to-r from-blue-400 to-blue-700 shadow transition-all duration-500;
+    @apply absolute top-0 left-0 z-1 h-full transition-all duration-300;
+    border-radius: var(--orion-radius-full);
+    background: linear-gradient(90deg, #6b63e8 0%, #9b87ff 78%, #eab0cf 100%);
 }
 
 .cbi-progressbar>div[style*="width:100%"] {
-    @apply bg-linear-to-r from-green-500 to-green-700;
+    background: var(--orion-status-success);
 }
 
 .cbi-progressbar::after {
-    @apply pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-sm font-medium whitespace-nowrap text-white;
+    @apply pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-xs font-medium whitespace-nowrap;
+    color: var(--orion-text-strong);
     content: attr(title);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
 
 /* Alert Message Text Styling */
 .alert-message {
-    @apply flex items-center gap-3 rounded-lg p-4 text-base leading-6 font-medium;
+    @apply mb-4 flex flex-wrap items-center justify-between gap-3 p-3.5 text-sm leading-5 font-medium;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
+    color: var(--orion-text-primary);
 }
 
-.warning {
-    @apply bg-warning-100 text-warning-700 border-warning-400 border-l-4;
+.warning,
+.alert-message.warning {
+    background: var(--orion-status-warning-bg);
+    border: 1px solid rgba(217, 164, 65, 0.28);
+    color: var(--orion-text-primary);
 }
 
 .alert-message h1,
@@ -1332,66 +1741,64 @@ button[onclick="toggleUserMenu()"],
 .alert-message h4,
 .alert-message h5,
 .alert-message h6 {
-    @apply font-bold text-gray-800;
-    color: #1f2937 !important;
+    @apply font-semibold;
+    color: var(--orion-text-strong) !important;
 }
 
 .alert-message p {
-    @apply text-gray-700;
-    color: #374151 !important;
+    color: var(--orion-text-secondary) !important;
 }
 
 
 /* Tab Menu System */
 .cbi-tabmenu {
-    @apply m-0 mt-2 mb-6 flex list-none gap-1 rounded-2xl p-1;
-    background: rgba(55, 65, 81, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 12px rgba(31, 38, 135, 0.2);
+    @apply m-0 mt-1 mb-3 inline-flex list-none flex-wrap gap-0.5 p-0.5;
+    border-radius: 7px;
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-default);
 }
 
 .cbi-tab,
 .cbi-tab-disabled {
-    @apply relative list-none rounded-xl transition-all duration-200;
+    @apply relative list-none transition-colors duration-150;
+    border-radius: 5px;
+    border: 1px solid transparent;
 }
 
 .cbi-tab a,
 .cbi-tab-disabled a {
-    @apply block px-4 py-3 text-sm font-medium w-full h-full text-neutral-400 no-underline transition-colors duration-200 cursor-pointer;
+    @apply block h-full w-full cursor-pointer px-3 py-1 text-xs font-medium no-underline transition-colors duration-150;
+    color: var(--orion-text-muted);
 }
 
 .cbi-tab:hover a {
-    @apply text-white;
+    color: var(--orion-text-primary);
 }
 
 .cbi-tab {
-    @apply bg-white/10 text-white;
-    background: linear-gradient(135deg,
-            rgba(99, 102, 241, 0.3),
-            rgba(79, 70, 229, 0.3));
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+    background: var(--orion-bg-active);
+    border-color: var(--orion-border-strong);
 }
 
 .cbi-tab a {
-    @apply font-semibold text-white;
+    @apply font-medium;
+    color: var(--orion-text-strong);
 }
 
 .cbi-tab-disabled {
-    @apply opacity-70;
+    @apply opacity-85;
 }
 
 .cbi-tab-disabled:hover a {
-    @apply text-neutral-400;
+    color: var(--orion-text-primary);
 }
 
 /* Tab Content */
 .cbi-tabcontent {
-    @apply hidden rounded-2xl p-6 transition-all duration-300;
-    background: rgba(34, 35, 53, 0.8);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    @apply hidden p-4 transition-colors duration-150;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
 }
 
 .cbi-tabcontent.active {
@@ -1415,11 +1822,18 @@ button[onclick="toggleUserMenu()"],
 
 /* Describe Information */
 .cbi-map-descr {
-    @apply my-4;
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    color: var(--orion-text-muted);
+    margin: -0.25rem 0 0.875rem 0;
 }
 
 .cbi-value-description {
-    @apply ml-1;
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    color: var(--orion-text-muted);
+    margin-top: 0.25rem;
+    margin-left: 0;
 }
 
 
@@ -1485,40 +1899,65 @@ button[onclick="toggleUserMenu()"],
     white-space: normal !important;
 }
 
-/* Primary/Apply Button - Blue */
+/* Primary/Apply Button - Orion Nebula 4-L2 */
 .cbi-button-apply {
-    @apply bg-blue-500;
-    padding: 0.75rem 1.5rem;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    padding: 0.4375rem 1rem;
+    color: var(--orion-text-on-accent);
+    background: var(--orion-accent-primary);
+    border: 1px solid var(--orion-border-accent);
+    box-shadow: var(--orion-shadow-control-primary);
 }
 
 .cbi-button-apply:hover {
-    @apply bg-blue-600;
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    background: var(--orion-accent-star);
+    border-color: var(--orion-border-accent);
+    color: var(--orion-text-on-accent);
 }
 
-/* Success/Save Button - Teal */
+/* Save Button - Linear Secondary */
 .cbi-button-save {
-    @apply bg-teal-500;
-    padding: 0.75rem 1.5rem;
-    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+    padding: 0.4375rem 1rem;
+    color: var(--orion-text-primary);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
 }
 
 .cbi-button-save:hover {
-    @apply bg-teal-600;
-    box-shadow: 0 6px 16px rgba(20, 184, 166, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
+    color: var(--orion-text-strong);
 }
 
-/* Warning/Reset Button - Orange */
+/* Reset Button - Linear Ghost */
 .cbi-button-reset {
-    @apply bg-orange-600;
-    padding: 0.75rem 1.5rem;
-    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    padding: 0.4375rem 1rem;
+    color: var(--orion-text-muted);
+    background: transparent;
+    border: 1px solid var(--orion-border-default);
+    box-shadow: none;
 }
 
 .cbi-button-reset:hover {
-    @apply bg-orange-700;
-    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+    background: var(--orion-bg-elevated);
+    border-color: var(--orion-border-strong);
+    color: var(--orion-text-primary);
+}
+
+/* Remove / Negative Button - 4-L2 Subtle Danger */
+.cbi-button-remove,
+.cbi-button-negative {
+    color: var(--orion-status-danger-text);
+    background: var(--orion-status-danger-bg);
+    border: 1px solid var(--orion-border-danger);
+    box-shadow: none;
+}
+
+.cbi-button-remove:hover,
+.cbi-button-negative:hover {
+    background: rgba(220, 90, 90, 0.16);
+    border-color: rgba(220, 90, 90, 0.38);
+    color: #f2a2a2;
 }
 
 
@@ -1563,96 +2002,82 @@ form>div:first-child:has(input[type="hidden"][name="token"]) {
     @apply ml-2;
 }
 
-/* Secondary/Positive Button - Slate */
+/* Secondary/Positive Button */
 .cbi-button-positive {
-    @apply bg-slate-500;
-    box-shadow: 0 2px 8px rgba(71, 85, 105, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-primary);
 }
 
 .cbi-button-positive:hover {
-    @apply bg-slate-600;
-    box-shadow: 0 4px 12px rgba(71, 85, 105, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
-/* Action Button - Yellow */
+/* Action Button */
 .cbi-button-action {
-    @apply bg-yellow-500;
-    box-shadow: 0 2px 8px rgba(234, 179, 8, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-primary);
 }
 
 .cbi-button-action:hover {
-    @apply bg-yellow-600;
-    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
-/* Neutral Button - Slate Dark */
+/* Neutral Button */
 .cbi-button-neutral {
-    @apply bg-slate-600;
-    box-shadow: 0 2px 6px rgba(51, 65, 85, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-secondary);
 }
 
 .cbi-button-neutral:hover {
-    @apply bg-slate-700;
-    box-shadow: 0 4px 10px rgba(51, 65, 85, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
+    color: var(--orion-text-strong);
 }
 
-/* Add Button - Slate Dark */
+/* Add Button */
 .cbi-button-add {
-    @apply bg-slate-600;
-    box-shadow: 0 2px 6px rgba(51, 65, 85, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-primary);
 }
 
 .cbi-button-add:hover {
-    @apply bg-slate-700;
-    box-shadow: 0 4px 10px rgba(51, 65, 85, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
-/* Startup Init Tab Buttons - Special Styling */
+/* Startup Init Tab Buttons */
 div[data-tab="init"] .cbi-button-action {
-    background: linear-gradient(135deg, #0099cc, #2563eb);
-    box-shadow: 0 4px 12px rgba(0, 153, 204, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
+    color: var(--orion-text-primary);
 }
 
 div[data-tab="init"] .cbi-button-action:hover {
-    box-shadow: 0 6px 16px rgba(0, 153, 204, 0.4);
-}
-
-div[data-tab="init"] .cbi-button-action:nth-child(2) {
-    background: linear-gradient(135deg, #0099cc, #2563eb);
-    box-shadow: 0 4px 12px rgba(0, 153, 204, 0.3);
-}
-
-div[data-tab="init"] .cbi-button-action:nth-child(3) {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
-}
-
-div[data-tab="init"] .cbi-button-action:nth-child(4) {
-    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
 div[data-tab="init"] .cbi-button-action:nth-child(5) {
-    background: linear-gradient(135deg, #ef4444, #dc2626);
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
-}
-
-div[data-tab="init"] .cbi-button-action:nth-child(2):hover,
-div[data-tab="init"] .cbi-button-action:nth-child(3):hover,
-div[data-tab="init"] .cbi-button-action:nth-child(4):hover,
-div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
-}
-
-div[data-tab="init"] .cbi-button-action:nth-child(3):hover {
-    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
-}
-
-div[data-tab="init"] .cbi-button-action:nth-child(4):hover {
-    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.4);
+    background: var(--orion-status-danger-bg);
+    border: 1px solid var(--orion-border-danger);
+    color: var(--orion-status-danger-text);
+    box-shadow: none;
 }
 
 div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
-    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+    background: rgba(220, 90, 90, 0.16);
+    border-color: rgba(220, 90, 90, 0.38);
 }
 
 
@@ -1666,25 +2091,26 @@ div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
 }
 
 .cbi-checkbox label {
-    @apply relative flex h-5 w-5 cursor-pointer items-center justify-center rounded border-2 transition-all duration-200;
-    border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(34, 35, 53, 0.8);
+    @apply relative flex h-4 w-4 cursor-pointer items-center justify-center transition-colors duration-150;
+    border-radius: var(--orion-radius-xs);
+    border: 1px solid var(--orion-border-strong);
+    background: var(--orion-bg-subtle);
 }
 
 .cbi-checkbox label:hover {
-    border-color: rgba(0, 153, 204, 0.5);
-    background: rgba(0, 153, 204, 0.1);
+    border-color: var(--orion-accent-star);
+    background: var(--orion-bg-elevated);
 }
 
 .cbi-checkbox input[type="checkbox"]:checked+label {
-    @apply border-blue-500;
-    background: linear-gradient(135deg, #0099cc, #2563eb);
-    box-shadow: 0 2px 8px rgba(0, 153, 204, 0.3);
+    border-color: var(--orion-border-accent);
+    background: var(--orion-accent-primary);
+    box-shadow: none;
 }
 
 .cbi-checkbox input[type="checkbox"]:checked+label:after {
     content: "✓";
-    @apply absolute text-xs font-bold text-white;
+    @apply absolute text-[11px] font-bold text-white;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -1692,7 +2118,7 @@ div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
 
 .cbi-checkbox input[type="checkbox"]:focus+label {
     @apply outline-none;
-    box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.2);
+    box-shadow: none;
 }
 
 
@@ -1700,86 +2126,431 @@ div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
 
 /* System Log Page (/cgi-bin/luci/admin/status/logs) */
 #content_syslog {
-    @apply mt-2 rounded-2xl p-6;
-    background: rgba(34, 35, 53, 0.8);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-#content_syslog>div:first-child,
-#content_syslog>div:nth-child(2) {
-    @apply mb-4 flex flex-wrap items-center gap-3 rounded-xl p-4;
-    background: rgba(55, 65, 81, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+#content_syslog .cbi-section-descr:empty {
+    display: none;
 }
 
-#content_syslog label {
-    @apply text-sm font-medium text-gray-300;
+.orion-sr-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.orion-logs-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.orion-logs-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.orion-logs-title-group h2 {
     margin: 0 !important;
 }
 
-#content_syslog .cbi-input-checkbox {
-    @apply h-4 w-4 rounded border border-gray-400 bg-gray-700 text-blue-500 focus:ring-2 focus:ring-blue-400 focus:ring-offset-0;
+.orion-logs-stream-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: var(--orion-radius-xs);
+    background: var(--orion-bg-elevated);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-secondary);
+    font-size: 11px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.orion-logs-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--orion-status-success);
+    flex-shrink: 0;
+}
+
+.orion-logs-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.orion-logs-tool-btn {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.orion-logs-descr {
+    font-size: 12px;
+    color: var(--orion-text-muted);
+}
+
+.orion-logs-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
+}
+
+.orion-logs-row1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.orion-logs-compound {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-strong);
+    overflow: hidden;
+    transition: background-color 0.16s ease, border-color 0.15s ease;
+}
+
+.orion-logs-compound:focus-within {
+    background: var(--orion-bg-input-focus);
+    box-shadow: none;
+}
+
+.orion-logs-compound:focus-within svg {
+    color: var(--orion-accent-text);
+}
+
+.orion-logs-compound.is-excluded {
+    border-color: var(--orion-border-danger);
+}
+
+.orion-logs-kw {
+    flex: 1 1 280px;
+    min-width: 240px;
+}
+
+.orion-logs-seg {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+    padding: 0 3px;
+    background: var(--orion-bg-elevated);
+    border-right: 1px solid var(--orion-border-subtle);
+    flex-shrink: 0;
+}
+
+.orion-logs-seg-btn {
+    height: 22px;
+    padding: 0 7px;
+    border-radius: var(--orion-radius-xs);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--orion-text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.orion-logs-seg-btn:hover {
+    color: var(--orion-text-primary);
+}
+
+.orion-logs-seg-btn.active {
+    background: var(--orion-bg-active);
+    border-color: var(--orion-border-strong);
+    color: var(--orion-text-strong);
+}
+
+.orion-logs-kw.is-excluded .orion-logs-seg-btn.active {
+    background: var(--orion-status-danger-bg);
+    border-color: var(--orion-border-danger);
+    color: var(--orion-status-danger-text);
+}
+
+.orion-logs-compound input[type="text"],
+.orion-logs-compound input[type="number"],
+.orion-logs-compound select,
+.orion-logs-compound input[type="text"]:focus,
+.orion-logs-compound input[type="number"]:focus,
+.orion-logs-compound select:focus,
+.orion-logs-compound input[type="text"]:focus-visible,
+.orion-logs-compound input[type="number"]:focus-visible,
+.orion-logs-compound select:focus-visible {
+    height: 100%;
+    min-height: 0;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    font-size: 12px;
+    color: var(--orion-text-primary);
+    padding: 0 10px;
     margin: 0 !important;
 }
 
-#content_syslog .cbi-input-select,
-#content_syslog .cbi-input-text {
-    @apply rounded-lg border px-3 py-2 text-sm text-white transition-all duration-200;
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(34, 35, 53, 0.8);
-    margin: 0 !important;
-    min-width: 120px;
+.orion-logs-kw input[type="text"],
+#content_syslog #logTextFilter {
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
 }
 
-#content_syslog .cbi-input-select:focus,
-#content_syslog .cbi-input-text:focus {
-    @apply outline-none;
-    border-color: #0099cc;
-    box-shadow: 0 0 0 2px rgba(0, 153, 204, 0.2);
-    background: rgba(34, 35, 53, 0.9);
+.orion-logs-select-box {
+    flex: 0 0 176px;
 }
 
-#logTextFilter {
-    min-width: 200px !important;
-    flex-grow: 1;
+.orion-logs-select-box select {
+    flex: 1;
+    min-width: 0;
+    padding: 0 24px 0 6px;
+    color: var(--orion-text-strong);
+    font-weight: 500;
+    cursor: pointer;
 }
 
-/* Scroll buttons container */
-#content_syslog>div:nth-child(3),
-#content_syslog>div:last-child {
-    @apply mb-4 flex justify-center;
+.orion-logs-ex-btn {
+    width: 28px;
+    height: 100%;
+    border: none;
+    border-right: 1px solid var(--orion-border-subtle);
+    background: var(--orion-bg-elevated);
+    color: var(--orion-text-disabled);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-#scrollDownButton,
-#scrollUpButton {
-    @apply rounded-lg border-none px-6 py-3 font-medium text-white transition-all duration-200;
-    background: linear-gradient(135deg, #0099cc, #2563eb);
-    box-shadow: 0 4px 12px rgba(0, 153, 204, 0.3);
+.orion-logs-ex-btn:hover {
+    color: var(--orion-text-secondary);
 }
 
-#scrollDownButton:hover,
-#scrollUpButton:hover {
-    box-shadow: 0 6px 16px rgba(0, 153, 204, 0.4);
+.orion-logs-ex-btn.active {
+    background: var(--orion-status-danger-bg);
+    color: var(--orion-status-danger-text);
+    border-right-color: var(--orion-border-danger);
 }
 
-/* System log textarea */
-#syslog {
-    @apply w-full resize-none overflow-visible rounded-xl p-4 font-mono text-sm leading-relaxed;
-    background: rgba(15, 23, 42, 0.9);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
-    min-height: auto;
-    max-height: none;
-    height: auto;
+.orion-logs-prefix {
+    padding-left: 8px;
+    font-size: 11px;
+    color: var(--orion-text-muted);
+    white-space: nowrap;
+    user-select: none;
+    flex-shrink: 0;
 }
 
-/* Log level styling within textarea */
-#syslog {
-    @apply whitespace-pre-wrap;
-    word-wrap: break-word;
+.orion-logs-rows-box {
+    flex: 0 0 128px;
+}
+
+.orion-logs-rows-box .orion-logs-prefix {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 8px;
+    background: var(--orion-bg-elevated);
+    border-right: 1px solid var(--orion-border-subtle);
+}
+
+.orion-logs-rows-box input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.orion-logs-row2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--orion-border-subtle);
+}
+
+.orion-logs-sev-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.orion-logs-sev-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--orion-radius-xs);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-subtle);
+    color: var(--orion-text-secondary);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.orion-logs-sev-chip:hover {
+    border-color: var(--orion-border-strong);
+    color: var(--orion-text-primary);
+}
+
+.orion-logs-sev-chip.active {
+    background: var(--orion-bg-active);
+    border-color: var(--orion-border-strong);
+    color: var(--orion-text-strong);
+}
+
+.orion-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.orion-dot-danger { background: var(--orion-status-danger); }
+.orion-dot-warning { background: var(--orion-status-warning); }
+.orion-dot-accent { background: var(--orion-accent-star); }
+.orion-dot-info { background: var(--orion-status-info); }
+
+.orion-chip-cnt {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 10.5px;
+    color: var(--orion-text-disabled);
+}
+
+.orion-logs-sev-chip.active .orion-chip-cnt {
+    color: var(--orion-accent-text);
+}
+
+.orion-logs-nav-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.orion-logs-ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--orion-radius-sm);
+    background: transparent;
+    border: 1px solid var(--orion-border-default);
+    color: var(--orion-text-secondary);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.orion-logs-ghost-btn:hover {
+    background: var(--orion-bg-elevated);
+    border-color: var(--orion-border-strong);
+    color: var(--orion-text-strong);
+}
+
+.orion-logs-terminal {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
+    overflow: hidden;
+}
+
+.orion-logs-term-head,
+.orion-logs-term-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 14px;
+    background: var(--orion-bg-elevated);
+    font-size: 11px;
+    color: var(--orion-text-muted);
+}
+
+.orion-logs-term-head {
+    border-bottom: 1px solid var(--orion-border-subtle);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: 0.04em;
+}
+
+.orion-logs-term-foot {
+    border-top: 1px solid var(--orion-border-subtle);
+}
+
+.orion-logs-wrap-btn,
+.orion-logs-foot-top {
+    border: none;
+    background: transparent;
+    color: var(--orion-text-secondary);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: var(--orion-radius-xs);
+}
+
+.orion-logs-wrap-btn:hover,
+.orion-logs-foot-top:hover {
+    color: var(--orion-text-strong);
+    background: var(--orion-bg-active);
+}
+
+#syslog,
+#syslog.orion-syslog-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 0;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: var(--orion-bg-subtle);
+    color: var(--orion-text-primary);
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px !important;
+    line-height: 1.65;
+    resize: none;
+    white-space: pre;
+    overflow-x: auto;
+    min-height: 360px;
+}
+
+#syslog.orion-syslog-textarea.is-wrapped {
+    white-space: pre-wrap;
+    word-break: break-word;
 }
 
 
@@ -1789,151 +2560,474 @@ div[data-tab="init"] .cbi-button-action:nth-child(5):hover {
 }
 
 
-/* NFT Firewall Styling (/cgi-bin/luci/admin/status/nftables) */
+/* NFT Firewall Styling (/cgi-bin/luci/admin/status/firewall) */
 .nft-table {
-    @apply mt-6;
+    margin-top: 0;
+    margin-bottom: 18px;
 }
 
-.nft-table tr td:nth-child(1) {
-    @apply flex flex-col;
+.orion-fw-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.orion-fw-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.orion-fw-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--orion-text-strong);
+}
+
+.orion-fw-table-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: var(--orion-radius-xs);
+    background: var(--orion-bg-elevated);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-accent-text);
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.orion-fw-tag-muted {
+    color: var(--orion-text-muted);
+}
+
+.orion-fw-stats {
+    font-size: 12px;
+    color: var(--orion-text-muted);
+}
+
+.orion-fw-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-muted);
+    min-width: 240px;
+    transition: background-color 0.16s ease;
+}
+
+.orion-fw-search svg {
+    transition: color 0.16s ease;
+}
+
+.orion-fw-search:focus-within {
+    background: var(--orion-bg-input-focus);
+    box-shadow: none;
+}
+
+.orion-fw-search:focus-within svg {
+    color: var(--orion-accent-text);
+}
+
+.orion-fw-search input[type="text"],
+.orion-fw-search input[type="text"]:focus,
+.orion-fw-search input[type="text"]:focus-visible {
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 100%;
+    padding: 0;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    font-size: 12px;
+    color: var(--orion-text-primary);
 }
 
 .nft-table>h3 {
-    @apply mb-6 pb-4 text-2xl font-bold text-white;
-    background: linear-gradient(135deg,
-            rgba(99, 102, 241, 0.2),
-            rgba(79, 70, 229, 0.1));
-    padding: 1.5rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(99, 102, 241, 0.3);
-    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--orion-text-strong);
 }
 
 .nft-chains {
-    @apply space-y-6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .nft-chain {
-    @apply rounded-2xl p-6 transition-all duration-300;
-    background: rgba(34, 35, 53, 0.7);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 6px 24px 0 rgba(31, 38, 135, 0.3);
+    position: relative;
+    padding: 0;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
+    overflow: hidden;
+}
+
+.orion-chain-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--orion-bg-surface);
+    border-bottom: 1px solid var(--orion-border-subtle);
+}
+
+.orion-chain-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.orion-chain-name {
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orion-text-strong);
+}
+
+.orion-chain-desc {
+    font-size: 11.5px;
+    color: var(--orion-text-muted);
+}
+
+.orion-chain-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.orion-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: var(--orion-radius-xs);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-default);
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+}
+
+.orion-meta-k {
+    color: var(--orion-text-muted);
+}
+
+.orion-meta-v {
+    color: var(--orion-text-primary);
+    font-weight: 500;
+}
+
+.orion-meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--orion-status-success);
+}
+
+.orion-meta-chip[data-policy="drop"] .orion-meta-dot {
+    background: var(--orion-status-danger);
+}
+
+.orion-meta-chip[data-policy="drop"] .orion-meta-v {
+    color: var(--orion-status-danger-text);
 }
 
 .nft-chain>h4 {
-    @apply mb-4 pb-3 text-lg font-semibold text-white;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: #a5b4fc;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--orion-border-subtle);
+    color: var(--orion-text-strong);
 }
 
 .nft-chain-hook {
-    @apply mb-4 rounded-xl p-4;
-    background: rgba(55, 65, 81, 0.4);
-    border-left: 3px solid rgba(99, 102, 241, 0.6);
+    margin: 10px 14px;
+    padding: 8px 12px;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-default);
 }
 
 .nft-chain-hook ul {
-    @apply m-0 list-none space-y-2 p-0;
+    @apply m-0 list-none space-y-1 p-0;
 }
 
 .nft-chain-hook li {
-    @apply flex items-center gap-2 text-sm text-gray-300;
+    @apply flex items-center gap-2 text-xs;
+    color: var(--orion-text-secondary);
 }
 
 .nft-chain-hook strong {
-    @apply font-semibold text-indigo-300;
+    @apply font-medium;
+    color: var(--orion-text-strong);
 }
 
 /* NFT Rules Table */
 table.nft-rules {
-    @apply w-full overflow-hidden rounded-xl;
-    background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: var(--orion-bg-surface);
+    border-collapse: collapse;
 }
 
+table.nft-rules tr.table-titles,
 table.nft-rules thead {
-    background: rgba(99, 102, 241, 0.15);
+    background: var(--orion-bg-elevated);
 }
 
 table.nft-rules th {
-    @apply px-4 py-3 text-left font-semibold tracking-wider uppercase;
-    color: #c7d2fe;
-    border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+    padding: 7px 14px !important;
+    font-size: 11px;
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--orion-text-muted);
+    border-bottom: 1px solid var(--orion-border-subtle);
+}
+
+table.nft-rules th:last-child {
+    text-align: right;
 }
 
 table.nft-rules td {
-    @apply border-b border-white/5 px-4 py-3 text-sm;
-    color: #e2e8f0;
+    padding: 8px 14px !important;
+    border-bottom: 1px solid var(--orion-border-subtle);
+    color: var(--orion-text-primary);
+    vertical-align: middle;
 }
 
-table.nft-rules tr:hover {
-    background: rgba(99, 102, 241, 0.08);
+table.nft-rules tr.tr:nth-child(even) {
+    background: var(--orion-bg-subtle);
+}
+
+table.nft-rules tr.tr:not(.table-titles):hover {
+    background: rgba(255, 255, 255, 0.025);
 }
 
 table.nft-rules tr:last-child td {
     border-bottom: none;
 }
 
-/* Empty chain message */
 table.nft-rules td.center[colspan="3"] {
-    @apply py-6 text-center text-gray-400 italic;
+    padding: 20px !important;
+    text-align: center;
+    color: var(--orion-text-muted);
+    font-size: 12px;
+    font-style: normal;
+}
+
+.orion-rule-match-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.orion-rule-num {
+    flex: 0 0 22px;
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: var(--orion-text-disabled);
+    font-variant-numeric: tabular-nums;
+}
+
+.orion-rule-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.orion-rule-counter {
+    margin-left: auto;
+    padding-left: 8px;
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: var(--orion-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.orion-rule-actions-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
 }
 
 .ifacebadge {
-    @apply inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-200;
-    background: rgba(99, 102, 241, 0.15);
-    border: 1px solid rgba(99, 102, 241, 0.3);
-    color: #c7d2fe;
-    margin-right: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: var(--orion-radius-xs);
+    background: var(--orion-bg-elevated);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-secondary);
+    font-size: 11.5px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin: 0;
+}
+
+.ifacebadge.orion-kv-chip {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    background: var(--orion-bg-subtle);
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+}
+
+.ifacebadge.orion-kv-chip var {
+    padding: 3px 7px;
+    background: var(--orion-bg-elevated);
+    border-right: 1px solid var(--orion-border-subtle);
+    color: var(--orion-text-muted);
+    font-style: normal;
+}
+
+.ifacebadge.orion-kv-chip strong {
+    padding: 3px 7px;
+    color: var(--orion-text-strong);
+    font-weight: 500;
 }
 
 .ifacebadge var {
-    @apply text-gray-300 not-italic;
+    color: var(--orion-text-muted);
     font-style: normal;
 }
 
 .ifacebadge strong {
-    @apply font-bold text-white;
+    font-weight: 600;
+    color: var(--orion-text-strong);
 }
 
 .ifacebadge em {
-    @apply text-gray-400 not-italic;
+    color: var(--orion-text-muted);
     font-style: normal;
 }
 
 .ifacebadge a {
-    @apply text-blue-300 no-underline hover:text-blue-200;
+    color: var(--orion-accent-text);
+    text-decoration: none;
+}
+
+.ifacebadge a:hover {
+    color: var(--orion-text-strong);
+}
+
+/* Verdict semantic chips */
+.ifacebadge[data-verdict] {
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+}
+
+.ifacebadge[data-verdict="accept"]::before,
+.ifacebadge[data-verdict="drop"]::before,
+.ifacebadge[data-verdict="reject"]::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.ifacebadge[data-verdict="accept"] {
+    background: var(--orion-bg-elevated);
+    border-color: var(--orion-border-strong);
+    color: var(--orion-text-primary);
+}
+
+.ifacebadge[data-verdict="accept"]::before {
+    background: var(--orion-status-success);
+}
+
+.ifacebadge[data-verdict="jump"] {
+    background: var(--orion-accent-subtle);
+    border-color: var(--orion-border-accent);
+    color: var(--orion-accent-text);
+}
+
+.ifacebadge[data-verdict="jump"]::before {
+    content: "→";
+    color: var(--orion-accent-star);
+    font-weight: 600;
+}
+
+.ifacebadge[data-verdict="drop"] {
+    background: var(--orion-status-danger-bg);
+    border-color: var(--orion-border-danger);
+    color: var(--orion-status-danger-text);
+}
+
+.ifacebadge[data-verdict="drop"]::before {
+    background: var(--orion-status-danger);
+}
+
+.ifacebadge[data-verdict="reject"] {
+    background: var(--orion-status-danger-bg);
+    border-color: var(--orion-border-danger);
+    color: var(--orion-status-warning);
+}
+
+.ifacebadge[data-verdict="reject"]::before {
+    background: var(--orion-status-warning);
 }
 
 .nft-comment {
-    @apply relative;
+    position: relative;
     cursor: default !important;
-    background: rgba(245, 158, 11, 0.15);
-    border-color: rgba(245, 158, 11, 0.3);
-    color: #fcd34d;
+    background: var(--orion-status-warning-bg);
+    border-color: rgba(217, 164, 65, 0.24);
+    color: var(--orion-status-warning);
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
 }
 
-.nft-comment:hover {
-    background: rgba(245, 158, 11, 0.25);
-    border-color: rgba(245, 158, 11, 0.4);
+.nft-comment var {
+    color: var(--orion-status-warning);
+}
+
+.nft-comment .cbi-tooltip {
+    display: none;
 }
 
 .nft-counter {
-    @apply relative;
-    background: rgba(34, 197, 94, 0.15);
-    border-color: rgba(34, 197, 94, 0.3);
-    color: #86efac;
-}
-
-.nft-counter:hover {
-    background: rgba(34, 197, 94, 0.25);
-    border-color: rgba(34, 197, 94, 0.4);
+    position: relative;
+    background: var(--orion-bg-elevated);
+    border-color: var(--orion-border-subtle);
+    color: var(--orion-text-muted);
 }
 
 .nft-set {
-    @apply inline-flex items-center gap-2 rounded-lg px-2;
+    @apply inline-flex items-center gap-2 px-2;
+    border-radius: var(--orion-radius-xs);
     cursor: default;
 }
 
@@ -1971,37 +3065,33 @@ body[class*="admin-status-routes"] #view ul {
 
 [data-page="admin-status-processes"] .td.center.nowrap.cbi-section-actions .btn,
 [data-page="admin-status-processes"] .td.center.nowrap.cbi-section-actions .cbi-button {
-    @apply px-2 py-1.5 text-xs whitespace-nowrap text-white;
+    @apply px-2 py-1 text-xs whitespace-nowrap;
 }
 
-[data-page="admin-status-processes"] .btn:nth-child(1) {
-    @apply bg-blue-600;
-    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
-}
-
-[data-page="admin-status-processes"] .btn:nth-child(1):hover {
-    @apply bg-blue-700;
-    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.4);
-}
-
+[data-page="admin-status-processes"] .btn:nth-child(1),
 [data-page="admin-status-processes"] .btn:nth-child(2) {
-    @apply bg-amber-600;
-    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-primary);
+    box-shadow: var(--orion-shadow-control-secondary);
 }
 
+[data-page="admin-status-processes"] .btn:nth-child(1):hover,
 [data-page="admin-status-processes"] .btn:nth-child(2):hover {
-    @apply bg-amber-700;
-    box-shadow: 0 4px 8px rgba(217, 119, 6, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
 [data-page="admin-status-processes"] .btn:nth-child(3) {
-    @apply bg-red-600;
-    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.3);
+    background: var(--orion-status-danger-bg);
+    border: 1px solid var(--orion-border-danger);
+    color: var(--orion-status-danger-text);
+    box-shadow: none;
 }
 
 [data-page="admin-status-processes"] .btn:nth-child(3):hover {
-    @apply bg-red-700;
-    box-shadow: 0 4px 8px rgba(220, 38, 38, 0.4);
+    background: rgba(220, 90, 90, 0.16);
+    border-color: rgba(220, 90, 90, 0.38);
 }
 
 
@@ -2027,7 +3117,9 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-system-package-manager"] #view>div:nth-child(4)>div:nth-child(2)>span>button {
-    @apply text-white bg-slate-500;
+    color: var(--orion-text-primary);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
 }
 
 [data-page="admin-system-package-manager"] .controls label {
@@ -2043,8 +3135,16 @@ body[class*="admin-status-routes"] #view ul {
 
 
 /* Realtime (/cgi-bin/luci/admin/status/realtime) */
-[data-page="admin-status-realtime-load"] .cbi-map .cbi-section div {
-    background: #111225 !important;
+[data-page*="admin-status-realtime"] .cbi-section svg,
+[data-page*="admin-status-realtime"] embed,
+[data-page*="admin-status-realtime"] .cbi-map .cbi-section > div[style*="height"] {
+    background: var(--orion-bg-subtle) !important;
+    border: 1px solid var(--orion-border-default) !important;
+    border-radius: var(--orion-radius-sm) !important;
+}
+
+[data-page*="admin-status-realtime"] .cbi-map .cbi-section .table {
+    margin-top: 0.75rem;
 }
 
 
@@ -2067,12 +3167,14 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-network-network"] .ifacebox-head {
-    @apply rounded-t-xl px-4 py-2 text-sm font-semibold text-black text-center uppercase;
+    @apply px-3 py-1.5 text-center text-xs font-semibold uppercase;
+    border-radius: var(--orion-radius-sm) var(--orion-radius-sm) 0 0;
 }
 
 [data-page="admin-network-network"] .ifacebox-body {
-    @apply rounded-b-xl p-3;
-    background: rgba(34, 35, 53, 0.5);
+    @apply p-2.5;
+    border-radius: 0 0 var(--orion-radius-sm) var(--orion-radius-sm);
+    background: var(--orion-bg-subtle);
 }
 
 [data-page="admin-network-network"] .ifacebox-body img.middle {
@@ -2080,7 +3182,8 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-network-network"] .ifacebox-body small {
-    @apply text-xs text-neutral-400;
+    @apply text-xs;
+    color: var(--orion-text-muted);
 }
 
 [data-page="admin-network-network"] .cbi-tooltip-container {
@@ -2092,7 +3195,7 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-network-network"] [id$="-ifc-description"] {
-    @apply text-sm;
+    @apply text-xs;
 }
 
 [data-page="admin-network-network"] [id$="-ifc-description"] br {
@@ -2104,51 +3207,39 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-network-network"] [id$="-ifc-description"] strong {
-    @apply text-neutral-400;
+    color: var(--orion-text-muted);
 }
 
 [data-page="admin-network-network"] .cbi-section-actions div {
     @apply flex justify-center gap-1;
 }
 
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.reconnect {
-    @apply bg-blue-600;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
-}
-
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.reconnect:hover {
-    @apply bg-blue-700;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
-}
-
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.down {
-    @apply bg-amber-600;
-    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
-}
-
-[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.down:hover {
-    @apply bg-amber-700;
-    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.4);
-}
-
+[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.reconnect,
+[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.down,
 [data-page="admin-network-network"] .cbi-section-actions .cbi-button-edit {
-    @apply bg-emerald-600;
-    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-primary);
+    box-shadow: var(--orion-shadow-control-secondary);
 }
 
+[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.reconnect:hover,
+[data-page="admin-network-network"] .cbi-section-actions .cbi-button-neutral.down:hover,
 [data-page="admin-network-network"] .cbi-section-actions .cbi-button-edit:hover {
-    @apply bg-emerald-700;
-    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
 [data-page="admin-network-network"] .cbi-section-actions .cbi-button-remove {
-    @apply bg-red-600;
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3);
+    background: var(--orion-status-danger-bg);
+    border: 1px solid var(--orion-border-danger);
+    color: var(--orion-status-danger-text);
+    box-shadow: none;
 }
 
 [data-page="admin-network-network"] .cbi-section-actions .cbi-button-remove:hover {
-    @apply bg-red-700;
-    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+    background: rgba(220, 90, 90, 0.16);
+    border-color: rgba(220, 90, 90, 0.38);
 }
 
 
@@ -2174,9 +3265,9 @@ body[class*="admin-status-routes"] #view ul {
 [data-page="admin-network-diagnostics"] .diag-action .btn,
 [data-page="admin-network-diagnostics"] .diag-action .cbi-button,
 [data-page="admin-network-diagnostics"] .diag-action .cbi-dropdown {
-    height: 42px;
-    min-height: 42px;
-    min-width: 150px;
+    height: 34px;
+    min-height: 34px;
+    min-width: 140px;
 }
 
 
@@ -2184,14 +3275,14 @@ body[class*="admin-status-routes"] #view ul {
 
 /* DDNS (/cgi-bin/luci/admin/services/ddns) */
 [data-page="admin-services-ddns"] .cbi-value-field .cbi-button-apply {
-    @apply bg-orange-400;
-    padding: 0.75rem 1.5rem;
-    box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+    padding: 0.4375rem 1rem;
+    background: var(--orion-accent-primary);
+    border: 1px solid var(--orion-border-accent);
+    box-shadow: var(--orion-shadow-control-primary);
 }
 
 [data-page="admin-services-ddns"] .cbi-value-field .cbi-button-apply:hover {
-    @apply bg-orange-500;
-    box-shadow: 0 6px 16px rgba(251, 146, 60, 0.4);
+    background: var(--orion-accent-star);
 }
 
 [data-page="admin-services-ddns"] .cbi-section-table-cell .cbi-button {
@@ -2213,28 +3304,28 @@ body[class*="admin-status-routes"] #view ul {
 
 /* OpenVPN (/cgi-bin/luci/admin/vpn/openvpn) */
 [data-page="admin-vpn-openvpn"] .cbi-section-node {
-    @apply flex flex-col gap-6;
+    @apply flex flex-col gap-4;
 }
 
 [data-page="admin-vpn-openvpn"] .table.cbi-section-table {
-    @apply rounded-2xl p-6;
-    background: rgba(34, 35, 53, 0.7);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 6px 24px 0 rgba(31, 38, 135, 0.3);
+    @apply p-4;
+    border-radius: var(--orion-radius-md);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-default);
 }
 
 [data-page="admin-vpn-openvpn"] .table.cbi-section-table h4 {
-    @apply mb-4 pb-3 text-lg font-semibold text-white;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    @apply mb-3 pb-2.5 text-sm font-semibold;
+    color: var(--orion-text-strong);
+    border-bottom: 1px solid var(--orion-border-subtle);
 }
 
 [data-page="admin-vpn-openvpn"] .table.cbi-section-table h4:not(:first-child) {
-    @apply mt-6;
+    @apply mt-4;
 }
 
 [data-page="admin-vpn-openvpn"] .tr.cbi-section-table-row {
-    @apply mb-4 flex items-center gap-3;
+    @apply mb-3 flex items-center gap-2.5;
 }
 
 [data-page="admin-vpn-openvpn"] .tr.cbi-section-table-row .td {
@@ -2246,22 +3337,27 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-vpn-openvpn"] .tr.cbi-section-table-row input[type="text"] {
-    @apply w-full rounded-lg border px-4 py-3 text-sm text-white;
-    border-color: rgba(255, 255, 255, 0.2);
-    background-color: rgba(34, 35, 53, 0.8);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    @apply w-full px-3 py-1.5 text-sm;
+    border-radius: var(--orion-radius-sm);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-primary);
+    background-color: var(--orion-bg-subtle);
+    caret-color: var(--orion-accent-star);
+    transition: background-color 0.16s ease;
 }
 
 [data-page="admin-vpn-openvpn"] .tr.cbi-section-table-row input[type="text"]:focus {
     @apply outline-none;
-    border-color: #0099cc;
-    box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.1);
+    background-color: var(--orion-bg-input-focus);
+    box-shadow: none;
 }
 
 [data-page="admin-vpn-openvpn"] .tr.cbi-section-table-row select {
-    @apply w-full rounded-lg border px-4 py-3 text-sm text-white;
-    border-color: rgba(255, 255, 255, 0.2);
-    background-color: rgba(34, 35, 53, 0.8);
+    @apply w-full px-3 py-1.5 text-sm;
+    border-radius: var(--orion-radius-sm);
+    border: 1px solid var(--orion-border-strong);
+    color: var(--orion-text-primary);
+    background-color: var(--orion-bg-subtle);
 }
 
 [data-page="admin-vpn-openvpn"] .tr.cbi-section-table-row input[type="file"] {
@@ -2273,10 +3369,11 @@ body[class*="admin-status-routes"] #view ul {
 }
 
 [data-page="admin-vpn-openvpn"] .vpn-output {
-    @apply rounded-lg p-4 text-sm;
-    background: rgba(34, 35, 53, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    min-height: 3rem;
+    @apply p-3 text-xs;
+    border-radius: var(--orion-radius-sm);
+    background: var(--orion-bg-subtle);
+    border: 1px solid var(--orion-border-default);
+    min-height: 2.5rem;
 }
 
 [data-page="admin-vpn-openvpn"] .vpn-output:empty {
@@ -2288,8 +3385,7 @@ body[class*="admin-status-routes"] #view ul {
 #modal_overlay {
     @apply fixed inset-0 hidden items-center justify-center p-4;
     z-index: 9999;
-    background: rgba(10, 10, 10, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(8, 9, 14, 0.8);
 }
 
 /* Show modal when modal-overlay-active class is added to body */
@@ -2299,84 +3395,79 @@ body.modal-overlay-active #modal_overlay {
 
 /* Modal container */
 .modal.cbi-modal {
-    @apply relative mx-auto w-full rounded-2xl p-0 shadow-2xl;
+    @apply relative mx-auto w-full p-0;
+    border-radius: var(--orion-radius-md);
     max-width: 80vw;
     max-height: 90vh;
     overflow-y: auto;
-    background: rgba(34, 35, 53, 0.95);
-    backdrop-filter: blur(32px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow:
-        0 25px 50px -12px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
+    background: var(--orion-bg-surface);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-popover);
 }
 
 /* Modal header */
 .modal.cbi-modal>h4 {
-    @apply sticky top-0 z-10 m-0 rounded-t-2xl px-6 py-4 text-xl font-bold text-white;
-    border-color: rgba(255, 255, 255, 0.1);
-    background: linear-gradient(135deg,
-            rgba(15, 23, 42, 0.95),
-            rgba(34, 35, 53, 0.9));
-    backdrop-filter: blur(20px);
+    @apply sticky top-0 z-10 m-0 px-5 py-3.5 text-base font-semibold;
+    border-radius: var(--orion-radius-md) var(--orion-radius-md) 0 0;
+    border-bottom: 1px solid var(--orion-border-subtle);
+    color: var(--orion-text-strong);
+    background: var(--orion-bg-chrome);
 }
 
 /* Modal content area */
 .modal.cbi-modal .cbi-map {
-    @apply p-6;
+    @apply p-4;
 }
 
 /* Modal button row */
 .modal.cbi-modal .right,
 .modal.cbi-modal .button-row {
-    @apply sticky bottom-0 flex items-center justify-end gap-2 rounded-b-2xl border-t px-4 py-2;
-    border-color: rgba(255, 255, 255, 0.1);
-    background: linear-gradient(135deg,
-            rgba(15, 23, 42, 0.95),
-            rgba(34, 35, 53, 0.9));
-    backdrop-filter: blur(20px);
+    @apply sticky bottom-0 flex items-center justify-end gap-2 border-t px-4 py-2.5;
+    border-radius: 0 0 var(--orion-radius-md) var(--orion-radius-md);
+    border-color: var(--orion-border-subtle);
+    background: var(--orion-bg-chrome);
 }
 
 /* Modal buttons */
 .modal.cbi-modal .button-row .btn,
 .modal.cbi-modal .button-row .cbi-button {
-    @apply rounded-lg px-6 py-3 text-sm font-medium transition-all duration-200;
+    @apply px-3.5 py-1.5 text-xs font-medium transition-colors duration-150;
+    border-radius: var(--orion-radius-sm);
 }
 
 /* Close/Cancel button */
-
 .modal.cbi-modal .right .btn,
 .modal.cbi-modal .button-row .btn:not(.cbi-button-positive):not(.cbi-button-save) {
-    @apply text-neutral-300;
-    background: rgba(55, 65, 81, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--orion-text-primary);
+    background: var(--orion-bg-control);
+    border: 1px solid var(--orion-border-strong);
+    box-shadow: var(--orion-shadow-control-secondary);
 }
 
 .modal.cbi-modal .right .btn:hover,
 .modal.cbi-modal .button-row .btn:not(.cbi-button-positive):not(.cbi-button-save):hover {
-    @apply text-white;
-    background: rgba(75, 85, 99, 0.8);
-    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--orion-text-strong);
+    background: var(--orion-bg-control-hover);
+    border-color: var(--orion-border-hover);
 }
 
 /* Save/Confirm button */
 .modal.cbi-modal .button-row .cbi-button-positive,
 .modal.cbi-modal .button-row .cbi-button-save {
-    @apply text-white bg-blue-500;
-    box-shadow: 0 4px 12px rgba(0, 153, 204, 0.3);
+    color: var(--orion-text-on-accent);
+    background: var(--orion-accent-primary);
+    border: 1px solid var(--orion-border-accent);
+    box-shadow: var(--orion-shadow-control-primary);
 }
 
 .modal.cbi-modal .button-row .cbi-button-positive:hover,
 .modal.cbi-modal .button-row .cbi-button-save:hover {
-    @apply bg-blue-600;
-    box-shadow: 0 6px 16px rgba(0, 153, 204, 0.4);
+    background: var(--orion-accent-star);
 }
 
 /* Important button highlight */
 .modal.cbi-modal .button-row .important {
-    box-shadow:
-        0 4px 12px rgba(0, 153, 204, 0.4),
-        0 0 0 2px rgba(0, 153, 204, 0.2);
+    box-shadow: var(--orion-shadow-control-primary);
 }
 
 /* Modal scrollbar - hidden */
@@ -2460,19 +3551,21 @@ body.modal-overlay-active #modal_overlay {
         @apply px-4 py-2 text-xs;
     }
 
-    #content_syslog>div:first-child,
-    #content_syslog>div:nth-child(2) {
-        @apply flex-col items-start gap-2;
+    .orion-logs-select-box,
+    .orion-logs-rows-box,
+    .orion-logs-kw,
+    .orion-fw-search {
+        flex: 1 1 100%;
+        min-width: 0 !important;
     }
 
-    #content_syslog .cbi-input-select,
-    #content_syslog .cbi-input-text {
-        @apply w-full;
-        min-width: auto !important;
+    .orion-rule-match-cell {
+        flex-wrap: wrap;
     }
 
-    #logTextFilter {
-        min-width: auto !important;
+    .orion-rule-counter {
+        margin-left: 0;
+        padding-left: 32px;
     }
 
     #syslog {
@@ -2611,9 +3704,10 @@ body.modal-overlay-active #modal_overlay {
     }
 
     .cbi-section td span.ifacebadge {
-        @apply inline-block max-w-none rounded px-2 py-1 text-xs whitespace-nowrap;
-        background: rgba(99, 102, 241, 0.2);
-        border: 1px solid rgba(99, 102, 241, 0.3);
+        @apply inline-block max-w-none px-2 py-0.5 text-xs whitespace-nowrap;
+        border-radius: var(--orion-radius-xs);
+        background: var(--orion-bg-elevated);
+        border: 1px solid var(--orion-border-strong);
     }
 
     /* Table rows should expand with content */
@@ -2640,9 +3734,10 @@ body.modal-overlay-active #modal_overlay {
 
     .cbi-section.stack-mobile tr,
     table.table.stack-mobile tr {
-        @apply mb-4 block rounded-lg p-4;
-        background: rgba(55, 65, 81, 0.5);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        @apply mb-3 block p-3.5;
+        border-radius: var(--orion-radius-sm);
+        background: var(--orion-bg-subtle);
+        border: 1px solid var(--orion-border-default);
     }
 
     .cbi-section.stack-mobile td,
