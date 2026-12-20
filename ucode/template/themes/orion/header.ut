@@ -43,7 +43,7 @@
 			<!-- Logo Section -->
 			<div class="flex items-center space-x-4">
 				<a id="logo" href="{{ ctx.authsession ? dispatcher.build_url('admin/status/overview') : '#' }}"
-				   class="flex items-center space-x-3 group transition-opacity duration-150 hover:opacity-90">
+				   class="flex items-center gap-3 group transition-opacity duration-150 hover:opacity-90">
 					<div class="relative">
 						<img src="{{ media }}/resources/images/brand.png" alt="OpenWrt" class="h-7 w-auto">
 					</div>
@@ -77,7 +77,7 @@
 	<div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm opacity-0 invisible lg:hidden transition-all duration-300" onclick="toggleSidebar()"></div>
 
 	<!-- Main Content Area -->
-	<main class="flex-1 flex flex-col min-w-0 lg:ml-64 transition-all duration-300">
+	<main class="flex-1 flex flex-col min-w-0 lg:ml-64">
 		<!-- Top Navigation Tabs -->
 		<div class="bg-dark-light/50 border-b border-white/10" id="tabmenu-container" style="display:none">
 			<div class="px-6 py-3">

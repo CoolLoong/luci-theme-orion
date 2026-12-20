@@ -58,14 +58,14 @@
 <!-- Footer -->
 <footer class="mt-auto mb-4 max-w-full mx-6">
 	<div class="glass-panel rounded-lg text-center px-5 py-4">
-		<div class="flex flex-col sm:flex-row items-center justify-between space-y-3 sm:space-y-0">
-			<div class="flex items-center space-x-3">
+		<div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+			<div class="flex items-center gap-3">
 				<img src="{{ media }}/resources/images/brand.png" alt="Orion OS" class="h-6 w-auto">
 				<div class="text-left">
 					<p class="text-neutral-400 text-xs">v@ORION_VERSION@</p>
 				</div>
 			</div>
-			<div class="flex items-center space-x-3 text-xs text-neutral-400">
+			<div class="flex items-center gap-3 text-xs text-neutral-400">
 				<span>{{ version?.luciname ?? 'LuCI' }}</span>
 				<span>·</span>
 				<a href="https://github.com/CoolLoong/luci-theme-orion"

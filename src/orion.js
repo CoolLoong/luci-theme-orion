@@ -11,6 +11,7 @@
             this.firewallObserver = null;
             this.logsObserver = null;
             this.logsPollTimer = null;
+            this.tableObserver = null;
         }
 
         init() {
@@ -19,10 +20,12 @@
                 this.handleOverview();
                 this.handlePackageList();
                 this.handleLogsPage();
+                this.handleEmptyTables();
             });
             this.onLoad(() => {
                 this.handleFirewallPage();
                 this.handleLogsPage();
+                this.handleEmptyTables();
                 console.log('📱 Orion App loaded!');
             });
             this.isInitialized = true;
@@ -51,7 +54,10 @@
 
         handleOverview() {
             const main = document.querySelector('#maincontent');
-            if (!main || !['', 'admin', 'admin-status', 'admin-status-overview'].includes(document.body.dataset.page)) return;
+            const page = document.body.dataset.page || '';
+            const isOverview = ['', 'admin', 'admin-status', 'admin-status-overview'].includes(page);
+            const isDhcp = page === 'admin-network-dhcp';
+            if (!main || (!isOverview && !isDhcp)) return;
 
             const expanded = new Set();
             const makeToggle = (container, key, label) => {
@@ -74,7 +80,7 @@
 
             const enhance = () => {
                 this.overviewObserver.disconnect();
-                for (const [index, box] of main.querySelectorAll('.network-status-table > .ifacebox').entries()) {
+                if (isOverview) for (const [index, box] of main.querySelectorAll('.network-status-table > .ifacebox').entries()) {
                     const head = box.querySelector('.ifacebox-head');
                     const body = box.querySelector('.ifacebox-body');
                     if (!head || !body || head.querySelector('.orion-disclosure')) continue;
@@ -113,10 +119,10 @@
                     }
                 }
 
-                for (const table of main.querySelectorAll('#status_leases, #status_leases6')) {
+                for (const table of main.querySelectorAll('#status_leases, #status_leases6, #lease_status_table, #lease6_status_table')) {
                     const headings = [...table.querySelectorAll('th')].map(th => th.textContent.trim());
                     const host = headings.indexOf(_('Hostname'));
-                    const ip = headings.indexOf(_(table.id === 'status_leases6' ? 'IPv6 address' : 'IPv4 address'));
+                    const ip = headings.indexOf(_((table.id === 'status_leases6' || table.id === 'lease6_status_table') ? 'IPv6 address' : 'IPv4 address'));
                     const time = headings.indexOf(_('Remaining time'));
                     if ([host, ip, time].includes(-1)) continue;
                     table.classList.add('orion-lease-list');
@@ -586,14 +592,17 @@
 
                 const facInv = document.getElementById('invertLogFacilitySearch');
                 const facSel = document.getElementById('logFacilitySelect');
-                const sevInv = document.getElementById('invertLogSeveritySearch');
+                const sevInv = document.getElementById('invertLogSeveritySearch') || document.getElementById('invertSeverity');
                 const sevSel = document.getElementById('logSeveritySelect');
                 const txtInv = document.getElementById('invertLogTextSearch');
                 const txtInp = document.getElementById('logTextFilter');
                 const maxRows = document.getElementById('logMaxRows');
-                const scrollDown = document.getElementById('scrollDownButton');
-                const scrollUp = document.getElementById('scrollUpButton');
-                if (!facSel || !sevSel || !txtInp || !maxRows) return;
+                const rangeInv = document.getElementById('invertLogRangeTime');
+                const fromTime = document.getElementById('logFromTime');
+                const toTime = document.getElementById('logToTime');
+                const sortInv = document.getElementById('invertAscendingSort');
+                const isDmesg = Boolean(fromTime && toTime && !facSel && !maxRows);
+                if (!sevSel || !txtInp || (!isDmesg && (!facSel || !maxRows))) return;
 
                 content.dataset.orionLogsEnhanced = '1';
 
@@ -611,7 +620,7 @@
 
                 const streamBadge = document.createElement('span');
                 streamBadge.className = 'orion-logs-stream-badge';
-                streamBadge.innerHTML = '<span class="orion-logs-live-dot"></span><span id="orionLogsCount">syslog</span>';
+                streamBadge.innerHTML = `<span class="orion-logs-live-dot"></span><span id="orionLogsCount">${isDmesg ? 'dmesg' : 'syslog'}</span>`;
                 titleGroup.appendChild(streamBadge);
 
                 const headerActions = document.createElement('div');
@@ -638,7 +647,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = `orion-syslog-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.log`;
+                    a.download = `orion-${isDmesg ? 'dmesg' : 'syslog'}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.log`;
                     a.click();
                     URL.revokeObjectURL(url);
                 });
@@ -688,7 +697,9 @@
                 });
                 modeSeg.append(incBtn, excBtn);
 
-                txtInp.placeholder = '过滤关键字、进程名（如 netifd / dnsmasq）...';
+                txtInp.placeholder = isDmesg
+                    ? '过滤关键字、驱动或子系统（如 eth / usb / nvme）...'
+                    : '过滤关键字、进程名（如 netifd / dnsmasq）...';
                 if (txtInv) txtInv.classList.add('orion-sr-checkbox');
                 kwWrap.append(modeSeg, txtInp);
                 if (txtInv) kwWrap.appendChild(txtInv);
@@ -725,56 +736,117 @@
                     return { box, sync };
                 };
 
-                const facComp = makeSelectCompound('类型', facInv, facSel);
                 const sevComp = makeSelectCompound('级别', sevInv, sevSel);
+                let facComp = null;
+                let rangeSync = null;
+                let sortSync = null;
 
-                const rowsBox = document.createElement('div');
-                rowsBox.className = 'orion-logs-compound orion-logs-rows-box';
-                const rowsLbl = document.createElement('span');
-                rowsLbl.className = 'orion-logs-prefix';
-                rowsLbl.textContent = '行数';
-                maxRows.placeholder = '1000';
-                rowsBox.append(rowsLbl, maxRows);
-
-                row1.append(kwWrap, facComp.box, sevComp.box, rowsBox);
+                if (isDmesg) {
+                    const rangeBox = document.createElement('div');
+                    rangeBox.className = 'orion-logs-compound orion-logs-range-box';
+                    const exBtn = document.createElement('button');
+                    exBtn.type = 'button';
+                    exBtn.className = 'orion-logs-ex-btn';
+                    exBtn.textContent = '!';
+                    exBtn.title = '排除所选时间区间';
+                    rangeSync = () => {
+                        const on = Boolean(rangeInv && rangeInv.checked);
+                        exBtn.classList.toggle('active', on);
+                        rangeBox.classList.toggle('is-excluded', on);
+                    };
+                    exBtn.addEventListener('click', () => {
+                        if (rangeInv) {
+                            rangeInv.checked = !rangeInv.checked;
+                            rangeInv.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                        rangeSync();
+                    });
+                    const lbl = document.createElement('span');
+                    lbl.className = 'orion-logs-prefix';
+                    lbl.textContent = '时间';
+                    const sep = document.createElement('span');
+                    sep.className = 'orion-logs-range-sep';
+                    sep.textContent = '–';
+                    fromTime.style.marginBottom = '0';
+                    toTime.style.marginBottom = '0';
+                    if (rangeInv) rangeInv.classList.add('orion-sr-checkbox');
+                    rangeBox.append(exBtn, lbl, fromTime, sep, toTime);
+                    if (rangeInv) rangeBox.appendChild(rangeInv);
+                    rangeSync();
+                    row1.append(kwWrap, sevComp.box, rangeBox);
+                } else {
+                    facComp = makeSelectCompound('类型', facInv, facSel);
+                    const rowsBox = document.createElement('div');
+                    rowsBox.className = 'orion-logs-compound orion-logs-rows-box';
+                    const rowsLbl = document.createElement('span');
+                    rowsLbl.className = 'orion-logs-prefix';
+                    rowsLbl.textContent = '行数';
+                    maxRows.placeholder = '1000';
+                    rowsBox.append(rowsLbl, maxRows);
+                    row1.append(kwWrap, facComp.box, sevComp.box, rowsBox);
+                }
 
                 const row2 = document.createElement('div');
                 row2.className = 'orion-logs-row2';
 
-                const sevChipsWrap = document.createElement('div');
-                sevChipsWrap.className = 'orion-logs-sev-chips';
-                const sevDefs = [
-                    { val: 'any', label: '全部', dot: '' },
-                    { val: 'err', label: 'err', dot: 'danger' },
-                    { val: 'warn', label: 'warn', dot: 'warning' },
-                    { val: 'notice', label: 'notice', dot: 'accent' },
-                    { val: 'info', label: 'info', dot: 'info' },
-                ];
-                const chipMap = new Map();
-                const syncSevChips = () => {
-                    const cur = (sevInv && sevInv.checked) ? '' : sevSel.value;
-                    chipMap.forEach((btn, val) => btn.classList.toggle('active', val === cur));
-                };
-                sevDefs.forEach((def) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'orion-logs-sev-chip';
-                    btn.innerHTML = `${def.dot ? `<span class="orion-dot orion-dot-${def.dot}"></span>` : ''}<span>${def.label}</span><span class="orion-chip-cnt" data-sev="${def.val}">0</span>`;
-                    btn.addEventListener('click', () => {
-                        if (sevInv && sevInv.checked) {
-                            sevInv.checked = false;
-                            sevComp.sync();
+                const leftBar = document.createElement('div');
+                leftBar.className = 'orion-logs-sev-chips';
+                let syncSevChips = () => {};
+
+                if (isDmesg) {
+                    const sortBtn = document.createElement('button');
+                    sortBtn.type = 'button';
+                    sortBtn.className = 'orion-logs-sev-chip';
+                    if (sortInv) sortInv.classList.add('orion-sr-checkbox');
+                    sortSync = () => {
+                        const desc = Boolean(sortInv && sortInv.checked);
+                        sortBtn.classList.toggle('active', desc);
+                        sortBtn.textContent = desc ? '↓ 倒序显示（最新在前）' : '↑ 正序显示（启动在前）';
+                    };
+                    sortBtn.addEventListener('click', () => {
+                        if (sortInv) {
+                            sortInv.checked = !sortInv.checked;
+                            sortInv.dispatchEvent(new Event('change', { bubbles: true }));
                         }
-                        sevSel.value = def.val;
-                        sevSel.dispatchEvent(new Event('change', { bubbles: true }));
-                        syncSevChips();
+                        sortSync();
                     });
-                    chipMap.set(def.val, btn);
-                    sevChipsWrap.appendChild(btn);
-                });
-                sevSel.addEventListener('change', syncSevChips);
-                if (sevInv) sevInv.addEventListener('change', syncSevChips);
-                syncSevChips();
+                    sortSync();
+                    leftBar.append(sortBtn);
+                    if (sortInv) leftBar.appendChild(sortInv);
+                } else {
+                    const sevDefs = [
+                        { val: 'any', label: '全部', dot: '' },
+                        { val: 'err', label: 'err', dot: 'danger' },
+                        { val: 'warn', label: 'warn', dot: 'warning' },
+                        { val: 'notice', label: 'notice', dot: 'accent' },
+                        { val: 'info', label: 'info', dot: 'info' },
+                    ];
+                    const chipMap = new Map();
+                    syncSevChips = () => {
+                        const cur = (sevInv && sevInv.checked) ? '' : sevSel.value;
+                        chipMap.forEach((btn, val) => btn.classList.toggle('active', val === cur));
+                    };
+                    sevDefs.forEach((def) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'orion-logs-sev-chip';
+                        btn.innerHTML = `${def.dot ? `<span class="orion-dot orion-dot-${def.dot}"></span>` : ''}<span>${def.label}</span><span class="orion-chip-cnt" data-sev="${def.val}">0</span>`;
+                        btn.addEventListener('click', () => {
+                            if (sevInv && sevInv.checked) {
+                                sevInv.checked = false;
+                                sevComp.sync();
+                            }
+                            sevSel.value = def.val;
+                            sevSel.dispatchEvent(new Event('change', { bubbles: true }));
+                            syncSevChips();
+                        });
+                        chipMap.set(def.val, btn);
+                        leftBar.appendChild(btn);
+                    });
+                    sevSel.addEventListener('change', syncSevChips);
+                    if (sevInv) sevInv.addEventListener('change', syncSevChips);
+                    syncSevChips();
+                }
 
                 const navBtns = document.createElement('div');
                 navBtns.className = 'orion-logs-nav-btns';
@@ -791,22 +863,41 @@
                 resetBtn.className = 'orion-logs-ghost-btn';
                 resetBtn.textContent = '↻ 重置';
                 resetBtn.addEventListener('click', () => {
-                    facSel.value = 'any';
-                    sevSel.value = 'any';
                     txtInp.value = '';
-                    maxRows.value = '';
-                    if (facInv) facInv.checked = false;
-                    if (sevInv) sevInv.checked = false;
                     if (txtInv) txtInv.checked = false;
-                    facComp.sync();
-                    sevComp.sync();
-                    syncTxtInv();
-                    syncSevChips();
-                    facSel.dispatchEvent(new Event('change', { bubbles: true }));
+                    if (sevInv) sevInv.checked = false;
+                    if (isDmesg) {
+                        sevSel.value = '';
+                        fromTime.value = '';
+                        toTime.value = '';
+                        if (rangeInv) rangeInv.checked = false;
+                        if (sortInv) sortInv.checked = false;
+                        rangeSync();
+                        sortSync();
+                        sevComp.sync();
+                        syncTxtInv();
+                        for (const el of [txtInp, fromTime, toTime, sevSel]) {
+                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                    } else {
+                        facSel.value = 'any';
+                        sevSel.value = 'any';
+                        maxRows.value = '';
+                        if (facInv) facInv.checked = false;
+                        facComp.sync();
+                        sevComp.sync();
+                        syncTxtInv();
+                        syncSevChips();
+                        for (const el of [txtInp, maxRows, facSel]) {
+                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                            el.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                    }
                 });
                 navBtns.append(goBottomBtn, goTopBtn, resetBtn);
 
-                row2.append(sevChipsWrap, navBtns);
+                row2.append(leftBar, navBtns);
                 panel.append(row1, row2);
 
                 const termCard = document.createElement('div');
@@ -814,7 +905,7 @@
 
                 const termHead = document.createElement('div');
                 termHead.className = 'orion-logs-term-head';
-                termHead.innerHTML = '<span>SYSLOG STREAM</span>';
+                termHead.innerHTML = `<span>${isDmesg ? 'DMESG STREAM' : 'SYSLOG STREAM'}</span>`;
 
                 const wrapBtn = document.createElement('button');
                 wrapBtn.type = 'button';
@@ -864,20 +955,26 @@
                     const lines = raw ? raw.split('\n').filter(Boolean) : [];
                     const countEl = document.getElementById('orionLogsCount');
                     if (countEl) {
-                        const maxVal = maxRows.value || '1000';
-                        countEl.textContent = `syslog · ${lines.length} / ${maxVal} 行`;
+                        if (isDmesg) {
+                            countEl.textContent = `dmesg · ${lines.length} 行`;
+                        } else {
+                            const maxVal = maxRows.value || '1000';
+                            countEl.textContent = `syslog · ${lines.length} / ${maxVal} 行`;
+                        }
                     }
-                    const counts = { any: lines.length, err: 0, warn: 0, notice: 0, info: 0 };
-                    for (const line of lines) {
-                        if (line.includes('.err') || line.includes('.crit') || line.includes('.alert') || line.includes('.emerg')) counts.err++;
-                        else if (line.includes('.warn')) counts.warn++;
-                        else if (line.includes('.notice')) counts.notice++;
-                        else if (line.includes('.info') || line.includes('.debug')) counts.info++;
+                    if (!isDmesg) {
+                        const counts = { any: lines.length, err: 0, warn: 0, notice: 0, info: 0 };
+                        for (const line of lines) {
+                            if (line.includes('.err') || line.includes('.crit') || line.includes('.alert') || line.includes('.emerg')) counts.err++;
+                            else if (line.includes('.warn')) counts.warn++;
+                            else if (line.includes('.notice')) counts.notice++;
+                            else if (line.includes('.info') || line.includes('.debug')) counts.info++;
+                        }
+                        panel.querySelectorAll('.orion-chip-cnt').forEach((el) => {
+                            const k = el.getAttribute('data-sev');
+                            if (k && k in counts) el.textContent = String(counts[k]);
+                        });
                     }
-                    panel.querySelectorAll('.orion-chip-cnt').forEach((el) => {
-                        const k = el.getAttribute('data-sev');
-                        if (k && k in counts) el.textContent = String(counts[k]);
-                    });
                 };
 
                 updateCounts();
@@ -894,10 +991,30 @@
             }
         }
 
+        handleEmptyTables() {
+            const main = document.getElementById('maincontent');
+            if (!main) return;
+            const sync = () => {
+                for (const td of main.querySelectorAll('table tr.placeholder > td:only-child')) {
+                    const table = td.closest('table');
+                    if (!table) continue;
+                    const refRow = table.querySelector('tr.table-titles, tr.cbi-section-table-titles, thead tr');
+                    const cols = refRow ? refRow.children.length : 0;
+                    if (cols > 1 && td.colSpan !== cols) td.colSpan = cols;
+                }
+            };
+            sync();
+            if (!this.tableObserver) {
+                this.tableObserver = new MutationObserver(sync);
+                this.tableObserver.observe(main, { childList: true, subtree: true });
+            }
+        }
+
         destroy() {
             this.overviewObserver?.disconnect();
             this.packageObserver?.disconnect();
             this.packageSizeObserver?.disconnect();
+            this.tableObserver?.disconnect();
             if (this.updatePackageJumps) window.removeEventListener('resize', this.updatePackageJumps);
             if (this.firewallObserver) {
                 this.firewallObserver.disconnect();
